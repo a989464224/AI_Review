@@ -1,25 +1,57 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { noteApi } from '../api/note'
+import NoteCalendar from '../components/note/NoteCalendar.vue'
 import NoteItem from '../components/note/NoteItem.vue'
+import TimePanel from '../components/note/TimePanel.vue'
+import TodayTasks from '../components/note/TodayTasks.vue'
 import { useNotesStore } from '../stores/notes'
 import type { NoteSummary } from '../types/note'
+import { noteDateKey } from '../utils/noteCalendar'
 
 type Scope = 'active' | 'archived'
+
+const CALENDAR_PAGE_SIZE = 100
 
 const notes = useNotesStore()
 const router = useRouter()
 
 const scope = ref<Scope>('active')
 const error = ref('')
+const calendarNotes = ref<NoteSummary[]>([])
+const selectedDate = ref<string | null>(null)
 
 const totalPages = computed(() => Math.max(1, Math.ceil(notes.total / (notes.query.size ?? 20))))
 const currentPage = computed(() => notes.query.page ?? 1)
+const visibleNotes = computed(() => {
+  const date = selectedDate.value
+  if (date === null) return notes.list
+  return calendarNotes.value.filter((note) => noteDateKey(note.updatedAt) === date)
+})
+
+/** 日历需要整月标记，不受列表分页影响；按后端允许的最大页大小逐页取回。 */
+async function refreshCalendar(): Promise<void> {
+  const isArchived = scope.value === 'archived'
+  try {
+    const first = await noteApi.list({ isArchived, page: 1, size: CALENDAR_PAGE_SIZE })
+    const collected = [...first.records]
+    const pages = Math.ceil(first.total / CALENDAR_PAGE_SIZE)
+    for (let page = 2; page <= pages; page += 1) {
+      const next = await noteApi.list({ isArchived, page, size: CALENDAR_PAGE_SIZE })
+      collected.push(...next.records)
+    }
+    calendarNotes.value = collected
+  } catch {
+    calendarNotes.value = []
+  }
+}
 
 async function load(): Promise<void> {
   error.value = ''
   try {
     await notes.fetchList({ isArchived: scope.value === 'archived' })
+    await refreshCalendar()
   } catch (caught) {
     error.value = caught instanceof Error ? caught.message : '笔记加载失败'
   }
@@ -29,6 +61,7 @@ onMounted(load)
 
 async function changeScope(next: Scope): Promise<void> {
   scope.value = next
+  selectedDate.value = null
   await load()
 }
 
@@ -46,9 +79,14 @@ async function run(action: () => Promise<void>): Promise<void> {
   error.value = ''
   try {
     await action()
+    await refreshCalendar()
   } catch (caught) {
     error.value = caught instanceof Error ? caught.message : '操作失败'
   }
+}
+
+function selectDate(date: string | null): void {
+  selectedDate.value = date
 }
 
 function open(id: number): void {
@@ -64,70 +102,127 @@ async function remove(note: NoteSummary): Promise<void> {
 
 <template>
   <section class="page">
-    <header class="head">
-      <h1>我的笔记</h1>
-      <RouterLink class="btn btn-primary" :to="{ name: 'note-new' }">新建笔记</RouterLink>
-    </header>
+    <div class="layout">
+      <div class="rail">
+        <TodayTasks />
+        <div class="col">
+          <TimePanel />
+          <NoteCalendar :notes="calendarNotes" :selected="selectedDate" @select="selectDate" />
+        </div>
+      </div>
 
-    <nav class="scopes">
-      <button
-        :class="['btn', { active: scope === 'active' }]"
-        type="button"
-        @click="changeScope('active')"
-      >
-        全部笔记
-      </button>
-      <button
-        :class="['btn', { active: scope === 'archived' }]"
-        type="button"
-        @click="changeScope('archived')"
-      >
-        已归档
-      </button>
-    </nav>
+      <div class="content">
+        <header class="head">
+          <h1>我的笔记</h1>
+          <div class="head-actions">
+            <span v-if="selectedDate !== null" class="filter-chip">
+              {{ selectedDate }} · {{ visibleNotes.length }} 篇
+              <button type="button" aria-label="清除日期筛选" @click="selectDate(null)">×</button>
+            </span>
+            <RouterLink class="btn btn-primary" :to="{ name: 'note-new' }">新建笔记</RouterLink>
+          </div>
+        </header>
 
-    <p v-if="error !== ''" class="form-error">{{ error }}</p>
+        <nav class="scopes">
+          <button
+            :class="['btn', { active: scope === 'active' }]"
+            type="button"
+            @click="changeScope('active')"
+          >
+            全部笔记
+          </button>
+          <button
+            :class="['btn', { active: scope === 'archived' }]"
+            type="button"
+            @click="changeScope('archived')"
+          >
+            已归档
+          </button>
+        </nav>
 
-    <p v-if="notes.loading" class="muted">加载中…</p>
+        <p v-if="error !== ''" class="form-error">{{ error }}</p>
 
-    <p v-else-if="notes.list.length === 0" class="muted empty">
-      {{ scope === 'archived' ? '还没有归档的笔记' : '还没有笔记，点击右上角新建一篇' }}
-    </p>
+        <p v-if="notes.loading" class="muted">加载中…</p>
 
-    <ul v-else class="list">
-      <NoteItem
-        v-for="note in notes.list"
-        :key="note.id"
-        :note="note"
-        @open="open"
-        @toggle-pin="(id) => run(() => notes.togglePin(id))"
-        @toggle-archive="(id) => run(() => notes.toggleArchive(id))"
-        @reindex="(id) => run(() => notes.reindex(id))"
-        @remove="remove"
-      />
-    </ul>
+        <p v-else-if="visibleNotes.length === 0" class="muted empty">
+          {{
+            selectedDate !== null
+              ? '那天没有笔记'
+              : scope === 'archived'
+                ? '还没有归档的笔记'
+                : '还没有笔记，点击右上角新建一篇'
+          }}
+        </p>
 
-    <footer v-if="totalPages > 1" class="pager">
-      <button class="btn" type="button" :disabled="currentPage <= 1" @click="goToPage(currentPage - 1)">
-        上一页
-      </button>
-      <span class="muted">{{ currentPage }} / {{ totalPages }}（共 {{ notes.total }} 条）</span>
-      <button
-        class="btn"
-        type="button"
-        :disabled="currentPage >= totalPages"
-        @click="goToPage(currentPage + 1)"
-      >
-        下一页
-      </button>
-    </footer>
+        <ul v-else class="list">
+          <NoteItem
+            v-for="note in visibleNotes"
+            :key="note.id"
+            :note="note"
+            @open="open"
+            @toggle-pin="(id) => run(() => notes.togglePin(id))"
+            @toggle-archive="(id) => run(() => notes.toggleArchive(id))"
+            @reindex="(id) => run(() => notes.reindex(id))"
+            @remove="remove"
+          />
+        </ul>
+
+        <footer v-if="selectedDate === null && totalPages > 1" class="pager">
+          <button class="btn" type="button" :disabled="currentPage <= 1" @click="goToPage(currentPage - 1)">
+            上一页
+          </button>
+          <span class="muted">{{ currentPage }} / {{ totalPages }}（共 {{ notes.total }} 条）</span>
+          <button
+            class="btn"
+            type="button"
+            :disabled="currentPage >= totalPages"
+            @click="goToPage(currentPage + 1)"
+          >
+            下一页
+          </button>
+        </footer>
+      </div>
+    </div>
   </section>
 </template>
 
 <style scoped>
+/* 覆盖全局 .page 的 1120px 上限：本页要撑满可用宽度，让左栏贴左、笔记列居中 */
 .page {
-  max-width: 900px;
-  margin: 0 auto;
+  max-width: none;
+  width: 100%;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 480px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-8);
+}
+
+/* 左栏：待办纵向占满，右侧是「时间 + 日历」竖排 */
+.rail {
+  position: sticky;
+  top: var(--space-8);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  align-items: stretch;
+  gap: var(--space-3);
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* 笔记列在左栏右侧的剩余空间里居中 */
+.content {
+  width: 100%;
+  max-width: 720px;
+  min-width: 0;
+  margin-inline: auto;
 }
 
 .head {
@@ -142,6 +237,35 @@ async function remove(note: NoteSummary): Promise<void> {
 h1 {
   margin: 0;
   font-size: 22px;
+}
+
+.head-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.filter-chip button {
+  padding: 0 2px;
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 18px;
+  line-height: 1;
 }
 
 .scopes {
@@ -181,8 +305,54 @@ h1 {
   gap: 16px;
   margin-top: 20px;
 }
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .rail {
+    position: static;
+  }
+}
+
+/* 窗口足够宽（≥1860px）时，笔记列相对整个窗口居中，左栏叠在它左侧的留白里 */
+@media (min-width: 1860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rail {
+    grid-area: 1 / 1;
+    justify-self: start;
+    align-self: start;
+    width: 480px;
+  }
+
+  .content {
+    grid-area: 1 / 1;
+    justify-self: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .rail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .col {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .col > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
 @media (max-width: 480px) {
-  .head > .btn { width: 100%; text-align: center; }
+  .head-actions > .btn { width: 100%; text-align: center; }
   .scopes { flex-wrap: wrap; }
 }
 </style>
