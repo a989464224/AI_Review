@@ -524,7 +524,10 @@ onUnmounted(() => persistence.cancelPolling())
           <h2 class="card__title">成员列表</h2>
           <span class="card__hint">{{ users.length }} 位成员</span>
           <div class="spacer" />
-          <button class="btn btn-primary btn-sm" type="button" @click="openCreate">＋ 新增成员</button>
+          <button class="btn btn-primary btn-sm" type="button" @click="openCreate">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            新增成员
+          </button>
         </div>
         <div v-if="users.length === 0" class="panel-empty">暂无成员数据（需 ROLE_ADMIN 权限）。</div>
         <table v-else class="table">
@@ -1078,7 +1081,7 @@ onUnmounted(() => persistence.cancelPolling())
   border-radius: var(--radius);
   background: var(--success-soft);
   color: var(--success);
-  font-size: 13.5px;
+  font-size: 14px;
 }
 
 .policies {
@@ -1114,7 +1117,7 @@ onUnmounted(() => persistence.cancelPolling())
 .policy__hint {
   margin-top: 3px;
   color: var(--fg-muted);
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.6;
 }
 
@@ -1212,7 +1215,7 @@ onUnmounted(() => persistence.cancelPolling())
   height: 19px;
   margin-left: 6px;
   padding: 0 6px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 400;
   vertical-align: middle;
 }
@@ -1263,7 +1266,7 @@ onUnmounted(() => persistence.cancelPolling())
   border-radius: var(--radius);
   background: var(--bg-sunken);
   color: var(--fg-muted);
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.6;
 }
 
@@ -1306,7 +1309,7 @@ onUnmounted(() => persistence.cancelPolling())
 .task-line {
   margin: var(--space-3) 0 0;
   color: var(--fg-muted);
-  font-size: 12.5px;
+  font-size: 12px;
 }
 
 .task-line {
@@ -1373,7 +1376,7 @@ onUnmounted(() => persistence.cancelPolling())
 
 .storage-mode__hint {
   color: var(--fg-muted);
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.6;
 }
 

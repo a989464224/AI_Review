@@ -169,10 +169,9 @@ onBeforeUnmount(() => document.removeEventListener('click', closeMenu))
   flex: none;
   width: 28px;
   height: 28px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #5b8cf7, var(--accent));
-  color: #fff;
-  box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--accent-fg);
 }
 
 .brand__mark svg {
@@ -296,7 +295,7 @@ onBeforeUnmount(() => document.removeEventListener('click', closeMenu))
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--fg);
-  font-size: 13.5px;
+  font-size: 14px;
   text-align: left;
   transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
@@ -349,7 +348,7 @@ onBeforeUnmount(() => document.removeEventListener('click', closeMenu))
   border-radius: 6px;
   background: var(--fg);
   color: var(--bg);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;

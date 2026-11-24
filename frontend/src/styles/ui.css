@@ -37,17 +37,16 @@
 
 .page-title {
   margin: 0;
-  font-size: 22px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  font-size: 24px;
+  font-weight: 500;
   line-height: 1.3;
   color: var(--fg);
 }
 
 .page-sub {
-  margin: 4px 0 0;
+  margin: var(--space-1) 0 0;
   color: var(--fg-muted);
-  font-size: 13.5px;
+  font-size: 14px;
 }
 
 .page-head__actions {
@@ -100,14 +99,13 @@
 
 .card__title {
   margin: 0;
-  font-size: 14.5px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-size: 15px;
+  font-weight: 500;
 }
 
 .card__hint {
   color: var(--fg-subtle);
-  font-size: 12.5px;
+  font-size: 12px;
 }
 
 .card__body {
@@ -136,7 +134,7 @@
 
 .toolbar__label {
   color: var(--fg-subtle);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
 }
 
@@ -222,7 +220,7 @@ textarea.control {
   display: block;
   margin-bottom: 6px;
   color: var(--fg-muted);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
 }
 
@@ -285,7 +283,7 @@ textarea.control {
 .seg__item.is-active {
   background: var(--bg);
   color: var(--fg);
-  font-weight: 600;
+  font-weight: 500;
   box-shadow: var(--shadow-xs);
 }
 
@@ -293,10 +291,10 @@ textarea.control {
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  height: 22px;
-  padding: 0 8px;
-  border-radius: var(--radius-pill);
+  gap: var(--space-1);
+  height: 24px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
   background: var(--bg-soft);
   color: var(--fg-muted);
   font-size: 12px;
@@ -337,8 +335,8 @@ textarea.control {
 .tag {
   display: inline-flex;
   align-items: center;
-  height: 21px;
-  padding: 0 7px;
+  height: 24px;
+  padding: 0 var(--space-2);
   border-radius: var(--radius-sm);
   background: var(--accent-soft);
   color: var(--accent);
@@ -354,11 +352,10 @@ textarea.control {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #6f8dfb, var(--accent));
-  color: #fff;
+  background: var(--accent-soft);
+  color: var(--accent);
   font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-weight: 500;
   object-fit: cover;
   overflow: hidden;
 }
@@ -401,8 +398,8 @@ textarea.control {
 
 .empty__title {
   margin: 0;
-  font-size: 14.5px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 500;
   color: var(--fg);
 }
 
@@ -422,15 +419,13 @@ textarea.control {
 }
 
 .table th {
-  padding: 10px var(--space-4);
+  padding: var(--space-3) var(--space-4);
   border-bottom: 1px solid var(--border);
   background: var(--bg-sunken);
-  color: var(--fg-subtle);
+  color: var(--fg-muted);
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
+  font-weight: 500;
   text-align: left;
-  text-transform: uppercase;
 }
 
 .table td {
@@ -461,12 +456,13 @@ textarea.control {
 }
 
 .small {
-  font-size: 12.5px;
+  font-size: 12px;
 }
 
 .mono {
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
 }
 
 .truncate {
@@ -492,26 +488,14 @@ textarea.control {
   background: var(--border);
 }
 
-/* 列表进场：轻微上浮，避免页面切换时生硬 */
+/* 列表进场：整块一次淡入，不做逐项飞入 */
 @media (prefers-reduced-motion: no-preference) {
-  .list-enter > * {
-    animation: list-in 0.24s var(--ease) both;
+  .list-enter {
+    animation: list-in 0.16s var(--ease) both;
   }
-
-  .list-enter > *:nth-child(2) { animation-delay: 0.03s; }
-  .list-enter > *:nth-child(3) { animation-delay: 0.06s; }
-  .list-enter > *:nth-child(4) { animation-delay: 0.09s; }
-  .list-enter > *:nth-child(5) { animation-delay: 0.12s; }
-  .list-enter > *:nth-child(n + 6) { animation-delay: 0.15s; }
 }
 
 @keyframes list-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

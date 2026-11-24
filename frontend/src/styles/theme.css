@@ -1,39 +1,39 @@
 /* 全局主题变量：颜色、字体、间距、圆角、阴影统一在此定义，组件内不得硬编码色值 */
 :root {
-  /* ===== 画布与表面 ===== */
-  --bg: #ffffff;
-  --bg-canvas: #f6f7f9;
-  --bg-soft: #f2f4f7;
-  --bg-sunken: #fafbfc;
-  --bg-hover: #f3f6fb;
+  /* ===== 画布与表面：暖纸中性色阶 ===== */
+  --bg: #fdfbf7;
+  --bg-canvas: #f7f4ee;
+  --bg-soft: #f1ece2;
+  --bg-sunken: #f7f4ee;
+  --bg-hover: #efe9df;
 
-  /* ===== 文本 ===== */
-  --fg: #171a1f;
-  --fg-muted: #5d6a7a;
-  --fg-subtle: #8b95a5;
+  /* ===== 文本：三级文字角色 ===== */
+  --fg: #1f1b16;
+  --fg-muted: #5e554a;
+  --fg-subtle: #7b7266;
 
-  /* ===== 描边 ===== */
-  --border: #e4e8ef;
-  --border-strong: #d2d8e3;
+  /* ===== 描边：发丝线 ===== */
+  --border: #e5ded1;
+  --border-strong: #d3cabb;
 
   /* ===== 语义色 ===== */
-  --accent: #2f6feb;
-  --accent-hover: #2560d4;
+  --accent: #2c5570;
+  --accent-hover: #23445b;
   --accent-fg: #ffffff;
-  --accent-soft: #eef3fe;
-  --danger: #d1242f;
-  --danger-soft: #fdf1f1;
-  --success: #12805c;
-  --success-soft: #ebf7f2;
-  --warning: #a06400;
-  --warning-soft: #fdf5e6;
+  --accent-soft: #e8eef2;
+  --danger: #b2393c;
+  --danger-soft: #f9ecea;
+  --success: #2f6b4f;
+  --success-soft: #e9f2ec;
+  --warning: #8a5a12;
+  --warning-soft: #f7efe0;
 
-  /* ===== 圆角 ===== */
-  --radius-sm: 6px;
+  /* ===== 圆角：按尺寸分级，不再万物皆胶囊 ===== */
+  --radius-sm: 4px;
   --radius: 8px;
   --radius-lg: 12px;
   --radius-xl: 16px;
-  --radius-pill: 999px;
+  --radius-pill: 999px; /* 仅用于头像、开关等确需圆形的元素 */
 
   /* ===== 间距（4px 基准网格） ===== */
   --space-1: 4px;
@@ -46,25 +46,25 @@
   --space-10: 40px;
   --space-12: 48px;
 
-  /* ===== 阴影梯度 ===== */
-  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.04);
-  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04);
-  --shadow-md: 0 4px 12px -2px rgba(16, 24, 40, 0.1), 0 2px 6px -2px rgba(16, 24, 40, 0.06);
-  --shadow-lg: 0 16px 32px -12px rgba(16, 24, 40, 0.18), 0 4px 10px -4px rgba(16, 24, 40, 0.08);
-  --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+  /* ===== 阴影：暖中性、浅、克制 ===== */
+  --shadow-xs: 0 1px 2px rgba(31, 27, 22, 0.05);
+  --shadow-sm: 0 1px 3px rgba(31, 27, 22, 0.06), 0 1px 2px rgba(31, 27, 22, 0.04);
+  --shadow-md: 0 4px 12px -2px rgba(31, 27, 22, 0.09), 0 2px 6px -2px rgba(31, 27, 22, 0.05);
+  --shadow-lg: 0 16px 32px -12px rgba(31, 27, 22, 0.16), 0 4px 10px -4px rgba(31, 27, 22, 0.07);
+  --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
 
-  /* ===== 动效 ===== */
-  --ease: cubic-bezier(0.2, 0, 0.2, 1);
-  --dur-fast: 120ms;
-  --dur: 180ms;
+  /* ===== 动效：单一缓动曲线 ===== */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 130ms;
+  --dur: 200ms;
 
-  --font: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Consolas, monospace;
-  --auth-panel: #5040bb;
-  --character-purple: #6c3ff5;
-  --character-dark: #2d2d2d;
-  --character-orange: #ff9b6b;
-  --character-yellow: #e8d754;
+
+  /* ===== 签名细节：索引状态点 ===== */
+  --index-ready: #2f6b4f;
+  --index-pending: #b0a89a;
+  --index-failed: #b2393c;
 }
 
 * {
@@ -113,16 +113,14 @@ textarea {
   outline-offset: 2px;
 }
 
-/* 通用卡片：hover 轻微上浮 + 阴影（供列表项复用） */
+/* 通用卡片：hover 只做表面与描边的一档变化 */
 .card-hover {
-  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
-    transform var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
 
 .card-hover:hover {
-  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  background-color: var(--bg-hover);
 }
 
 /* 路由切换淡入过渡 */
@@ -140,9 +138,9 @@ textarea {
 .field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-2);
   margin-bottom: var(--space-4);
-  font-size: 13px;
+  font-size: 14px;
   color: var(--fg-muted);
 }
 
@@ -177,9 +175,9 @@ textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 14px;
+  gap: var(--space-2);
+  height: 36px;
+  padding: 0 var(--space-4);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg);
@@ -210,6 +208,13 @@ textarea {
   cursor: not-allowed;
 }
 
+/* 按钮内联图标：统一尺寸与线宽 */
+.btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
 .btn-primary {
   border-color: var(--accent);
   background: var(--accent);
@@ -221,13 +226,10 @@ textarea {
   border-color: var(--accent-hover);
   background: var(--accent-hover);
   color: var(--accent-fg);
-  box-shadow: 0 4px 12px -2px color-mix(in srgb, var(--accent) 35%, transparent);
-  transform: translateY(-1px);
 }
 
 .btn-primary:active:not(:disabled) {
-  transform: translateY(0) scale(0.98);
-  box-shadow: var(--shadow-xs);
+  transform: scale(0.98);
 }
 
 .btn-primary:disabled {
@@ -244,10 +246,10 @@ textarea {
 
 .form-error {
   margin: 0 0 var(--space-4);
-  padding: 10px 14px;
+  padding: var(--space-3) var(--space-4);
   border: 1px solid color-mix(in srgb, var(--danger) 24%, transparent);
   border-radius: var(--radius);
   background: var(--danger-soft);
   color: var(--danger);
-  font-size: 13.5px;
+  font-size: 14px;
 }

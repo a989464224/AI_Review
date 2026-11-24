@@ -46,7 +46,7 @@ async function submit() {
 <template>
   <AuthShell
     :title="firstRun ? '注册管理员' : '创建账号'"
-    :subtitle="firstRun ? '首次注册，请注册管理员' : '注册后即可开始记录你的笔记'"
+    :subtitle="firstRun ? '首次使用请设置管理员' : '注册后即可开始记录你的笔记'"
     :show-password="showPassword"
     :password-length="password.length"
     :is-typing="isTyping"
@@ -86,7 +86,7 @@ async function submit() {
             :type="showPassword ? 'text' : 'password'"
             name="password"
             autocomplete="new-password"
-            placeholder="请输入密码"
+            placeholder="密码"
             :readonly="submitting"
             required
           />
@@ -142,12 +142,12 @@ async function submit() {
 
 .bootstrap-hint strong {
   color: var(--accent);
-  font-size: 13.5px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .bootstrap-hint span {
   color: var(--fg-muted);
-  font-size: 12.5px;
+  font-size: 12px;
 }
 </style>
