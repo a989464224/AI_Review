@@ -46,7 +46,7 @@ const emit = defineEmits<{ remove: [resource: KnowledgeBaseResource] }>()
   flex: none;
   padding: 1px 6px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   color: var(--fg-muted);
   font-size: 12px;
 }

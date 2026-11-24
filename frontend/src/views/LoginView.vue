@@ -45,15 +45,15 @@ async function submit() {
 
 <template>
   <AuthShell
-    title="欢迎回来"
-    :subtitle="firstRun ? '首次注册，请注册管理员' : '登录后继续管理你的笔记与知识库'"
+    title="登录备忘录"
+    :subtitle="firstRun ? '首次使用请注册管理员' : '登录后继续管理你的笔记与知识库'"
     :show-password="showPassword"
     :password-length="password.length"
     :is-typing="isTyping"
   >
     <div v-if="firstRun" class="bootstrap-hint" role="note">
-      <strong>首次注册，请注册管理员</strong>
-      <span>当前实例还没有任何用户，请先注册一个管理员账号。</span>
+      <strong>首次使用需要管理员账号</strong>
+      <span>当前实例还没有用户，请先注册第一个管理员。</span>
     </div>
 
     <form class="auth-form" @submit.prevent="submit">
@@ -68,7 +68,7 @@ async function submit() {
           autocomplete="username"
           autocapitalize="off"
           spellcheck="false"
-          placeholder="请输入用户名"
+          placeholder="用户名"
           :readonly="submitting"
           @focus="isTyping = true"
           @blur="isTyping = false"
@@ -89,7 +89,7 @@ async function submit() {
             :type="showPassword ? 'text' : 'password'"
             name="password"
             autocomplete="current-password"
-            placeholder="请输入密码"
+            placeholder="密码"
             :readonly="submitting"
             required
           />
@@ -126,7 +126,7 @@ async function submit() {
     </form>
 
     <p v-if="firstRun" class="auth-alt first-run-alt">
-      还没有管理员？<RouterLink to="/register">首次注册，请注册管理员</RouterLink>
+      <RouterLink to="/register">注册管理员账号</RouterLink>
     </p>
     <p v-else class="auth-alt">还没有账号？<RouterLink to="/register">注册</RouterLink></p>
   </AuthShell>
@@ -148,13 +148,13 @@ async function submit() {
 
 .bootstrap-hint strong {
   color: var(--accent);
-  font-size: 13.5px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .bootstrap-hint span {
   color: var(--fg-muted);
-  font-size: 12.5px;
+  font-size: 12px;
 }
 
 .first-run-alt {

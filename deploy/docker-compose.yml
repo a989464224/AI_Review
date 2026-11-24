@@ -46,6 +46,7 @@ services:
       timeout: 3s
       retries: 12
   backend:
+    image: aireview-backend:${AIREVIEW_VERSION:-0.0.1-SNAPSHOT}
     build:
       context: ../backend
     environment:
@@ -74,6 +75,7 @@ services:
       milvus:
         condition: service_started
   frontend:
+    image: aireview-frontend:${AIREVIEW_VERSION:-0.0.1-SNAPSHOT}
     build:
       context: ../frontend
     ports: ["${FRONTEND_PORT:-8088}:80"]

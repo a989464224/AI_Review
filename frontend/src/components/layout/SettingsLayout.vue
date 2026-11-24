@@ -120,9 +120,8 @@ const accountItems = [
   margin: 0 0 var(--space-1);
   padding: 0 var(--space-2);
   color: var(--fg-subtle);
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .side__label--group {
@@ -139,7 +138,7 @@ const accountItems = [
   padding: 0 var(--space-3);
   border-radius: var(--radius);
   color: var(--fg-muted);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
   transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);

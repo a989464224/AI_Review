@@ -258,14 +258,14 @@ onMounted(load)
   align-items: start;
 }
 
-/* 左侧资料卡：顶部一条浅色渐变带，头像压在分界线上 */
+/* 左侧资料卡：顶部一条平坦色带，头像压在分界线上 */
 .profile {
   overflow: hidden;
 }
 
 .profile__hero {
   height: 62px;
-  background: linear-gradient(120deg, #dfe9ff, #eef3fe 55%, #f7f9fd);
+  background: var(--bg-soft);
 }
 
 .profile__body {
@@ -283,23 +283,22 @@ onMounted(load)
 }
 
 .profile__name {
-  margin: var(--space-3) 0 2px;
-  font-size: 17px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: 18px;
+  font-weight: 500;
 }
 
 .profile__handle {
   margin: 0;
   color: var(--fg-subtle);
-  font-size: 12.5px;
+  font-size: 12px;
 }
 
 .profile__roles {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 5px;
+  gap: var(--space-1);
   margin-top: var(--space-3);
 }
 
@@ -323,7 +322,7 @@ onMounted(load)
 
 .profile__meta dt {
   color: var(--fg-subtle);
-  font-size: 11.5px;
+  font-size: 12px;
 }
 
 .profile__meta dd {
@@ -349,7 +348,7 @@ onMounted(load)
 .field-note {
   align-self: flex-end;
   color: var(--fg-subtle);
-  font-size: 11.5px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -383,7 +382,7 @@ onMounted(load)
   gap: var(--space-2);
   padding: var(--space-6);
   color: var(--fg-muted);
-  font-size: 13.5px;
+  font-size: 14px;
 }
 
 .spinner {
