@@ -335,6 +335,37 @@ h1 {
   }
 }
 
+/* 中等宽度（1280–1859px）：左右留白放不下 480px 的双列左栏，若仍用双列，
+   笔记列只能挤到右侧贴边（1440px 屏实测偏右 288px）。这里把左栏收窄为
+   280px 单列（待办 → 时间 → 日历竖排），笔记列宽度取「留白两侧各留
+   296px」后的余量，从而在常见笔记本屏幕上仍然居中。
+   下限 1240 的由来：1280 宽屏幕扣掉滚动条约 1264，仍需居中；更窄时笔记列会缩到 536px 以下，可读性下降，退回流式布局。 */
+@media (min-width: 1240px) and (max-width: 1859px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rail {
+    grid-area: 1 / 1;
+    justify-self: start;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    width: 280px;
+  }
+
+  /* 时间卡与日历原本在 .col 里竖排，这里让它们直接成为左栏的 flex 子项 */
+  .col {
+    display: contents;
+  }
+
+  .content {
+    grid-area: 1 / 1;
+    justify-self: center;
+    max-width: min(720px, 100% - 592px);
+  }
+}
+
 @media (max-width: 640px) {
   .rail {
     grid-template-columns: minmax(0, 1fr);

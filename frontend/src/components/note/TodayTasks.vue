@@ -408,6 +408,14 @@ function remove(id: string): void {
   font-size: 11px;
 }
 
+/* 中等宽度（1240–1859px）下左栏改为单列堆叠，待办卡不再被拉伸到整列高，
+   列表若不限高会撑到数百像素、把左栏顶出视口，这里限制为 4 行左右 */
+@media (min-width: 1240px) and (max-width: 1859px) {
+  .list {
+    max-height: 176px;
+  }
+}
+
 @media (max-width: 640px) {
   .list {
     max-height: 200px;
