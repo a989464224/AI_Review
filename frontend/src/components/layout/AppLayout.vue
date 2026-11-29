@@ -26,19 +26,52 @@ const initial = computed(() => displayName.value.slice(0, 1).toUpperCase())
 
 const menuOpen = ref(false)
 const menuRef = ref<HTMLElement | null>(null)
+const userButtonRef = ref<HTMLElement | null>(null)
+const menuElRef = ref<HTMLElement | null>(null)
+const menuStyle = ref({ left: '0px', bottom: '0px' })
 
-function closeMenu(event: MouseEvent): void {
-  if (menuRef.value !== null && !menuRef.value.contains(event.target as Node)) menuOpen.value = false
+// 菜单挂到 body 后不再受侧栏定位影响，按按钮位置固定在视口上
+function openMenu(): void {
+  const rect = userButtonRef.value?.getBoundingClientRect()
+  if (rect !== undefined) {
+    menuStyle.value = {
+      left: `${rect.right + 8}px`,
+      bottom: `${window.innerHeight - rect.bottom}px`,
+    }
+  }
+  menuOpen.value = true
+}
+
+function closeMenu(): void {
+  menuOpen.value = false
+}
+
+function onDocumentClick(event: MouseEvent): void {
+  const target = event.target as Node
+  if (menuRef.value?.contains(target) === true || menuElRef.value?.contains(target) === true) return
+  menuOpen.value = false
+}
+
+function onKeydown(event: KeyboardEvent): void {
+  if (event.key === 'Escape') menuOpen.value = false
 }
 
 async function logout(): Promise<void> {
-  menuOpen.value = false
+  closeMenu()
   auth.logout()
   await router.replace({ name: 'login' })
 }
 
-onMounted(() => document.addEventListener('click', closeMenu))
-onBeforeUnmount(() => document.removeEventListener('click', closeMenu))
+onMounted(() => {
+  document.addEventListener('click', onDocumentClick)
+  document.addEventListener('keydown', onKeydown)
+  window.addEventListener('resize', closeMenu)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('click', onDocumentClick)
+  document.removeEventListener('keydown', onKeydown)
+  window.removeEventListener('resize', closeMenu)
+})
 </script>
 
 <template>
@@ -82,13 +115,14 @@ onBeforeUnmount(() => document.removeEventListener('click', closeMenu))
       <div class="side-foot">
         <div ref="menuRef" class="menu-wrap">
           <button
+            ref="userButtonRef"
             class="user"
             :class="{ 'menu-open': menuOpen }"
             type="button"
             :data-tip="displayName"
             :aria-expanded="menuOpen"
             aria-haspopup="menu"
-            @click="menuOpen = !menuOpen"
+            @click="menuOpen ? closeMenu() : openMenu()"
           >
             <span class="avatar avatar--sm">{{ initial }}</span>
             <span class="user__name">{{ displayName }}</span>
@@ -97,18 +131,21 @@ onBeforeUnmount(() => document.removeEventListener('click', closeMenu))
             </svg>
           </button>
 
-          <div v-if="menuOpen" class="menu" role="menu">
-            <RouterLink class="menu__item" :to="{ name: 'profile' }" role="menuitem" @click="menuOpen = false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 6h16M4 12h16M4 18h16M8 4v4M16 10v4M10 16v4" />
-              </svg>
-              设置
-            </RouterLink>
-            <hr class="menu__sep" />
-            <button class="menu__item menu__item--danger" type="button" role="menuitem" @click="logout">
-              退出登录
-            </button>
-          </div>
+          <!-- 挂到 body 的固定层：不受侧栏及各页面组件层叠影响，始终显示在最前面 -->
+          <Teleport to="body">
+            <div v-if="menuOpen" ref="menuElRef" class="menu" role="menu" :style="menuStyle">
+              <RouterLink class="menu__item" :to="{ name: 'profile' }" role="menuitem" @click="closeMenu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 6h16M4 12h16M4 18h16M8 4v4M16 10v4M10 16v4" />
+                </svg>
+                设置
+              </RouterLink>
+              <hr class="menu__sep" />
+              <button class="menu__item menu__item--danger" type="button" role="menuitem" @click="logout">
+                退出登录
+              </button>
+            </div>
+          </Teleport>
         </div>
       </div>
     </aside>
@@ -262,12 +299,10 @@ onBeforeUnmount(() => document.removeEventListener('click', closeMenu))
   background: var(--bg-soft);
 }
 
-/* 菜单从账户按钮向右弹出，避免被侧栏裁切 */
+/* 菜单挂到 body 并固定在视口最前层，避免被页面内的 sticky / 组件覆盖 */
 .menu {
-  position: absolute;
-  bottom: 0;
-  left: calc(100% + var(--space-2));
-  z-index: 30;
+  position: fixed;
+  z-index: 10000;
   min-width: 168px;
   padding: 5px;
   border: 1px solid var(--border);
