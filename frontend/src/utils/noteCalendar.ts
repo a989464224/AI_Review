@@ -1,17 +1,1 @@
-/** 从后端下发的本地时间字符串中取出 YYYY-MM-DD；无效值返回 null。 */
-export function noteDateKey(value: string | null | undefined): string | null {
-  if (typeof value !== 'string' || value.length < 10) return null
-  const key = value.slice(0, 10)
-  return /^\d{4}-\d{2}-\d{2}$/.test(key) ? key : null
-}
-
-/** 按日期统计笔记数量，供日历标记使用。 */
-export function countNotesByDate(notes: readonly { updatedAt: string }[]): Map<string, number> {
-  const counts = new Map<string, number>()
-  for (const note of notes) {
-    const key = noteDateKey(note.updatedAt)
-    if (key === null) continue
-    counts.set(key, (counts.get(key) ?? 0) + 1)
-  }
-  return counts
-}
+LyoqIOS7juWQjuerr+S4i+WPkeeahOacrOWcsOaXtumXtOWtl+espuS4suS4reWPluWHuiBZWVlZLU1NLURE77yb5peg5pWI5YC86L+U5ZueIG51bGzjgIIgKi8KZXhwb3J0IGZ1bmN0aW9uIG5vdGVEYXRlS2V5KHZhbHVlOiBzdHJpbmcgfCBudWxsIHwgdW5kZWZpbmVkKTogc3RyaW5nIHwgbnVsbCB7CiAgaWYgKHR5cGVvZiB2YWx1ZSAhPT0gJ3N0cmluZycgfHwgdmFsdWUubGVuZ3RoIDwgMTApIHJldHVybiBudWxsCiAgY29uc3Qga2V5ID0gdmFsdWUuc2xpY2UoMCwgMTApCiAgcmV0dXJuIC9eXGR7NH0tXGR7Mn0tXGR7Mn0kLy50ZXN0KGtleSkgPyBrZXkgOiBudWxsCn0KCi8qKiDmjInliJvlu7rml6XmnJ/nu5/orqHnrJTorrDmlbDph4/vvIzkvpvml6XljobmoIforrDkuI7ml6XmnJ/nrZvpgInkvb/nlKjjgIIgKi8KZXhwb3J0IGZ1bmN0aW9uIGNvdW50Tm90ZXNCeURhdGU8VCBleHRlbmRzIHsgY3JlYXRlZEF0OiBzdHJpbmcgfT4obm90ZXM6IHJlYWRvbmx5IFRbXSk6IE1hcDxzdHJpbmcsIG51bWJlcj4gewogIGNvbnN0IGNvdW50cyA9IG5ldyBNYXA8c3RyaW5nLCBudW1iZXI+KCkKICBmb3IgKGNvbnN0IG5vdGUgb2Ygbm90ZXMpIHsKICAgIGNvbnN0IGtleSA9IG5vdGVEYXRlS2V5KG5vdGUuY3JlYXRlZEF0KQogICAgaWYgKGtleSA9PT0gbnVsbCkgY29udGludWUKICAgIGNvdW50cy5zZXQoa2V5LCAoY291bnRzLmdldChrZXkpID8/IDApICsgMSkKICB9CiAgcmV0dXJuIGNvdW50cwp9Cg==
