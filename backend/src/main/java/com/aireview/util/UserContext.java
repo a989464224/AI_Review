@@ -10,6 +10,13 @@ import com.aireview.common.ResultCode;
 public final class UserContext {
     private static final ThreadLocal<Long> CURRENT_USER = new ThreadLocal<>();
 
+    /**
+     * 请求结束时供请求日志过滤器读取的用户 ID 属性名。由 {@code JwtInterceptor} 在
+     * {@code afterCompletion} 清理 ThreadLocal 前写入——过滤器在过滤器链尾才拿到控制权，
+     * 此时 {@code UserContext} 已被清空，只能通过该 request attribute 取到本次请求的用户。
+     */
+    public static final String ATTRIBUTE_USER_ID = UserContext.class.getName() + ".userId";
+
     private UserContext() {
     }
 

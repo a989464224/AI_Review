@@ -16,13 +16,16 @@ import type {
   IdentityProvider,
   IdentityProviderPayload,
   InstanceSetting,
+  LogEntry,
+  LogLevelFilter,
   RagConfig,
 } from '../types/admin'
+import { logLevelClass } from '../utils/logs'
 
-type Section = 'users' | 'policies' | 'rag' | 'persistence' | 'attachments' | 'providers' | 'settings'
+type Section = 'users' | 'policies' | 'rag' | 'persistence' | 'attachments' | 'providers' | 'settings' | 'logs'
 type RoleChoice = 'ROLE_ADMIN' | 'ROLE_USER'
 
-const SECTION_IDS: Section[] = ['users', 'policies', 'rag', 'persistence', 'attachments', 'providers', 'settings']
+const SECTION_IDS: Section[] = ['users', 'policies', 'rag', 'persistence', 'attachments', 'providers', 'settings', 'logs']
 
 const route = useRoute()
 const auth = useAuthStore()
@@ -55,6 +58,7 @@ const sectionTitles: Record<Section, { title: string; sub: string }> = {
   persistence: { title: '数据持久化', sub: '管理数据快照的目录、周期、历史与恢复' },
   attachments: { title: '附件存储', sub: '选择新附件的保存位置：本地文件系统或应用数据库' },
   providers: { title: '身份源', sub: '管理 OIDC / SSO 身份提供商' },
+  logs: { title: '运行日志', sub: '查看应用运行日志，支持按级别、关键字与 traceId 筛选' },
   settings: { title: '原始设置', sub: '实例设置键值表，同名 key 会被覆盖' },
 }
 
@@ -81,6 +85,7 @@ function loadSection(next: Section): void {
   else if (next === 'persistence') void loadPersistencePanel()
   else if (next === 'attachments') void loadAttachmentStoragePanel()
   else if (next === 'providers') void loadProviders()
+  else if (next === 'logs') void loadLogs(true)
   else void loadSettings()
 }
 
@@ -498,6 +503,57 @@ function editSetting(setting: InstanceSetting): void {
   settingName.value = setting.name
   settingValue.value = setting.value ?? ''
   settingDescription.value = setting.description ?? ''
+}
+
+// ---- 运行日志 ----
+const logLevel = ref<LogLevelFilter>('ALL')
+const logKeyword = ref('')
+const logTraceId = ref('')
+const logItems = ref<LogEntry[]>([])
+const logNextPage = ref(1)
+const logTotal = ref(0)
+const logHasMore = ref(false)
+const logLoading = ref(false)
+const expandedLog = ref<number | null>(null)
+
+async function loadLogs(reset: boolean): Promise<void> {
+  if (logLoading.value) return
+  logLoading.value = true
+  error.value = ''
+  try {
+    const page = reset ? 1 : logNextPage.value
+    const data = await adminApi.logs({
+      page,
+      size: 50,
+      level: logLevel.value,
+      keyword: logKeyword.value,
+      traceId: logTraceId.value,
+    })
+    logItems.value = reset ? data.items : [...logItems.value, ...data.items]
+    logNextPage.value = page + 1
+    logTotal.value = data.total
+    logHasMore.value = data.hasMore
+  } catch (caught) {
+    error.value = caught instanceof Error ? caught.message : '加载日志失败'
+  } finally {
+    logLoading.value = false
+  }
+}
+
+function refreshLogs(): void {
+  void loadLogs(true)
+}
+
+function loadMoreLogs(): void {
+  void loadLogs(false)
+}
+
+function applyLogFilters(): void {
+  void loadLogs(true)
+}
+
+function toggleLog(index: number): void {
+  expandedLog.value = expandedLog.value === index ? null : index
 }
 
 onMounted(() => loadSection(section.value))
@@ -953,6 +1009,57 @@ onUnmounted(() => persistence.cancelPolling())
         </table>
       </section>
 
+      <!-- 运行日志 -->
+      <section v-else-if="section === 'logs'" class="card">
+        <div class="card__head">
+          <h2 class="card__title">运行日志</h2>
+          <span class="card__hint">共 {{ logTotal }} 条</span>
+          <div class="spacer" />
+          <button class="btn btn-ghost btn-sm" type="button" :disabled="logLoading" @click="refreshLogs">
+            {{ logLoading ? '加载中…' : '刷新' }}
+          </button>
+        </div>
+        <div class="card__body">
+          <div class="log-toolbar">
+            <select v-model="logLevel" class="control" aria-label="日志级别" @change="applyLogFilters">
+              <option value="ALL">全部级别</option>
+              <option value="INFO">INFO</option>
+              <option value="WARN">WARN</option>
+              <option value="ERROR">ERROR</option>
+            </select>
+            <input v-model="logKeyword" class="control" type="text" placeholder="关键字搜索" @keyup.enter="applyLogFilters" />
+            <input v-model="logTraceId" class="control mono" type="text" placeholder="traceId" @keyup.enter="applyLogFilters" />
+            <button class="btn btn-ghost btn-sm" type="button" @click="applyLogFilters">筛选</button>
+          </div>
+
+          <p v-if="logItems.length === 0 && !logLoading" class="panel-empty">暂无日志</p>
+          <div v-else class="log-list">
+            <div v-for="(item, index) in logItems" :key="`${index}-${item.timestamp}`" class="log-row">
+              <div class="log-row__meta">
+                <span class="log-row__time mono">{{ item.timestamp || '—' }}</span>
+                <span class="log-level" :class="logLevelClass(item.level)">{{ item.level }}</span>
+                <span v-if="item.traceId" class="log-row__trace mono" :title="item.traceId">{{ item.traceId }}</span>
+              </div>
+              <div class="log-row__body">
+                <span class="log-row__logger mono">{{ item.logger || '—' }}</span>
+                <div
+                  class="log-row__message"
+                  :class="{ 'is-expanded': expandedLog === index }"
+                  :title="item.message"
+                  @click="toggleLog(index)"
+                >{{ item.message }}</div>
+              </div>
+            </div>
+          </div>
+
+          <div v-if="logHasMore" class="log-more">
+            <button class="btn btn-ghost btn-sm" type="button" :disabled="logLoading" @click="loadMoreLogs">
+              {{ logLoading ? '加载中…' : '加载更多' }}
+            </button>
+          </div>
+        </div>
+      </section>
+
       <!-- 原始设置 -->
       <section v-else class="card">
         <div class="card__head">
@@ -1395,6 +1502,117 @@ onUnmounted(() => persistence.cancelPolling())
 .btn.is-disabled {
   opacity: 0.6;
   pointer-events: none;
+}
+
+/* ---- 运行日志 ---- */
+.log-toolbar {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-sunken);
+}
+
+.log-toolbar select {
+  flex: none;
+  width: 132px;
+}
+
+.log-toolbar input {
+  flex: 1;
+  min-width: 0;
+}
+
+.log-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.log-row {
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--border);
+}
+
+.log-row:last-child {
+  border-bottom: none;
+}
+
+.log-row__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: 4px;
+}
+
+.log-row__time {
+  color: var(--fg-muted);
+  font-size: 12px;
+}
+
+.log-level {
+  flex: none;
+  padding: 1px 7px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.log-level--info {
+  color: var(--fg);
+  background: var(--bg-soft);
+}
+
+.log-level--warn {
+  color: var(--warning);
+  background: var(--warning-soft);
+}
+
+.log-level--error {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.log-row__trace {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg-subtle);
+  font-size: 12px;
+}
+
+.log-row__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.log-row__logger {
+  color: var(--fg-muted);
+  font-size: 12px;
+}
+
+.log-row__message {
+  color: var(--fg);
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.log-row__message.is-expanded {
+  white-space: pre-wrap;
+  word-break: break-all;
+  overflow: visible;
+}
+
+.log-more {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--border);
 }
 
 @media (max-width: 720px) {

@@ -67,6 +67,9 @@ public class JwtInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler)
         throws IOException {
+        // HandlerInterceptor.afterCompletion 不会在这里返回 false 时调用；清理前一请求
+        // 可能留下的上下文，避免拒绝请求后紧随的匿名请求记录到上一个用户。
+        UserContext.clear();
         if (HttpMethod.OPTIONS.matches(request.getMethod())) {
             return true;
         }
@@ -175,6 +178,9 @@ public class JwtInterceptor implements HandlerInterceptor {
     @Override
     public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler,
         Exception exception) {
+        // 请求日志过滤器在过滤器链尾才记录日志，此时本方法已清理 ThreadLocal，
+        // 因此先把当前用户 ID 写入 request attribute 供其读取，再清理，避免串号。
+        request.setAttribute(UserContext.ATTRIBUTE_USER_ID, UserContext.get());
         // 线程复用，必须清理，否则会串号
         UserContext.clear();
     }

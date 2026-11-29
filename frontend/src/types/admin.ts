@@ -55,3 +55,24 @@ export type RagConfig = {
   apiKey: string
   model: string
 }
+
+/** 单条运行日志。raw 为脱敏后的完整日志行。 */
+export type LogEntry = {
+  timestamp: string
+  level: string
+  traceId: string | null
+  logger: string
+  message: string
+  raw: string
+}
+
+/** 运行日志分页结果，按时间倒序。 */
+export type LogPage = {
+  items: LogEntry[]
+  page: number
+  size: number
+  total: number
+  hasMore: boolean
+}
+
+export type LogLevelFilter = 'ALL' | 'INFO' | 'WARN' | 'ERROR'

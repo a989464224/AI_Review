@@ -37,6 +37,13 @@ jwt:
 server:
   port: ${SERVER_PORT:8080}
 
+logging:
+  file:
+    name: ${LOG_FILE:logs/aireview.log}
+  level:
+    root: ${LOG_LEVEL_ROOT:INFO}
+    com.aireview: ${LOG_LEVEL_APP:INFO}
+
 ai-review:
   auth:
     # 状态存储：redis（生产） / memory（测试或单机轻量部署，不依赖 Redis）

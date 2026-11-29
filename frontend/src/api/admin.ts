@@ -1,4 +1,6 @@
 import { del, patch, post, put, request } from './request'
+import { buildLogQuery } from '../utils/logs'
+import type { LogQueryParams } from '../utils/logs'
 import type {
   AdminUser,
   BootstrapStatus,
@@ -7,6 +9,7 @@ import type {
   IdentityProviderPayload,
   InstanceSetting,
   InstanceSettingPayload,
+  LogPage,
 } from '../types/admin'
 
 function segment(value: string): string {
@@ -50,4 +53,7 @@ export const adminApi = {
     put<null>(`/api/admin/users/${id}/password`, { newPassword }),
   changeUsername: (id: number, newUsername: string) =>
     put<null>(`/api/admin/users/${id}/username`, { newUsername }),
+  /** 运行日志查询：支持分页、级别、关键字与 traceId 筛选。 */
+  logs: (params: LogQueryParams = {}) =>
+    request<LogPage>(`/api/admin/logs${buildLogQuery(params)}`),
 }
