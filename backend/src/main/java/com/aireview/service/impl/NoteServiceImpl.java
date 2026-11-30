@@ -1,1 +1,179 @@
-cGFja2FnZSBjb20uYWlyZXZpZXcuc2VydmljZS5pbXBsOwoKaW1wb3J0IGNvbS5haXJldmlldy5jb21tb24uQnVzaW5lc3NFeGNlcHRpb247CmltcG9ydCBjb20uYWlyZXZpZXcuY29tbW9uLlBhZ2VSZXN1bHQ7CmltcG9ydCBjb20uYWlyZXZpZXcuY29tbW9uLlJlc3VsdENvZGU7CmltcG9ydCBjb20uYWlyZXZpZXcuZHRvLk5vdGVDcmVhdGVSZXF1ZXN0OwppbXBvcnQgY29tLmFpcmV2aWV3LmR0by5Ob3RlUXVlcnlSZXF1ZXN0OwppbXBvcnQgY29tLmFpcmV2aWV3LmR0by5Ob3RlU3VtbWFyeVZPOwppbXBvcnQgY29tLmFpcmV2aWV3LmR0by5Ob3RlVXBkYXRlUmVxdWVzdDsKaW1wb3J0IGNvbS5haXJldmlldy5kdG8uTm90ZVZPOwppbXBvcnQgY29tLmFpcmV2aWV3LmVudGl0eS5Ob3RlOwppbXBvcnQgY29tLmFpcmV2aWV3LmluZGV4LkluZGV4aW5nU2VydmljZTsKaW1wb3J0IGNvbS5haXJldmlldy5pbmRleC5SZXNvdXJjZVR5cGU7CmltcG9ydCBjb20uYWlyZXZpZXcubWFwcGVyLk5vdGVNYXBwZXI7CmltcG9ydCBjb20uYWlyZXZpZXcuc2VjdXJpdHkuT3duZXJzaGlwU2VydmljZTsKaW1wb3J0IGNvbS5haXJldmlldy5zZXJ2aWNlLktub3dsZWRnZUJhc2VTZXJ2aWNlOwppbXBvcnQgY29tLmFpcmV2aWV3LnNlcnZpY2UuTm90ZVNlcnZpY2U7CmltcG9ydCBjb20uYWlyZXZpZXcudXRpbC5Vc2VyQ29udGV4dDsKaW1wb3J0IGNvbS5iYW9taWRvdS5teWJhdGlzcGx1cy5jb3JlLmNvbmRpdGlvbnMucXVlcnkuTGFtYmRhUXVlcnlXcmFwcGVyOwppbXBvcnQgY29tLmJhb21pZG91Lm15YmF0aXNwbHVzLmNvcmUudG9vbGtpdC5XcmFwcGVyczsKaW1wb3J0IGNvbS5iYW9taWRvdS5teWJhdGlzcGx1cy5leHRlbnNpb24ucGx1Z2lucy5wYWdpbmF0aW9uLlBhZ2U7CmltcG9ydCBqYXZhLnV0aWwuTGlzdDsKaW1wb3J0IGphdmEudXRpbC5PYmplY3RzOwppbXBvcnQgamF2YS51dGlsLmZ1bmN0aW9uLkNvbnN1bWVyOwppbXBvcnQgb3JnLnNwcmluZ2ZyYW1ld29yay5zdGVyZW90eXBlLlNlcnZpY2U7CmltcG9ydCBvcmcuc3ByaW5nZnJhbWV3b3JrLnRyYW5zYWN0aW9uLmFubm90YXRpb24uVHJhbnNhY3Rpb25hbDsKCkBTZXJ2aWNlCnB1YmxpYyBjbGFzcyBOb3RlU2VydmljZUltcGwgaW1wbGVtZW50cyBOb3RlU2VydmljZSB7CiAgICAvKiog5pyq57Si5byV77ya5paw5bu656yU6K6w55qE5Yid5aeL54q25oCB77yM5q2j5paH5Y+Y5pu05ZCO5Lmf5Lya5Zue5Yiw5q2k54q25oCB77yM562J5b6F55So5oi35omL5Yqo57Si5byV44CCICovCiAgICBwcml2YXRlIHN0YXRpYyBmaW5hbCBTdHJpbmcgSU5ERVhfU1RBVFVTX1BFTkRJTkcgPSAiUEVORElORyI7CgogICAgcHJpdmF0ZSBmaW5hbCBOb3RlTWFwcGVyIG5vdGVNYXBwZXI7CiAgICBwcml2YXRlIGZpbmFsIEluZGV4aW5nU2VydmljZSBpbmRleGluZ1NlcnZpY2U7CiAgICBwcml2YXRlIGZpbmFsIEtub3dsZWRnZUJhc2VTZXJ2aWNlIGtub3dsZWRnZUJhc2VTZXJ2aWNlOwogICAgcHJpdmF0ZSBmaW5hbCBPd25lcnNoaXBTZXJ2aWNlIG93bmVyc2hpcFNlcnZpY2U7CgogICAgcHVibGljIE5vdGVTZXJ2aWNlSW1wbChOb3RlTWFwcGVyIG5vdGVNYXBwZXIsIEluZGV4aW5nU2VydmljZSBpbmRleGluZ1NlcnZpY2UsCiAgICAgICAgS25vd2xlZGdlQmFzZVNlcnZpY2Uga25vd2xlZGdlQmFzZVNlcnZpY2UsIE93bmVyc2hpcFNlcnZpY2Ugb3duZXJzaGlwU2VydmljZSkgewogICAgICAgIHRoaXMubm90ZU1hcHBlciA9IG5vdGVNYXBwZXI7CiAgICAgICAgdGhpcy5pbmRleGluZ1NlcnZpY2UgPSBpbmRleGluZ1NlcnZpY2U7CiAgICAgICAgdGhpcy5rbm93bGVkZ2VCYXNlU2VydmljZSA9IGtub3dsZWRnZUJhc2VTZXJ2aWNlOwogICAgICAgIHRoaXMub3duZXJzaGlwU2VydmljZSA9IG93bmVyc2hpcFNlcnZpY2U7CiAgICB9CgogICAgQE92ZXJyaWRlCiAgICBwdWJsaWMgUGFnZVJlc3VsdDxOb3RlU3VtbWFyeVZPPiBsaXN0KE5vdGVRdWVyeVJlcXVlc3QgcXVlcnkpIHsKICAgICAgICBsb25nIHBhZ2VObyA9IHF1ZXJ5LnBhZ2VPckRlZmF1bHQoKTsKICAgICAgICBsb25nIHNpemUgPSBxdWVyeS5zaXplT3JEZWZhdWx0KCk7CiAgICAgICAgTGFtYmRhUXVlcnlXcmFwcGVyPE5vdGU+IHdyYXBwZXIgPSBXcmFwcGVycy48Tm90ZT5sYW1iZGFRdWVyeSgpCiAgICAgICAgICAgIC5lcShOb3RlOjpnZXRVc2VySWQsIFVzZXJDb250ZXh0LnJlcXVpcmUoKSkKICAgICAgICAgICAgLmVxKHF1ZXJ5LmlzQXJjaGl2ZWQoKSAhPSBudWxsLCBOb3RlOjpnZXRJc0FyY2hpdmVkLCBxdWVyeS5pc0FyY2hpdmVkKCkpCiAgICAgICAgICAgIC5lcShxdWVyeS5pc1Bpbm5lZCgpICE9IG51bGwsIE5vdGU6OmdldElzUGlubmVkLCBxdWVyeS5pc1Bpbm5lZCgpKQogICAgICAgICAgICAvLyDnva7pobbkvJjlhYjvvIzlhbbmrKHmjInmnIDov5Hmm7TmlrAKICAgICAgICAgICAgLm9yZGVyQnlEZXNjKE5vdGU6OmdldElzUGlubmVkKQogICAgICAgICAgICAub3JkZXJCeURlc2MoTm90ZTo6Z2V0VXBkYXRlZEF0KTsKCiAgICAgICAgUGFnZTxOb3RlPiByZXN1bHQgPSBub3RlTWFwcGVyLnNlbGVjdFBhZ2UobmV3IFBhZ2U8PihwYWdlTm8sIHNpemUpLCB3cmFwcGVyKTsKICAgICAgICBMaXN0PE5vdGVTdW1tYXJ5Vk8+IHJlY29yZHMgPSByZXN1bHQuZ2V0UmVjb3JkcygpLnN0cmVhbSgpLm1hcCh0aGlzOjp0b1N1bW1hcnkpLnRvTGlzdCgpOwogICAgICAgIHJldHVybiBQYWdlUmVzdWx0Lm9mKHJlY29yZHMsIHJlc3VsdC5nZXRUb3RhbCgpLCBwYWdlTm8sIHNpemUpOwogICAgfQoKICAgIEBPdmVycmlkZQogICAgcHVibGljIE5vdGVWTyBjcmVhdGUoTm90ZUNyZWF0ZVJlcXVlc3QgcmVxdWVzdCkgewogICAgICAgIE5vdGUgbm90ZSA9IG5ldyBOb3RlKCk7CiAgICAgICAgbm90ZS5zZXRVc2VySWQoVXNlckNvbnRleHQucmVxdWlyZSgpKTsKICAgICAgICBub3RlLnNldFRpdGxlKG5vcm1hbGl6ZVRpdGxlKHJlcXVlc3QudGl0bGUoKSkpOwogICAgICAgIG5vdGUuc2V0Q29udGVudChyZXF1ZXN0LmNvbnRlbnQoKSA9PSBudWxsID8gIiIgOiByZXF1ZXN0LmNvbnRlbnQoKSk7CiAgICAgICAgbm90ZU1hcHBlci5pbnNlcnQobm90ZSk7CiAgICAgICAgLy8g56yU6K6w5LiN6Ieq5Yqo57Si5byV77yM5L+d5oyB5pWw5o2u5bqT6buY6K6k55qEIFBFTkRJTkfvvIjmnKrntKLlvJXvvInvvIznlLHnlKjmiLflnKjliJfooajph4zoh6rooYzpgInmi6kKICAgICAgICAvLyDlm57or7vku6Xmi7/liLDmlbDmja7lupPnlJ/miJDnmoTml7bpl7TmiLPkuI7pu5jorqTlgLwKICAgICAgICByZXR1cm4gdG9WTyhub3RlTWFwcGVyLnNlbGVjdEJ5SWQobm90ZS5nZXRJZCgpKSk7CiAgICB9CgogICAgQE92ZXJyaWRlCiAgICBwdWJsaWMgTm90ZVZPIGRldGFpbChMb25nIGlkKSB7CiAgICAgICAgcmV0dXJuIHRvVk8obG9hZE93bmVkKGlkKSk7CiAgICB9CgogICAgQE92ZXJyaWRlCiAgICBwdWJsaWMgTm90ZVZPIHVwZGF0ZShMb25nIGlkLCBOb3RlVXBkYXRlUmVxdWVzdCByZXF1ZXN0KSB7CiAgICAgICAgTm90ZSBub3RlID0gbG9hZE93bmVkKGlkKTsKICAgICAgICBTdHJpbmcgY29udGVudCA9IHJlcXVlc3QuY29udGVudCgpID09IG51bGwgPyAiIiA6IHJlcXVlc3QuY29udGVudCgpOwogICAgICAgIGJvb2xlYW4gY29udGVudENoYW5nZWQgPSAhT2JqZWN0cy5lcXVhbHMobm90ZS5nZXRDb250ZW50KCksIGNvbnRlbnQpOwogICAgICAgIG5vdGUuc2V0VGl0bGUobm9ybWFsaXplVGl0bGUocmVxdWVzdC50aXRsZSgpKSk7CiAgICAgICAgaWYgKGNvbnRlbnRDaGFuZ2VkKSB7CiAgICAgICAgICAgIG5vdGUuc2V0Q29udGVudChjb250ZW50KTsKICAgICAgICAgICAgbm90ZS5zZXRDb250ZW50VmVyc2lvbihub3RlLmdldENvbnRlbnRWZXJzaW9uKCkgKyAxKTsKICAgICAgICAgICAgbm90ZS5zZXRJbmRleFN0YXR1cyhJTkRFWF9TVEFUVVNfUEVORElORyk7CiAgICAgICAgfQogICAgICAgIC8vIOe9ruepuuaXtumXtOaIs++8jOiuqeaVsOaNruW6k+eahCBPTiBVUERBVEUgQ1VSUkVOVF9USU1FU1RBTVAg55Sf5pWI6ICM5LiN5piv5YaZ5Zue5pen5YC8CiAgICAgICAgbm90ZS5zZXRDcmVhdGVkQXQobnVsbCk7CiAgICAgICAgbm90ZS5zZXRVcGRhdGVkQXQobnVsbCk7CiAgICAgICAgbm90ZU1hcHBlci51cGRhdGVCeUlkKG5vdGUpOwogICAgICAgIGlmIChjb250ZW50Q2hhbmdlZCkgewogICAgICAgICAgICAvLyDml6fliIfniYfkuI7lkJHph4/lt7Lov4fmnJ/vvIzlhYjmuIXmjonlubbnva7lm57mnKrntKLlvJXvvJvmmK/lkKbph43lu7rkuqTnu5nnlKjmiLfmiYvliqjpgInmi6kKICAgICAgICAgICAgaW5kZXhpbmdTZXJ2aWNlLmRlbGV0ZVJlc291cmNlKFJlc291cmNlVHlwZS5OT1RFLCBpZCk7CiAgICAgICAgfQogICAgICAgIHJldHVybiB0b1ZPKG5vdGVNYXBwZXIuc2VsZWN0QnlJZChpZCkpOwogICAgfQoKICAgIEBPdmVycmlkZQogICAgQFRyYW5zYWN0aW9uYWwKICAgIHB1YmxpYyB2b2lkIGRlbGV0ZShMb25nIGlkKSB7CiAgICAgICAgTm90ZSBub3RlID0gbG9hZE93bmVkKGlkKTsKICAgICAgICBub3RlTWFwcGVyLmRlbGV0ZUJ5SWQobm90ZS5nZXRJZCgpKTsKICAgICAgICBrbm93bGVkZ2VCYXNlU2VydmljZS5kZWxldGVSZXNvdXJjZUFzc29jaWF0aW9ucyhSZXNvdXJjZVR5cGUuTk9URSwgaWQpOwogICAgICAgIGluZGV4aW5nU2VydmljZS5kZWxldGVSZXNvdXJjZShSZXNvdXJjZVR5cGUuTk9URSwgaWQpOwogICAgfQoKICAgIEBPdmVycmlkZQogICAgcHVibGljIE5vdGVWTyByZWluZGV4KExvbmcgaWQpIHsKICAgICAgICBsb2FkT3duZWQoaWQpOwogICAgICAgIGluZGV4aW5nU2VydmljZS5yZWluZGV4KFJlc291cmNlVHlwZS5OT1RFLCBpZCk7CiAgICAgICAgcmV0dXJuIHRvVk8obm90ZU1hcHBlci5zZWxlY3RCeUlkKGlkKSk7CiAgICB9CgogICAgQE92ZXJyaWRlCiAgICBwdWJsaWMgTm90ZVZPIHRvZ2dsZVBpbm5lZChMb25nIGlkKSB7CiAgICAgICAgcmV0dXJuIG11dGF0ZShpZCwgbm90ZSAtPiBub3RlLnNldElzUGlubmVkKCFCb29sZWFuLlRSVUUuZXF1YWxzKG5vdGUuZ2V0SXNQaW5uZWQoKSkpKTsKICAgIH0KCiAgICBAT3ZlcnJpZGUKICAgIHB1YmxpYyBOb3RlVk8gdG9nZ2xlQXJjaGl2ZWQoTG9uZyBpZCkgewogICAgICAgIHJldHVybiBtdXRhdGUoaWQsIG5vdGUgLT4gbm90ZS5zZXRJc0FyY2hpdmVkKCFCb29sZWFuLlRSVUUuZXF1YWxzKG5vdGUuZ2V0SXNBcmNoaXZlZCgpKSkpOwogICAgfQoKICAgIC8qKgogICAgICog5oyJIGlkIOWPlueslOiusO+8mgogICAgICogPHVsPgogICAgICogICA8bGk+5YWI5oyJIChpZCwgY3VycmVudFVzZXIpIOafpe+8jOWRveS4reWNsyBvd25lcu+8jOebtOaOpei/lOWbnu+8mzwvbGk+CiAgICAgKiAgIDxsaT7mnKrlkb3kuK3ml7bvvIzoi6XlvZPliY3nlKjmiLfmmK/lrp7kvovnrqHnkIblkZjvvIzmjIkgaWQg6LaK5p2D5Y+W5LiA5p2h77yM5Y+W5LiN5Yiw6L+U5ZueIDQwNO+8mzwvbGk+CiAgICAgKiAgIDxsaT7pnZ4gb3duZXIg6Z2eIGFkbWluIOS4gOW+iyA0MDPvvIzpgb/lhY3pgJrov4fnirbmgIHnoIHmjqLmtYvku5bkurrotYTmupDmmK/lkKblrZjlnKjjgII8L2xpPgogICAgICogPC91bD4KICAgICAqIOefpeivhuW6k+WGheaTjeS9nOS4jee7j+i/h+acrOaWueazle+8jOe7p+e7rei1sOaIkOWRmOihqOivreS5ieOAggogICAgICovCiAgICBwcml2YXRlIE5vdGUgbG9hZE93bmVkKExvbmcgaWQpIHsKICAgICAgICBMb25nIGN1cnJlbnRVc2VySWQgPSBVc2VyQ29udGV4dC5yZXF1aXJlKCk7CiAgICAgICAgTm90ZSBub3RlID0gbm90ZU1hcHBlci5zZWxlY3RPbmUoV3JhcHBlcnMuPE5vdGU+bGFtYmRhUXVlcnkoKQogICAgICAgICAgICAuZXEoTm90ZTo6Z2V0SWQsIGlkKQogICAgICAgICAgICAuZXEoTm90ZTo6Z2V0VXNlcklkLCBjdXJyZW50VXNlcklkKSk7CiAgICAgICAgaWYgKG5vdGUgIT0gbnVsbCkgewogICAgICAgICAgICByZXR1cm4gbm90ZTsKICAgICAgICB9CiAgICAgICAgaWYgKG93bmVyc2hpcFNlcnZpY2UuaXNBZG1pbihjdXJyZW50VXNlcklkKSkgewogICAgICAgICAgICBOb3RlIGFueSA9IG5vdGVNYXBwZXIuc2VsZWN0QnlJZChpZCk7CiAgICAgICAgICAgIGlmIChhbnkgPT0gbnVsbCkgewogICAgICAgICAgICAgICAgdGhyb3cgbmV3IEJ1c2luZXNzRXhjZXB0aW9uKFJlc3VsdENvZGUuTk9UX0ZPVU5EKTsKICAgICAgICAgICAgfQogICAgICAgICAgICByZXR1cm4gYW55OwogICAgICAgIH0KICAgICAgICB0aHJvdyBuZXcgQnVzaW5lc3NFeGNlcHRpb24oUmVzdWx0Q29kZS5GT1JCSURERU4pOwogICAgfQoKICAgIHByaXZhdGUgTm90ZVZPIG11dGF0ZShMb25nIGlkLCBDb25zdW1lcjxOb3RlPiBtdXRhdGlvbikgewogICAgICAgIE5vdGUgbm90ZSA9IGxvYWRPd25lZChpZCk7CiAgICAgICAgbXV0YXRpb24uYWNjZXB0KG5vdGUpOwogICAgICAgIC8vIGNyZWF0ZWRBdCDnva7nqbrvvIzpgb/lhY3ooqvml6flgLzopobnm5bvvJt1cGRhdGVkQXQg5pi+5byP5YaZ5Zue6K+75Yiw55qE5Y6f5YC877yMCiAgICAgICAgLy8g5ZCm5YiZ5pWw5o2u5bqT55qEIE9OIFVQREFURSBDVVJSRU5UX1RJTUVTVEFNUCDkvJrmiorlvZLmoaMv572u6aG2562J54q25oCB5Y+Y5pu06K+v6K6w5Li64oCc5pyA6L+R5L+u5pS54oCd44CCCiAgICAgICAgbm90ZS5zZXRDcmVhdGVkQXQobnVsbCk7CiAgICAgICAgbm90ZU1hcHBlci51cGRhdGVCeUlkKG5vdGUpOwogICAgICAgIHJldHVybiB0b1ZPKG5vdGVNYXBwZXIuc2VsZWN0QnlJZChpZCkpOwogICAgfQoKICAgIHByaXZhdGUgU3RyaW5nIG5vcm1hbGl6ZVRpdGxlKFN0cmluZyB0aXRsZSkgewogICAgICAgIHJldHVybiB0aXRsZSA9PSBudWxsID8gIiIgOiB0aXRsZS50cmltKCk7CiAgICB9CgogICAgcHJpdmF0ZSBOb3RlU3VtbWFyeVZPIHRvU3VtbWFyeShOb3RlIG5vdGUpIHsKICAgICAgICByZXR1cm4gbmV3IE5vdGVTdW1tYXJ5Vk8obm90ZS5nZXRJZCgpLCBub3RlLmdldFRpdGxlKCksIG5vdGUuZ2V0SXNQaW5uZWQoKSwgbm90ZS5nZXRJc0FyY2hpdmVkKCksCiAgICAgICAgICAgIG5vdGUuZ2V0SW5kZXhTdGF0dXMoKSwgbm90ZS5nZXRJbmRleEVycm9yKCksIG5vdGUuZ2V0Q3JlYXRlZEF0KCksIG5vdGUuZ2V0VXBkYXRlZEF0KCkpOwogICAgfQoKICAgIHByaXZhdGUgTm90ZVZPIHRvVk8oTm90ZSBub3RlKSB7CiAgICAgICAgcmV0dXJuIG5ldyBOb3RlVk8obm90ZS5nZXRJZCgpLCBub3RlLmdldFRpdGxlKCksIG5vdGUuZ2V0Q29udGVudCgpLCBub3RlLmdldElzUGlubmVkKCksCiAgICAgICAgICAgIG5vdGUuZ2V0SXNBcmNoaXZlZCgpLCBub3RlLmdldENvbnRlbnRWZXJzaW9uKCksIG5vdGUuZ2V0SW5kZXhTdGF0dXMoKSwgbm90ZS5nZXRJbmRleEVycm9yKCksCiAgICAgICAgICAgIG5vdGUuZ2V0Q3JlYXRlZEF0KCksIG5vdGUuZ2V0VXBkYXRlZEF0KCkpOwogICAgfQp9Cg==
+package com.aireview.service.impl;
+
+import com.aireview.common.BusinessException;
+import com.aireview.common.PageResult;
+import com.aireview.common.ResultCode;
+import com.aireview.dto.NoteCreateRequest;
+import com.aireview.dto.NoteQueryRequest;
+import com.aireview.dto.NoteSummaryVO;
+import com.aireview.dto.NoteUpdateRequest;
+import com.aireview.dto.NoteVO;
+import com.aireview.entity.Note;
+import com.aireview.index.IndexingService;
+import com.aireview.index.ResourceType;
+import com.aireview.mapper.NoteMapper;
+import com.aireview.security.OwnershipService;
+import com.aireview.service.KnowledgeBaseService;
+import com.aireview.service.NoteService;
+import com.aireview.util.UserContext;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import java.util.List;
+import java.util.Objects;
+import java.util.function.Consumer;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class NoteServiceImpl implements NoteService {
+    /** 未索引：新建笔记的初始状态，正文变更后也会回到此状态，等待用户手动索引。 */
+    private static final String INDEX_STATUS_PENDING = "PENDING";
+
+    private final NoteMapper noteMapper;
+    private final IndexingService indexingService;
+    private final KnowledgeBaseService knowledgeBaseService;
+    private final OwnershipService ownershipService;
+
+    public NoteServiceImpl(NoteMapper noteMapper, IndexingService indexingService,
+        KnowledgeBaseService knowledgeBaseService, OwnershipService ownershipService) {
+        this.noteMapper = noteMapper;
+        this.indexingService = indexingService;
+        this.knowledgeBaseService = knowledgeBaseService;
+        this.ownershipService = ownershipService;
+    }
+
+    @Override
+    public PageResult<NoteSummaryVO> list(NoteQueryRequest query) {
+        long pageNo = query.pageOrDefault();
+        long size = query.sizeOrDefault();
+        LambdaQueryWrapper<Note> wrapper = Wrappers.<Note>lambdaQuery()
+            .eq(Note::getUserId, UserContext.require())
+            .eq(query.isArchived() != null, Note::getIsArchived, query.isArchived())
+            .eq(query.isPinned() != null, Note::getIsPinned, query.isPinned())
+            // 置顶优先，其次按最近更新
+            .orderByDesc(Note::getIsPinned)
+            .orderByDesc(Note::getUpdatedAt);
+
+        Page<Note> result = noteMapper.selectPage(new Page<>(pageNo, size), wrapper);
+        List<NoteSummaryVO> records = result.getRecords().stream().map(this::toSummary).toList();
+        return PageResult.of(records, result.getTotal(), pageNo, size);
+    }
+
+    @Override
+    public NoteVO create(NoteCreateRequest request) {
+        Note note = new Note();
+        note.setUserId(UserContext.require());
+        note.setTitle(normalizeTitle(request.title()));
+        note.setContent(request.content() == null ? "" : request.content());
+        noteMapper.insert(note);
+        // 笔记不自动索引，保持数据库默认的 PENDING（未索引），由用户在列表里自行选择
+        // 回读以拿到数据库生成的时间戳与默认值
+        return toVO(noteMapper.selectById(note.getId()));
+    }
+
+    @Override
+    public NoteVO detail(Long id) {
+        return toVO(loadOwned(id));
+    }
+
+    @Override
+    public NoteVO update(Long id, NoteUpdateRequest request) {
+        Note note = loadOwned(id);
+        String content = request.content() == null ? "" : request.content();
+        boolean contentChanged = !Objects.equals(note.getContent(), content);
+        note.setTitle(normalizeTitle(request.title()));
+        if (contentChanged) {
+            note.setContent(content);
+            note.setContentVersion(note.getContentVersion() + 1);
+            note.setIndexStatus(INDEX_STATUS_PENDING);
+        }
+        // 置空时间戳，让数据库的 ON UPDATE CURRENT_TIMESTAMP 生效而不是写回旧值
+        note.setCreatedAt(null);
+        note.setUpdatedAt(null);
+        noteMapper.updateById(note);
+        if (contentChanged) {
+            // 旧切片与向量已过期，先清掉并置回未索引；是否重建交给用户手动选择
+            indexingService.deleteResource(ResourceType.NOTE, id);
+        }
+        return toVO(noteMapper.selectById(id));
+    }
+
+    @Override
+    @Transactional
+    public void delete(Long id) {
+        Note note = loadOwned(id);
+        noteMapper.deleteById(note.getId());
+        knowledgeBaseService.deleteResourceAssociations(ResourceType.NOTE, id);
+        indexingService.deleteResource(ResourceType.NOTE, id);
+    }
+
+    @Override
+    public NoteVO reindex(Long id) {
+        loadOwned(id);
+        indexingService.reindex(ResourceType.NOTE, id);
+        return toVO(noteMapper.selectById(id));
+    }
+
+    @Override
+    public NoteVO togglePinned(Long id) {
+        return mutate(id, note -> note.setIsPinned(!Boolean.TRUE.equals(note.getIsPinned())));
+    }
+
+    @Override
+    public NoteVO toggleArchived(Long id) {
+        return mutate(id, note -> note.setIsArchived(!Boolean.TRUE.equals(note.getIsArchived())));
+    }
+
+    /**
+     * 按 id 取笔记：
+     * <ul>
+     *   <li>先按 (id, currentUser) 查，命中即 owner，直接返回；</li>
+     *   <li>未命中时，若当前用户是实例管理员，按 id 越权取一条，取不到返回 404；</li>
+     *   <li>非 owner 非 admin 一律 403，避免通过状态码探测他人资源是否存在。</li>
+     * </ul>
+     * 知识库内操作不经过本方法，继续走成员表语义。
+     */
+    private Note loadOwned(Long id) {
+        Long currentUserId = UserContext.require();
+        Note note = noteMapper.selectOne(Wrappers.<Note>lambdaQuery()
+            .eq(Note::getId, id)
+            .eq(Note::getUserId, currentUserId));
+        if (note != null) {
+            return note;
+        }
+        if (ownershipService.isAdmin(currentUserId)) {
+            Note any = noteMapper.selectById(id);
+            if (any == null) {
+                throw new BusinessException(ResultCode.NOT_FOUND);
+            }
+            return any;
+        }
+        throw new BusinessException(ResultCode.FORBIDDEN);
+    }
+
+    private NoteVO mutate(Long id, Consumer<Note> mutation) {
+        Note note = loadOwned(id);
+        mutation.accept(note);
+        // createdAt 置空，避免被旧值覆盖；updatedAt 显式写回读到的原值，
+        // 否则数据库的 ON UPDATE CURRENT_TIMESTAMP 会把归档/置顶等状态变更误记为“最近修改”。
+        note.setCreatedAt(null);
+        noteMapper.updateById(note);
+        return toVO(noteMapper.selectById(id));
+    }
+
+    private String normalizeTitle(String title) {
+        return title == null ? "" : title.trim();
+    }
+
+    private NoteSummaryVO toSummary(Note note) {
+        return new NoteSummaryVO(note.getId(), note.getTitle(), note.getIsPinned(), note.getIsArchived(),
+            note.getIndexStatus(), note.getIndexError(), note.getCreatedAt(), note.getUpdatedAt());
+    }
+
+    private NoteVO toVO(Note note) {
+        return new NoteVO(note.getId(), note.getTitle(), note.getContent(), note.getIsPinned(),
+            note.getIsArchived(), note.getContentVersion(), note.getIndexStatus(), note.getIndexError(),
+            note.getCreatedAt(), note.getUpdatedAt());
+    }
+}

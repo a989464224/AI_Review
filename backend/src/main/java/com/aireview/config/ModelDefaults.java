@@ -1,1 +1,35 @@
-cGFja2FnZSBjb20uYWlyZXZpZXcuY29uZmlnOwoKaW1wb3J0IGNvbS5haXJldmlldy5kdG8uTW9kZWxDb25maWc7CmltcG9ydCBvcmcuc3ByaW5nZnJhbWV3b3JrLmJlYW5zLmZhY3RvcnkuYW5ub3RhdGlvbi5WYWx1ZTsKaW1wb3J0IG9yZy5zcHJpbmdmcmFtZXdvcmsuc3RlcmVvdHlwZS5Db21wb25lbnQ7CgovKioKICog5aSn5qih5Z6L6YWN572u55qE546v5aKD5Y+Y6YeP6buY6K6k5YC877yI5p2l6IeqIC5lbnYg5rOo5YWl77yJ44CCCiAqCiAqIDxwPuivreS5ie+8muaVsOaNruW6kyBpbnN0YW5jZV9zZXR0aW5nLk1PREVMIOS4gOaXpuiiq+euoeeQhuWRmOS/neWtmOi/h++8jOWNs+S8mOWFiOS9v+eUqOaVsOaNruW6k+WAvO+8mwogKiDmlbDmja7lupPml6DlgLzml7blm57pgIDliLDov5nph4znmoTnjq/looPlj5jph4/pu5jorqTlgLzjgILov5nmoLfml6Log73lnKggLmVudiDph4znu5npg6jnvbLliJ3lp4vlgLzvvIwKICog5Y+I5YWB6K64566h55CG5ZGY5Zyo5ZCO5Y+w5Zyo57q/6KaG55uW44CCCiAqLwpAQ29tcG9uZW50CnB1YmxpYyBjbGFzcyBNb2RlbERlZmF1bHRzIHsKCiAgICBwcml2YXRlIGZpbmFsIE1vZGVsQ29uZmlnIGNvbmZpZzsKCiAgICBwdWJsaWMgTW9kZWxEZWZhdWx0cygKICAgICAgICBAVmFsdWUoIiR7YWktcmV2aWV3Lm1vZGVsLmVtYmVkZGluZy5iYXNlLXVybDpodHRwczovL2FwaS5zaWxpY29uZmxvdy5jbi92MX0iKSBTdHJpbmcgZW1iZWRkaW5nQmFzZVVybCwKICAgICAgICBAVmFsdWUoIiR7YWktcmV2aWV3Lm1vZGVsLmVtYmVkZGluZy5hcGkta2V5On0iKSBTdHJpbmcgZW1iZWRkaW5nQXBpS2V5LAogICAgICAgIEBWYWx1ZSgiJHthaS1yZXZpZXcubW9kZWwuZW1iZWRkaW5nLm1vZGVsOkJBQUkvYmdlLWxhcmdlLXpoLXYxLjV9IikgU3RyaW5nIGVtYmVkZGluZ01vZGVsLAogICAgICAgIEBWYWx1ZSgiJHthaS1yZXZpZXcubW9kZWwudGV4dC5iYXNlLXVybDpodHRwczovL2FwaS5kZWVwc2Vlay5jb219IikgU3RyaW5nIHRleHRCYXNlVXJsLAogICAgICAgIEBWYWx1ZSgiJHthaS1yZXZpZXcubW9kZWwudGV4dC5hcGkta2V5On0iKSBTdHJpbmcgdGV4dEFwaUtleSwKICAgICAgICBAVmFsdWUoIiR7YWktcmV2aWV3Lm1vZGVsLnRleHQubW9kZWw6ZGVlcHNlZWstY2hhdH0iKSBTdHJpbmcgdGV4dE1vZGVsKSB7CiAgICAgICAgdGhpcy5jb25maWcgPSBuZXcgTW9kZWxDb25maWcoCiAgICAgICAgICAgIG5ldyBNb2RlbENvbmZpZy5Nb2RlbFRhcmdldCh0cnVlLCBlbWJlZGRpbmdCYXNlVXJsLCBlbWJlZGRpbmdBcGlLZXksIGVtYmVkZGluZ01vZGVsKSwKICAgICAgICAgICAgbmV3IE1vZGVsQ29uZmlnLk1vZGVsVGFyZ2V0KHRydWUsIHRleHRCYXNlVXJsLCB0ZXh0QXBpS2V5LCB0ZXh0TW9kZWwpKTsKICAgIH0KCiAgICAvKiog546v5aKD5Y+Y6YeP5rOo5YWl55qE6buY6K6k6YWN572u44CCICovCiAgICBwdWJsaWMgTW9kZWxDb25maWcgZ2V0KCkgewogICAgICAgIHJldHVybiBjb25maWc7CiAgICB9Cn0K
+package com.aireview.config;
+
+import com.aireview.dto.ModelConfig;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+
+/**
+ * 大模型配置的环境变量默认值（来自 .env 注入）。
+ *
+ * <p>语义：数据库 instance_setting.MODEL 一旦被管理员保存过，即优先使用数据库值；
+ * 数据库无值时回退到这里的环境变量默认值。这样既能在 .env 里给部署初始值，
+ * 又允许管理员在后台在线覆盖。
+ */
+@Component
+public class ModelDefaults {
+
+    private final ModelConfig config;
+
+    public ModelDefaults(
+        @Value("${ai-review.model.embedding.base-url:https://api.siliconflow.cn/v1}") String embeddingBaseUrl,
+        @Value("${ai-review.model.embedding.api-key:}") String embeddingApiKey,
+        @Value("${ai-review.model.embedding.model:BAAI/bge-large-zh-v1.5}") String embeddingModel,
+        @Value("${ai-review.model.text.base-url:https://api.deepseek.com}") String textBaseUrl,
+        @Value("${ai-review.model.text.api-key:}") String textApiKey,
+        @Value("${ai-review.model.text.model:deepseek-chat}") String textModel) {
+        this.config = new ModelConfig(
+            new ModelConfig.ModelTarget(true, embeddingBaseUrl, embeddingApiKey, embeddingModel),
+            new ModelConfig.ModelTarget(true, textBaseUrl, textApiKey, textModel));
+    }
+
+    /** 环境变量注入的默认配置。 */
+    public ModelConfig get() {
+        return config;
+    }
+}

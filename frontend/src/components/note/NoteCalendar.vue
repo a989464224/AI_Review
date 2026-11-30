@@ -1,1 +1,207 @@
-PHNjcmlwdCBzZXR1cCBsYW5nPSJ0cyI+CmltcG9ydCB7IGNvbXB1dGVkLCByZWYgfSBmcm9tICd2dWUnCmltcG9ydCB0eXBlIHsgTm90ZVN1bW1hcnkgfSBmcm9tICcuLi8uLi90eXBlcy9ub3RlJwppbXBvcnQgeyBjb3VudE5vdGVzQnlEYXRlIH0gZnJvbSAnLi4vLi4vdXRpbHMvbm90ZUNhbGVuZGFyJwoKY29uc3QgcHJvcHMgPSBkZWZpbmVQcm9wczx7CiAgbm90ZXM6IE5vdGVTdW1tYXJ5W10KICBzZWxlY3RlZDogc3RyaW5nIHwgbnVsbAp9PigpCgpjb25zdCBlbWl0ID0gZGVmaW5lRW1pdHM8ewogIHNlbGVjdDogW2RhdGU6IHN0cmluZyB8IG51bGxdCn0+KCkKCmNvbnN0IHdlZWtkYXlzID0gWyfml6UnLCAn5LiAJywgJ+S6jCcsICfkuIknLCAn5ZubJywgJ+S6lCcsICflha0nXQpjb25zdCB2aWV3RGF0ZSA9IHJlZihuZXcgRGF0ZSgpKQoKY29uc3QgcGFkID0gKHZhbHVlOiBudW1iZXIpOiBzdHJpbmcgPT4gU3RyaW5nKHZhbHVlKS5wYWRTdGFydCgyLCAnMCcpCgpjb25zdCBtb250aFRpdGxlID0gY29tcHV0ZWQoKCkgPT4gYCR7dmlld0RhdGUudmFsdWUuZ2V0RnVsbFllYXIoKX3lubQke3ZpZXdEYXRlLnZhbHVlLmdldE1vbnRoKCkgKyAxfeaciGApCmNvbnN0IGNvdW50cyA9IGNvbXB1dGVkKCgpID0+IGNvdW50Tm90ZXNCeURhdGUocHJvcHMubm90ZXMpKQoKY29uc3QgdG9kYXlLZXkgPSAoKCkgPT4gewogIGNvbnN0IHRvZGF5ID0gbmV3IERhdGUoKQogIHJldHVybiBgJHt0b2RheS5nZXRGdWxsWWVhcigpfS0ke3BhZCh0b2RheS5nZXRNb250aCgpICsgMSl9LSR7cGFkKHRvZGF5LmdldERhdGUoKSl9YAp9KSgpCgp0eXBlIENlbGwgPSB7IGtleTogc3RyaW5nOyBkYXk6IG51bWJlcjsgY291bnQ6IG51bWJlcjsgaXNUb2RheTogYm9vbGVhbiB9Cgpjb25zdCBjZWxscyA9IGNvbXB1dGVkPChDZWxsIHwgbnVsbClbXT4oKCkgPT4gewogIGNvbnN0IHllYXIgPSB2aWV3RGF0ZS52YWx1ZS5nZXRGdWxsWWVhcigpCiAgY29uc3QgbW9udGggPSB2aWV3RGF0ZS52YWx1ZS5nZXRNb250aCgpCiAgY29uc3QgcmVzdWx0OiAoQ2VsbCB8IG51bGwpW10gPSBbXQoKICBmb3IgKGxldCBibGFuayA9IDA7IGJsYW5rIDwgbmV3IERhdGUoeWVhciwgbW9udGgsIDEpLmdldERheSgpOyBibGFuayArPSAxKSByZXN1bHQucHVzaChudWxsKQoKICBjb25zdCBkYXlzSW5Nb250aCA9IG5ldyBEYXRlKHllYXIsIG1vbnRoICsgMSwgMCkuZ2V0RGF0ZSgpCiAgZm9yIChsZXQgZGF5ID0gMTsgZGF5IDw9IGRheXNJbk1vbnRoOyBkYXkgKz0gMSkgewogICAgY29uc3Qga2V5ID0gYCR7eWVhcn0tJHtwYWQobW9udGggKyAxKX0tJHtwYWQoZGF5KX1gCiAgICByZXN1bHQucHVzaCh7IGtleSwgZGF5LCBjb3VudDogY291bnRzLnZhbHVlLmdldChrZXkpID8/IDAsIGlzVG9kYXk6IGtleSA9PT0gdG9kYXlLZXkgfSkKICB9CiAgcmV0dXJuIHJlc3VsdAp9KQoKY29uc3Qgc2VsZWN0ZWRDb3VudCA9IGNvbXB1dGVkKCgpID0+CiAgcHJvcHMuc2VsZWN0ZWQgPT09IG51bGwgPyAwIDogKGNvdW50cy52YWx1ZS5nZXQocHJvcHMuc2VsZWN0ZWQpID8/IDApLAopCgpmdW5jdGlvbiBzaGlmdE1vbnRoKG9mZnNldDogbnVtYmVyKTogdm9pZCB7CiAgdmlld0RhdGUudmFsdWUgPSBuZXcgRGF0ZSh2aWV3RGF0ZS52YWx1ZS5nZXRGdWxsWWVhcigpLCB2aWV3RGF0ZS52YWx1ZS5nZXRNb250aCgpICsgb2Zmc2V0LCAxKQp9CgpmdW5jdGlvbiBjaG9vc2UoY2VsbDogQ2VsbCk6IHZvaWQgewogIGVtaXQoJ3NlbGVjdCcsIHByb3BzLnNlbGVjdGVkID09PSBjZWxsLmtleSA/IG51bGwgOiBjZWxsLmtleSkKfQo8L3NjcmlwdD4KCjx0ZW1wbGF0ZT4KICA8c2VjdGlvbiBjbGFzcz0iY2FsZW5kYXIiIGFyaWEtbGFiZWw9IuaXpeiusOaXpeWOhiI+CiAgICA8aGVhZGVyIGNsYXNzPSJtb250aCI+CiAgICAgIDxidXR0b24gY2xhc3M9Im5hdiIgdHlwZT0iYnV0dG9uIiBhcmlhLWxhYmVsPSLkuIrkuKrmnIgiIEBjbGljaz0ic2hpZnRNb250aCgtMSkiPuKAuTwvYnV0dG9uPgogICAgICA8c3Ryb25nPnt7IG1vbnRoVGl0bGUgfX08L3N0cm9uZz4KICAgICAgPGJ1dHRvbiBjbGFzcz0ibmF2IiB0eXBlPSJidXR0b24iIGFyaWEtbGFiZWw9IuS4i+S4quaciCIgQGNsaWNrPSJzaGlmdE1vbnRoKDEpIj7igLo8L2J1dHRvbj4KICAgIDwvaGVhZGVyPgoKICAgIDxkaXYgY2xhc3M9IndlZWtkYXlzIiBhcmlhLWhpZGRlbj0idHJ1ZSI+CiAgICAgIDxzcGFuIHYtZm9yPSJkYXkgaW4gd2Vla2RheXMiIDprZXk9ImRheSI+e3sgZGF5IH19PC9zcGFuPgogICAgPC9kaXY+CgogICAgPGRpdiBjbGFzcz0iZ3JpZCI+CiAgICAgIDx0ZW1wbGF0ZSB2LWZvcj0iKGNlbGwsIGluZGV4KSBpbiBjZWxscyIgOmtleT0iY2VsbD8ua2V5ID8/IGBibGFuay0ke2luZGV4fWAiPgogICAgICAgIDxzcGFuIHYtaWY9ImNlbGwgPT09IG51bGwiIGNsYXNzPSJibGFuayIgYXJpYS1oaWRkZW49InRydWUiPjwvc3Bhbj4KICAgICAgICA8YnV0dG9uCiAgICAgICAgICB2LWVsc2UKICAgICAgICAgIGNsYXNzPSJkYXkiCiAgICAgICAgICA6Y2xhc3M9InsKICAgICAgICAgICAgJ2hhcy1ub3RlJzogY2VsbC5jb3VudCA+IDAsCiAgICAgICAgICAgICdpcy10b2RheSc6IGNlbGwuaXNUb2RheSwKICAgICAgICAgICAgJ2lzLXNlbGVjdGVkJzogY2VsbC5rZXkgPT09IHNlbGVjdGVkLAogICAgICAgICAgfSIKICAgICAgICAgIHR5cGU9ImJ1dHRvbiIKICAgICAgICAgIDphcmlhLWxhYmVsPSJgJHtjZWxsLmtleX3vvIwke2NlbGwuY291bnR9IOevh+eslOiusGAiCiAgICAgICAgICA6dGl0bGU9ImNlbGwuY291bnQgPiAwID8gYCR7Y2VsbC5jb3VudH0g56+H56yU6K6wYCA6ICfov5nlpKnmsqHmnInnrJTorrAnIgogICAgICAgICAgQGNsaWNrPSJjaG9vc2UoY2VsbCkiCiAgICAgICAgPgogICAgICAgICAgPHNwYW4gY2xhc3M9Im51bSI+e3sgY2VsbC5kYXkgfX08L3NwYW4+CiAgICAgICAgICA8c3BhbiB2LWlmPSJjZWxsLmNvdW50ID4gMCIgY2xhc3M9ImRvdCIgYXJpYS1oaWRkZW49InRydWUiPjwvc3Bhbj4KICAgICAgICA8L2J1dHRvbj4KICAgICAgPC90ZW1wbGF0ZT4KICAgIDwvZGl2PgoKICAgIDxwIGNsYXNzPSJoaW50Ij4KICAgICAge3sgc2VsZWN0ZWQgPT09IG51bGwgPyAn5ZyG54K56KGo56S66YKj5aSp5Yib5bu655qE56yU6K6w77yM54K55Ye75pel5pyf562b6YCJJyA6IGAke3NlbGVjdGVkfe+8miR7c2VsZWN0ZWRDb3VudH0g56+H77yM5YaN5qyh54K55Ye75Y+W5raIYCB9fQogICAgPC9wPgogIDwvc2VjdGlvbj4KPC90ZW1wbGF0ZT4KCjxzdHlsZSBzY29wZWQ+Ci5jYWxlbmRhciB7CiAgcGFkZGluZzogdmFyKC0tc3BhY2UtNSk7CiAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tYm9yZGVyKTsKICBib3JkZXItcmFkaXVzOiB2YXIoLS1yYWRpdXMtbGcpOwogIGJhY2tncm91bmQ6IHZhcigtLWJnKTsKICBib3gtc2hhZG93OiB2YXIoLS1zaGFkb3cteHMpOwp9CgoubW9udGggewogIGRpc3BsYXk6IGZsZXg7CiAgYWxpZ24taXRlbXM6IGNlbnRlcjsKICBqdXN0aWZ5LWNvbnRlbnQ6IHNwYWNlLWJldHdlZW47CiAgZ2FwOiB2YXIoLS1zcGFjZS0yKTsKICBtYXJnaW4tYm90dG9tOiB2YXIoLS1zcGFjZS0zKTsKICBmb250LXNpemU6IDE0cHg7Cn0KCi5uYXYgewogIGRpc3BsYXk6IGdyaWQ7CiAgcGxhY2UtaXRlbXM6IGNlbnRlcjsKICB3aWR0aDogMjZweDsKICBoZWlnaHQ6IDI2cHg7CiAgcGFkZGluZzogMDsKICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1ib3JkZXIpOwogIGJvcmRlci1yYWRpdXM6IHZhcigtLXJhZGl1cy1zbSk7CiAgYmFja2dyb3VuZDogdmFyKC0tYmcpOwogIGNvbG9yOiB2YXIoLS1mZy1tdXRlZCk7CiAgZm9udC1zaXplOiAxOHB4OwogIGxpbmUtaGVpZ2h0OiAxOwp9CgoubmF2OmhvdmVyIHsKICBib3JkZXItY29sb3I6IHZhcigtLWJvcmRlci1zdHJvbmcpOwogIGJhY2tncm91bmQ6IHZhcigtLWJnLWhvdmVyKTsKICBjb2xvcjogdmFyKC0tZmcpOwp9Cgoud2Vla2RheXMsCi5ncmlkIHsKICBkaXNwbGF5OiBncmlkOwogIGdyaWQtdGVtcGxhdGUtY29sdW1uczogcmVwZWF0KDcsIG1pbm1heCgwLCAxZnIpKTsKICBnYXA6IDJweDsKfQoKLndlZWtkYXlzIHsKICBtYXJnaW4tYm90dG9tOiB2YXIoLS1zcGFjZS0xKTsKICBjb2xvcjogdmFyKC0tZmctc3VidGxlKTsKICBmb250LXNpemU6IDExcHg7CiAgdGV4dC1hbGlnbjogY2VudGVyOwp9CgouYmxhbmsgewogIGFzcGVjdC1yYXRpbzogMTsKfQoKLmRheSB7CiAgcG9zaXRpb246IHJlbGF0aXZlOwogIGRpc3BsYXk6IGdyaWQ7CiAgcGxhY2UtaXRlbXM6IGNlbnRlcjsKICBhc3BlY3QtcmF0aW86IDE7CiAgbWluLXdpZHRoOiAwOwogIHBhZGRpbmc6IDA7CiAgYm9yZGVyOiAxcHggc29saWQgdHJhbnNwYXJlbnQ7CiAgYm9yZGVyLXJhZGl1czogdmFyKC0tcmFkaXVzLXNtKTsKICBiYWNrZ3JvdW5kOiB0cmFuc3BhcmVudDsKICBjb2xvcjogdmFyKC0tZmctbXV0ZWQpOwogIGZvbnQtc2l6ZTogMTJweDsKICBmb250LXZhcmlhbnQtbnVtZXJpYzogdGFidWxhci1udW1zOwogIHRyYW5zaXRpb246IGJhY2tncm91bmQtY29sb3IgdmFyKC0tZHVyLWZhc3QpIHZhcigtLWVhc2UpLCBjb2xvciB2YXIoLS1kdXItZmFzdCkgdmFyKC0tZWFzZSk7Cn0KCi5kYXk6aG92ZXIgewogIGJvcmRlci1jb2xvcjogdmFyKC0tYm9yZGVyKTsKICBiYWNrZ3JvdW5kOiB2YXIoLS1iZy1ob3Zlcik7CiAgY29sb3I6IHZhcigtLWZnKTsKfQoKLmRheS5oYXMtbm90ZSB7CiAgY29sb3I6IHZhcigtLWZnKTsKICBmb250LXdlaWdodDogNjAwOwp9CgouZGF5LmlzLXRvZGF5IHsKICBib3JkZXItY29sb3I6IHZhcigtLWFjY2VudCk7Cn0KCi5kYXkuaXMtc2VsZWN0ZWQgewogIGJvcmRlci1jb2xvcjogdmFyKC0tYWNjZW50KTsKICBiYWNrZ3JvdW5kOiB2YXIoLS1hY2NlbnQtc29mdCk7CiAgY29sb3I6IHZhcigtLWFjY2VudCk7Cn0KCi5kb3QgewogIHBvc2l0aW9uOiBhYnNvbHV0ZTsKICBib3R0b206IDNweDsKICB3aWR0aDogNHB4OwogIGhlaWdodDogNHB4OwogIGJvcmRlci1yYWRpdXM6IHZhcigtLXJhZGl1cy1waWxsKTsKICBiYWNrZ3JvdW5kOiB2YXIoLS1hY2NlbnQpOwp9CgouaGludCB7CiAgbWFyZ2luOiB2YXIoLS1zcGFjZS0zKSAwIDA7CiAgcGFkZGluZy10b3A6IHZhcigtLXNwYWNlLTMpOwogIGJvcmRlci10b3A6IDFweCBzb2xpZCB2YXIoLS1ib3JkZXIpOwogIGNvbG9yOiB2YXIoLS1mZy1zdWJ0bGUpOwogIGZvbnQtc2l6ZTogMTFweDsKfQo8L3N0eWxlPgo=
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import type { NoteSummary } from '../../types/note'
+import { countNotesByDate } from '../../utils/noteCalendar'
+
+const props = defineProps<{
+  notes: NoteSummary[]
+  selected: string | null
+}>()
+
+const emit = defineEmits<{
+  select: [date: string | null]
+}>()
+
+const weekdays = ['日', '一', '二', '三', '四', '五', '六']
+const viewDate = ref(new Date())
+
+const pad = (value: number): string => String(value).padStart(2, '0')
+
+const monthTitle = computed(() => `${viewDate.value.getFullYear()}年${viewDate.value.getMonth() + 1}月`)
+const counts = computed(() => countNotesByDate(props.notes))
+
+const todayKey = (() => {
+  const today = new Date()
+  return `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`
+})()
+
+type Cell = { key: string; day: number; count: number; isToday: boolean }
+
+const cells = computed<(Cell | null)[]>(() => {
+  const year = viewDate.value.getFullYear()
+  const month = viewDate.value.getMonth()
+  const result: (Cell | null)[] = []
+
+  for (let blank = 0; blank < new Date(year, month, 1).getDay(); blank += 1) result.push(null)
+
+  const daysInMonth = new Date(year, month + 1, 0).getDate()
+  for (let day = 1; day <= daysInMonth; day += 1) {
+    const key = `${year}-${pad(month + 1)}-${pad(day)}`
+    result.push({ key, day, count: counts.value.get(key) ?? 0, isToday: key === todayKey })
+  }
+  return result
+})
+
+const selectedCount = computed(() =>
+  props.selected === null ? 0 : (counts.value.get(props.selected) ?? 0),
+)
+
+function shiftMonth(offset: number): void {
+  viewDate.value = new Date(viewDate.value.getFullYear(), viewDate.value.getMonth() + offset, 1)
+}
+
+function choose(cell: Cell): void {
+  emit('select', props.selected === cell.key ? null : cell.key)
+}
+</script>
+
+<template>
+  <section class="calendar" aria-label="日记日历">
+    <header class="month">
+      <button class="nav" type="button" aria-label="上个月" @click="shiftMonth(-1)">‹</button>
+      <strong>{{ monthTitle }}</strong>
+      <button class="nav" type="button" aria-label="下个月" @click="shiftMonth(1)">›</button>
+    </header>
+
+    <div class="weekdays" aria-hidden="true">
+      <span v-for="day in weekdays" :key="day">{{ day }}</span>
+    </div>
+
+    <div class="grid">
+      <template v-for="(cell, index) in cells" :key="cell?.key ?? `blank-${index}`">
+        <span v-if="cell === null" class="blank" aria-hidden="true"></span>
+        <button
+          v-else
+          class="day"
+          :class="{
+            'has-note': cell.count > 0,
+            'is-today': cell.isToday,
+            'is-selected': cell.key === selected,
+          }"
+          type="button"
+          :aria-label="`${cell.key}，${cell.count} 篇笔记`"
+          :title="cell.count > 0 ? `${cell.count} 篇笔记` : '这天没有笔记'"
+          @click="choose(cell)"
+        >
+          <span class="num">{{ cell.day }}</span>
+          <span v-if="cell.count > 0" class="dot" aria-hidden="true"></span>
+        </button>
+      </template>
+    </div>
+
+    <p class="hint">
+      {{ selected === null ? '圆点表示那天创建的笔记，点击日期筛选' : `${selected}：${selectedCount} 篇，再次点击取消` }}
+    </p>
+  </section>
+</template>
+
+<style scoped>
+.calendar {
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  box-shadow: var(--shadow-xs);
+}
+
+.month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  font-size: 14px;
+}
+
+.nav {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--fg-muted);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.nav:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-hover);
+  color: var(--fg);
+}
+
+.weekdays,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.weekdays {
+  margin-bottom: var(--space-1);
+  color: var(--fg-subtle);
+  font-size: 11px;
+  text-align: center;
+}
+
+.blank {
+  aspect-ratio: 1;
+}
+
+.day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--fg-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.day:hover {
+  border-color: var(--border);
+  background: var(--bg-hover);
+  color: var(--fg);
+}
+
+.day.has-note {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.day.is-today {
+  border-color: var(--accent);
+}
+
+.day.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.dot {
+  position: absolute;
+  bottom: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+
+.hint {
+  margin: var(--space-3) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+  color: var(--fg-subtle);
+  font-size: 11px;
+}
+</style>

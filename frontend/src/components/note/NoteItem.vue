@@ -1,1 +1,166 @@
-PHNjcmlwdCBzZXR1cCBsYW5nPSJ0cyI+CmltcG9ydCB7IGNvbXB1dGVkIH0gZnJvbSAndnVlJwppbXBvcnQgdHlwZSB7IE5vdGVTdW1tYXJ5IH0gZnJvbSAnLi4vLi4vdHlwZXMvbm90ZScKCmNvbnN0IHByb3BzID0gZGVmaW5lUHJvcHM8eyBub3RlOiBOb3RlU3VtbWFyeSB9PigpCgovKiog57u/54Gv5bey57Si5byV44CB6buE54Gv5pyq57Si5byV44CB57qi54Gv57Si5byV5aSx6LSl44CCICovCmNvbnN0IGluZGV4U3RhdGUgPSBjb21wdXRlZCgoKSA9PiB7CiAgaWYgKHByb3BzLm5vdGUuaW5kZXhTdGF0dXMgPT09ICdJTkRFWEVEJykgcmV0dXJuIHsgbGFiZWw6ICflt7LntKLlvJUnLCBkb3Q6ICdpbmRleC1kb3QtLXJlYWR5JyB9CiAgaWYgKHByb3BzLm5vdGUuaW5kZXhTdGF0dXMgPT09ICdGQUlMRUQnKSByZXR1cm4geyBsYWJlbDogJ+e0ouW8leWksei0pScsIGRvdDogJ2luZGV4LWRvdC0tZmFpbGVkJyB9CiAgcmV0dXJuIHsgbGFiZWw6ICfmnKrntKLlvJUnLCBkb3Q6ICdpbmRleC1kb3QtLXBlbmRpbmcnIH0KfSkKCi8qKiDlhbzlrrnlkI7nq6/ovpPlh7rnmoQgMjAyNi0xMS0yOSAxMDowMDowMCDkuI4gSVNPIOW9ouW8j++8jOWIl+ihqOWPquaYvuekuuWIsOWIhumSn+OAgiAqLwpmdW5jdGlvbiBmb3JtYXRUaW1lKHZhbHVlPzogc3RyaW5nKTogc3RyaW5nIHsKICBpZiAodmFsdWUgPT09IHVuZGVmaW5lZCB8fCB2YWx1ZSA9PT0gJycpIHJldHVybiAn4oCUJwogIHJldHVybiB2YWx1ZS5yZXBsYWNlKCdUJywgJyAnKS5yZXBsYWNlKC86XGR7Mn0oXC5cZCspPyQvLCAnJykKfQoKY29uc3QgZW1pdCA9IGRlZmluZUVtaXRzPHsKICBvcGVuOiBbaWQ6IG51bWJlcl0KICB0b2dnbGVQaW46IFtpZDogbnVtYmVyXQogIHRvZ2dsZUFyY2hpdmU6IFtpZDogbnVtYmVyXQogIHJlbW92ZTogW25vdGU6IE5vdGVTdW1tYXJ5XQogIHJlaW5kZXg6IFtpZDogbnVtYmVyXQp9PigpCjwvc2NyaXB0PgoKPHRlbXBsYXRlPgogIDxsaSBjbGFzcz0iaXRlbSBjYXJkLWhvdmVyIj4KICAgIDxkaXYgY2xhc3M9Im1haW4td3JhcCI+CiAgICAgIDxidXR0b24gY2xhc3M9Im1haW4iIHR5cGU9ImJ1dHRvbiIgQGNsaWNrPSJlbWl0KCdvcGVuJywgbm90ZS5pZCkiPgogICAgICAgIDxzcGFuIGNsYXNzPSJ0aXRsZSI+CiAgICAgICAgICA8c3BhbiA6Y2xhc3M9IlsnaW5kZXgtZG90JywgaW5kZXhTdGF0ZS5kb3RdIiA6dGl0bGU9ImluZGV4U3RhdGUubGFiZWwiIDphcmlhLWxhYmVsPSJpbmRleFN0YXRlLmxhYmVsIiByb2xlPSJpbWciPjwvc3Bhbj4KICAgICAgICAgIDxzcGFuIHYtaWY9Im5vdGUuaXNQaW5uZWQiIGNsYXNzPSJiYWRnZSBiYWRnZS1waW4iPue9rumhtjwvc3Bhbj4KICAgICAgICAgIDxzcGFuIHYtaWY9Im5vdGUuaXNBcmNoaXZlZCIgY2xhc3M9ImJhZGdlIj7lt7LlvZLmoaM8L3NwYW4+CiAgICAgICAgICA8c3BhbiA6Y2xhc3M9IlsndGV4dCcsIHsgdW50aXRsZWQ6IG5vdGUudGl0bGUgPT09ICcnIH1dIj57eyBub3RlLnRpdGxlID09PSAnJyA/ICfml6DmoIfpopgnIDogbm90ZS50aXRsZSB9fTwvc3Bhbj4KICAgICAgICA8L3NwYW4+CiAgICAgICAgPHNwYW4gY2xhc3M9InRpbWUiPgogICAgICAgICAgPHNwYW4+5Yib5bu6IHt7IGZvcm1hdFRpbWUobm90ZS5jcmVhdGVkQXQpIH19PC9zcGFuPgogICAgICAgICAgPHNwYW4+5L+u5pS5IHt7IGZvcm1hdFRpbWUobm90ZS51cGRhdGVkQXQpIH19PC9zcGFuPgogICAgICAgIDwvc3Bhbj4KICAgICAgPC9idXR0b24+CiAgICA8L2Rpdj4KICAgIDxkaXYgY2xhc3M9ImFjdGlvbnMiPgogICAgICA8YnV0dG9uIHYtaWY9Im5vdGUuaW5kZXhTdGF0dXMgIT09ICdJTkRFWEVEJyIgY2xhc3M9ImJ0biIgdHlwZT0iYnV0dG9uIiBAY2xpY2s9ImVtaXQoJ3JlaW5kZXgnLCBub3RlLmlkKSI+CiAgICAgICAge3sgbm90ZS5pbmRleFN0YXR1cyA9PT0gJ0ZBSUxFRCcgPyAn6YeN6K+V57Si5byVJyA6ICfliqDlhaXntKLlvJUnIH19CiAgICAgIDwvYnV0dG9uPgogICAgICA8YnV0dG9uIGNsYXNzPSJidG4iIHR5cGU9ImJ1dHRvbiIgQGNsaWNrPSJlbWl0KCd0b2dnbGVQaW4nLCBub3RlLmlkKSI+CiAgICAgICAge3sgbm90ZS5pc1Bpbm5lZCA/ICflj5bmtojnva7pobYnIDogJ+e9rumhticgfX0KICAgICAgPC9idXR0b24+CiAgICAgIDxidXR0b24gY2xhc3M9ImJ0biIgdHlwZT0iYnV0dG9uIiBAY2xpY2s9ImVtaXQoJ3RvZ2dsZUFyY2hpdmUnLCBub3RlLmlkKSI+CiAgICAgICAge3sgbm90ZS5pc0FyY2hpdmVkID8gJ+WPlua2iOW9kuahoycgOiAn5b2S5qGjJyB9fQogICAgICA8L2J1dHRvbj4KICAgICAgPGJ1dHRvbiBjbGFzcz0iYnRuIGRhbmdlciIgdHlwZT0iYnV0dG9uIiBAY2xpY2s9ImVtaXQoJ3JlbW92ZScsIG5vdGUpIj7liKDpmaQ8L2J1dHRvbj4KICAgIDwvZGl2PgogIDwvbGk+CjwvdGVtcGxhdGU+Cgo8c3R5bGUgc2NvcGVkPgouaXRlbSB7CiAgZGlzcGxheTogZmxleDsKICBhbGlnbi1pdGVtczogY2VudGVyOwogIGdhcDogMTJweDsKICBwYWRkaW5nOiAxMnB4IDE2cHg7CiAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tYm9yZGVyKTsKICBib3JkZXItcmFkaXVzOiB2YXIoLS1yYWRpdXMpOwogIGJhY2tncm91bmQ6IHZhcigtLWJnKTsKfQoKLm1haW4td3JhcCB7CiAgZmxleDogMTsKICBtaW4td2lkdGg6IDA7CiAgZGlzcGxheTogZmxleDsKICBmbGV4LWRpcmVjdGlvbjogY29sdW1uOwogIGdhcDogNHB4Owp9CgoubWFpbiB7CiAgZGlzcGxheTogZmxleDsKICBhbGlnbi1pdGVtczogY2VudGVyOwogIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjsKICBnYXA6IDE2cHg7CiAgcGFkZGluZzogMDsKICBib3JkZXI6IG5vbmU7CiAgYmFja2dyb3VuZDogbm9uZTsKICBjb2xvcjogaW5oZXJpdDsKICB0ZXh0LWFsaWduOiBsZWZ0Owp9CgoudGl0bGUgewogIGRpc3BsYXk6IGZsZXg7CiAgYWxpZ24taXRlbXM6IGNlbnRlcjsKICBnYXA6IDhweDsKICBtaW4td2lkdGg6IDA7Cn0KCi50ZXh0IHsKICBvdmVyZmxvdzogaGlkZGVuOwogIHRleHQtb3ZlcmZsb3c6IGVsbGlwc2lzOwogIHdoaXRlLXNwYWNlOiBub3dyYXA7Cn0KCi51bnRpdGxlZCB7CiAgY29sb3I6IHZhcigtLWZnLW11dGVkKTsKfQoKLmJhZGdlIHsKICBmbGV4OiBub25lOwogIHBhZGRpbmc6IDFweCA2cHg7CiAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tYm9yZGVyKTsKICBib3JkZXItcmFkaXVzOiB2YXIoLS1yYWRpdXMtc20pOwogIGNvbG9yOiB2YXIoLS1mZy1tdXRlZCk7CiAgZm9udC1zaXplOiAxMnB4Owp9CgouYmFkZ2UtcGluIHsKICBib3JkZXItY29sb3I6IHZhcigtLWFjY2VudCk7CiAgY29sb3I6IHZhcigtLWFjY2VudCk7Cn0KCi5pbmRleC1kb3QgewogIGZsZXg6IG5vbmU7CiAgd2lkdGg6IDhweDsKICBoZWlnaHQ6IDhweDsKICBib3JkZXItcmFkaXVzOiA1MCU7CiAgYmFja2dyb3VuZDogdmFyKC0tZmctc3VidGxlKTsKfQoKLmluZGV4LWRvdC0tcmVhZHkgewogIGJhY2tncm91bmQ6IHZhcigtLXN1Y2Nlc3MpOwp9CgouaW5kZXgtZG90LS1wZW5kaW5nIHsKICBiYWNrZ3JvdW5kOiB2YXIoLS13YXJuaW5nKTsKfQoKLmluZGV4LWRvdC0tZmFpbGVkIHsKICBiYWNrZ3JvdW5kOiB2YXIoLS1kYW5nZXIpOwp9CgoudGltZSB7CiAgZmxleDogbm9uZTsKICBkaXNwbGF5OiBmbGV4OwogIGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47CiAgYWxpZ24taXRlbXM6IGZsZXgtZW5kOwogIGdhcDogMnB4OwogIGNvbG9yOiB2YXIoLS1mZy1tdXRlZCk7CiAgZm9udC1zaXplOiAxM3B4OwogIGxpbmUtaGVpZ2h0OiAxLjM1Owp9CgouYWN0aW9ucyB7CiAgZGlzcGxheTogZmxleDsKICBnYXA6IDZweDsKfQoKLmFjdGlvbnMgLmJ0biB7CiAgcGFkZGluZzogNHB4IDEwcHg7CiAgZm9udC1zaXplOiAxM3B4Owp9CgouZGFuZ2VyIHsKICBjb2xvcjogdmFyKC0tZGFuZ2VyKTsKfQo8L3N0eWxlPgo=
+<script setup lang="ts">
+import { computed } from 'vue'
+import type { NoteSummary } from '../../types/note'
+
+const props = defineProps<{ note: NoteSummary }>()
+
+/** 绿灯已索引、黄灯未索引、红灯索引失败。 */
+const indexState = computed(() => {
+  if (props.note.indexStatus === 'INDEXED') return { label: '已索引', dot: 'index-dot--ready' }
+  if (props.note.indexStatus === 'FAILED') return { label: '索引失败', dot: 'index-dot--failed' }
+  return { label: '未索引', dot: 'index-dot--pending' }
+})
+
+/** 兼容后端输出的 2026-11-29 10:00:00 与 ISO 形式，列表只显示到分钟。 */
+function formatTime(value?: string): string {
+  if (value === undefined || value === '') return '—'
+  return value.replace('T', ' ').replace(/:\d{2}(\.\d+)?$/, '')
+}
+
+const emit = defineEmits<{
+  open: [id: number]
+  togglePin: [id: number]
+  toggleArchive: [id: number]
+  remove: [note: NoteSummary]
+  reindex: [id: number]
+}>()
+</script>
+
+<template>
+  <li class="item card-hover">
+    <div class="main-wrap">
+      <button class="main" type="button" @click="emit('open', note.id)">
+        <span class="title">
+          <span :class="['index-dot', indexState.dot]" :title="indexState.label" :aria-label="indexState.label" role="img"></span>
+          <span v-if="note.isPinned" class="badge badge-pin">置顶</span>
+          <span v-if="note.isArchived" class="badge">已归档</span>
+          <span :class="['text', { untitled: note.title === '' }]">{{ note.title === '' ? '无标题' : note.title }}</span>
+        </span>
+        <span class="time">
+          <span>创建 {{ formatTime(note.createdAt) }}</span>
+          <span>修改 {{ formatTime(note.updatedAt) }}</span>
+        </span>
+      </button>
+    </div>
+    <div class="actions">
+      <button v-if="note.indexStatus !== 'INDEXED'" class="btn" type="button" @click="emit('reindex', note.id)">
+        {{ note.indexStatus === 'FAILED' ? '重试索引' : '加入索引' }}
+      </button>
+      <button class="btn" type="button" @click="emit('togglePin', note.id)">
+        {{ note.isPinned ? '取消置顶' : '置顶' }}
+      </button>
+      <button class="btn" type="button" @click="emit('toggleArchive', note.id)">
+        {{ note.isArchived ? '取消归档' : '归档' }}
+      </button>
+      <button class="btn danger" type="button" @click="emit('remove', note)">删除</button>
+    </div>
+  </li>
+</template>
+
+<style scoped>
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.main-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.untitled {
+  color: var(--fg-muted);
+}
+
+.badge {
+  flex: none;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--fg-muted);
+  font-size: 12px;
+}
+
+.badge-pin {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.index-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--fg-subtle);
+}
+
+.index-dot--ready {
+  background: var(--success);
+}
+
+.index-dot--pending {
+  background: var(--warning);
+}
+
+.index-dot--failed {
+  background: var(--danger);
+}
+
+.time {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  color: var(--fg-muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+.actions .btn {
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.danger {
+  color: var(--danger);
+}
+</style>

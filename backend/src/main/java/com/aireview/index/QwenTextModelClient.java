@@ -1,1 +1,74 @@
-cGFja2FnZSBjb20uYWlyZXZpZXcuaW5kZXg7CgppbXBvcnQgY29tLmZhc3RlcnhtbC5qYWNrc29uLmRhdGFiaW5kLkpzb25Ob2RlOwppbXBvcnQgY29tLmZhc3RlcnhtbC5qYWNrc29uLmRhdGFiaW5kLk9iamVjdE1hcHBlcjsKaW1wb3J0IGNvbS5mYXN0ZXJ4bWwuamFja3Nvbi5kYXRhYmluZC5ub2RlLkFycmF5Tm9kZTsKaW1wb3J0IGNvbS5mYXN0ZXJ4bWwuamFja3Nvbi5kYXRhYmluZC5ub2RlLk9iamVjdE5vZGU7CmltcG9ydCBvcmcuc3ByaW5nZnJhbWV3b3JrLmh0dHAuSHR0cEhlYWRlcnM7CmltcG9ydCBvcmcuc3ByaW5nZnJhbWV3b3JrLmh0dHAuTWVkaWFUeXBlOwppbXBvcnQgb3JnLnNwcmluZ2ZyYW1ld29yay53ZWIuY2xpZW50LlJlc3RDbGllbnQ7CgovKioKICog6YCa55So5paH5pys77yI5aSn6K+t6KiA77yJ5qih5Z6L5a6i5oi356uv77yM6YG15b6qIE9wZW5BSSDlhbzlrrkgY2hhdCBjb21wbGV0aW9ucyDljY/orq7vvJoKICoge0Bjb2RlIFBPU1Qge2Jhc2VVcmx9L2NoYXQvY29tcGxldGlvbnN944CCCiAqCiAqIDxwPuWcsOWdgOOAgeWvhumSpeS4juaooeWei+WQjeWdh+eUsemFjee9ruazqOWFpe+8jOS4jeWGmeatu+S7u+S9leWOguWVhuS4k+Wxnui3r+W+hOOAgumAgumFjSBEZWVwU2Vla+OAgQogKiBLaW1p44CBR0xN44CB6YCa5LmJ5Y2D6Zeu77yIT3BlbkFJIOWFvOWuueaooeW8j++8ieetiee7neWkp+WkmuaVsOaPkOS+myBPcGVuQUkg5YW85a655o6l5Y+j55qE5Y6C5ZWG44CCCiAqIEJhc2UgVVJMIOaMieWOguWVhuimgeaxguWhq+WIsOagueWfn+WQjeWNs+WPr++8iOWmgiBEZWVwU2VlayDloasge0Bjb2RlIGh0dHBzOi8vYXBpLmRlZXBzZWVrLmNvbX3vvIwKICog6YCa5LmJ55m+54K85YW85a655qih5byP5aGrIHtAY29kZSBodHRwczovL2Rhc2hzY29wZS5hbGl5dW5jcy5jb20vY29tcGF0aWJsZS1tb2RlL3Yxfe+8ieOAggogKi8KcHVibGljIGNsYXNzIFF3ZW5UZXh0TW9kZWxDbGllbnQgewoKICAgIHByaXZhdGUgc3RhdGljIGZpbmFsIFN0cmluZyBDSEFUX1BBVEggPSAiL2NoYXQvY29tcGxldGlvbnMiOwoKICAgIHByaXZhdGUgZmluYWwgUmVzdENsaWVudCByZXN0Q2xpZW50OwogICAgcHJpdmF0ZSBmaW5hbCBTdHJpbmcgYXBpS2V5OwogICAgcHJpdmF0ZSBmaW5hbCBTdHJpbmcgbW9kZWw7CiAgICBwcml2YXRlIGZpbmFsIE9iamVjdE1hcHBlciBvYmplY3RNYXBwZXI7CgogICAgcHVibGljIFF3ZW5UZXh0TW9kZWxDbGllbnQoU3RyaW5nIGJhc2VVcmwsIFN0cmluZyBhcGlLZXksIFN0cmluZyBtb2RlbCwgT2JqZWN0TWFwcGVyIG9iamVjdE1hcHBlcikgewogICAgICAgIHRoaXMucmVzdENsaWVudCA9IFJlc3RDbGllbnQuYnVpbGRlcigpLmJhc2VVcmwoYmFzZVVybCkuYnVpbGQoKTsKICAgICAgICB0aGlzLmFwaUtleSA9IGFwaUtleTsKICAgICAgICB0aGlzLm1vZGVsID0gbW9kZWw7CiAgICAgICAgdGhpcy5vYmplY3RNYXBwZXIgPSBvYmplY3RNYXBwZXI7CiAgICB9CgogICAgLyoqCiAgICAgKiDlj5HpgIHkuIDmnaHnlKjmiLfmtojmga/vvIzov5Tlm57mqKHlnovlm57lpI3nmoTmlofmnKzlhoXlrrnjgIIKICAgICAqCiAgICAgKiBAcGFyYW0gY29udGVudCDnlKjmiLfmtojmga/lhoXlrrkKICAgICAqIEB0aHJvd3MgSW5kZXhpbmdFeGNlcHRpb24g572R57uc44CB6Ym05p2D5oiW5ZON5bqU57uT5p6E5byC5bi45pe25oqb5Ye6CiAgICAgKi8KICAgIHB1YmxpYyBTdHJpbmcgY2hhdChTdHJpbmcgY29udGVudCkgewogICAgICAgIE9iamVjdE5vZGUgYm9keSA9IG9iamVjdE1hcHBlci5jcmVhdGVPYmplY3ROb2RlKCk7CiAgICAgICAgYm9keS5wdXQoIm1vZGVsIiwgbW9kZWwpOwogICAgICAgIEFycmF5Tm9kZSBtZXNzYWdlcyA9IGJvZHkucHV0QXJyYXkoIm1lc3NhZ2VzIik7CiAgICAgICAgT2JqZWN0Tm9kZSB1c2VyTWVzc2FnZSA9IG1lc3NhZ2VzLmFkZE9iamVjdCgpOwogICAgICAgIHVzZXJNZXNzYWdlLnB1dCgicm9sZSIsICJ1c2VyIik7CiAgICAgICAgdXNlck1lc3NhZ2UucHV0KCJjb250ZW50IiwgY29udGVudCk7CgogICAgICAgIEpzb25Ob2RlIHJlc3BvbnNlOwogICAgICAgIHRyeSB7CiAgICAgICAgICAgIFN0cmluZyByYXcgPSByZXN0Q2xpZW50LnBvc3QoKQogICAgICAgICAgICAgICAgLnVyaShDSEFUX1BBVEgpCiAgICAgICAgICAgICAgICAuaGVhZGVyKEh0dHBIZWFkZXJzLkFVVEhPUklaQVRJT04sICJCZWFyZXIgIiArIGFwaUtleSkKICAgICAgICAgICAgICAgIC5jb250ZW50VHlwZShNZWRpYVR5cGUuQVBQTElDQVRJT05fSlNPTikKICAgICAgICAgICAgICAgIC5ib2R5KGJvZHkudG9TdHJpbmcoKSkKICAgICAgICAgICAgICAgIC5yZXRyaWV2ZSgpCiAgICAgICAgICAgICAgICAuYm9keShTdHJpbmcuY2xhc3MpOwogICAgICAgICAgICByZXNwb25zZSA9IG9iamVjdE1hcHBlci5yZWFkVHJlZShyYXcpOwogICAgICAgIH0gY2F0Y2ggKEV4Y2VwdGlvbiBleGNlcHRpb24pIHsKICAgICAgICAgICAgdGhyb3cgbmV3IEluZGV4aW5nRXhjZXB0aW9uKCLmlofmnKzmqKHlnovosIPnlKjlpLHotKU6ICIgKyBleGNlcHRpb24uZ2V0TWVzc2FnZSgpLCBleGNlcHRpb24pOwogICAgICAgIH0KCiAgICAgICAgSnNvbk5vZGUgY2hvaWNlcyA9IHJlc3BvbnNlLnBhdGgoImNob2ljZXMiKTsKICAgICAgICBpZiAoIWNob2ljZXMuaXNBcnJheSgpIHx8IGNob2ljZXMuaXNFbXB0eSgpKSB7CiAgICAgICAgICAgIHRocm93IG5ldyBJbmRleGluZ0V4Y2VwdGlvbigi5paH5pys5qih5Z6L5ZON5bqU57y65bCRIGNob2ljZXMiKTsKICAgICAgICB9CiAgICAgICAgSnNvbk5vZGUgY29udGVudE5vZGUgPSBjaG9pY2VzLmdldCgwKS5wYXRoKCJtZXNzYWdlIikucGF0aCgiY29udGVudCIpOwogICAgICAgIGlmICghY29udGVudE5vZGUuaXNUZXh0dWFsKCkpIHsKICAgICAgICAgICAgdGhyb3cgbmV3IEluZGV4aW5nRXhjZXB0aW9uKCLmlofmnKzmqKHlnovlk43lupTnvLrlsJEgbWVzc2FnZS5jb250ZW50Iik7CiAgICAgICAgfQogICAgICAgIHJldHVybiBjb250ZW50Tm9kZS5hc1RleHQoKTsKICAgIH0KfQo=
+package com.aireview.index;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.web.client.RestClient;
+
+/**
+ * 通用文本（大语言）模型客户端，遵循 OpenAI 兼容 chat completions 协议：
+ * {@code POST {baseUrl}/chat/completions}。
+ *
+ * <p>地址、密钥与模型名均由配置注入，不写死任何厂商专属路径。适配 DeepSeek、
+ * Kimi、GLM、通义千问（OpenAI 兼容模式）等绝大多数提供 OpenAI 兼容接口的厂商。
+ * Base URL 按厂商要求填到根域名即可（如 DeepSeek 填 {@code https://api.deepseek.com}，
+ * 通义百炼兼容模式填 {@code https://dashscope.aliyuncs.com/compatible-mode/v1}）。
+ */
+public class QwenTextModelClient {
+
+    private static final String CHAT_PATH = "/chat/completions";
+
+    private final RestClient restClient;
+    private final String apiKey;
+    private final String model;
+    private final ObjectMapper objectMapper;
+
+    public QwenTextModelClient(String baseUrl, String apiKey, String model, ObjectMapper objectMapper) {
+        this.restClient = RestClient.builder().baseUrl(baseUrl).build();
+        this.apiKey = apiKey;
+        this.model = model;
+        this.objectMapper = objectMapper;
+    }
+
+    /**
+     * 发送一条用户消息，返回模型回复的文本内容。
+     *
+     * @param content 用户消息内容
+     * @throws IndexingException 网络、鉴权或响应结构异常时抛出
+     */
+    public String chat(String content) {
+        ObjectNode body = objectMapper.createObjectNode();
+        body.put("model", model);
+        ArrayNode messages = body.putArray("messages");
+        ObjectNode userMessage = messages.addObject();
+        userMessage.put("role", "user");
+        userMessage.put("content", content);
+
+        JsonNode response;
+        try {
+            String raw = restClient.post()
+                .uri(CHAT_PATH)
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(body.toString())
+                .retrieve()
+                .body(String.class);
+            response = objectMapper.readTree(raw);
+        } catch (Exception exception) {
+            throw new IndexingException("文本模型调用失败: " + exception.getMessage(), exception);
+        }
+
+        JsonNode choices = response.path("choices");
+        if (!choices.isArray() || choices.isEmpty()) {
+            throw new IndexingException("文本模型响应缺少 choices");
+        }
+        JsonNode contentNode = choices.get(0).path("message").path("content");
+        if (!contentNode.isTextual()) {
+            throw new IndexingException("文本模型响应缺少 message.content");
+        }
+        return contentNode.asText();
+    }
+}

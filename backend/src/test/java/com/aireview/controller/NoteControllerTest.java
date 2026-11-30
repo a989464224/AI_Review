@@ -1,1 +1,312 @@
-cGFja2FnZSBjb20uYWlyZXZpZXcuY29udHJvbGxlcjsKCmltcG9ydCBzdGF0aWMgb3JnLmFzc2VydGouY29yZS5hcGkuQXNzZXJ0aW9ucy5hc3NlcnRUaGF0OwppbXBvcnQgc3RhdGljIG9yZy5zcHJpbmdmcmFtZXdvcmsuaHR0cC5NZWRpYVR5cGUuQVBQTElDQVRJT05fSlNPTjsKaW1wb3J0IHN0YXRpYyBvcmcuc3ByaW5nZnJhbWV3b3JrLnRlc3Qud2ViLnNlcnZsZXQucmVxdWVzdC5Nb2NrTXZjUmVxdWVzdEJ1aWxkZXJzLmRlbGV0ZTsKaW1wb3J0IHN0YXRpYyBvcmcuc3ByaW5nZnJhbWV3b3JrLnRlc3Qud2ViLnNlcnZsZXQucmVxdWVzdC5Nb2NrTXZjUmVxdWVzdEJ1aWxkZXJzLmdldDsKaW1wb3J0IHN0YXRpYyBvcmcuc3ByaW5nZnJhbWV3b3JrLnRlc3Qud2ViLnNlcnZsZXQucmVxdWVzdC5Nb2NrTXZjUmVxdWVzdEJ1aWxkZXJzLnBhdGNoOwppbXBvcnQgc3RhdGljIG9yZy5zcHJpbmdmcmFtZXdvcmsudGVzdC53ZWIuc2VydmxldC5yZXF1ZXN0Lk1vY2tNdmNSZXF1ZXN0QnVpbGRlcnMucG9zdDsKaW1wb3J0IHN0YXRpYyBvcmcuc3ByaW5nZnJhbWV3b3JrLnRlc3Qud2ViLnNlcnZsZXQucmVxdWVzdC5Nb2NrTXZjUmVxdWVzdEJ1aWxkZXJzLnB1dDsKaW1wb3J0IHN0YXRpYyBvcmcuc3ByaW5nZnJhbWV3b3JrLnRlc3Qud2ViLnNlcnZsZXQucmVzdWx0Lk1vY2tNdmNSZXN1bHRNYXRjaGVycy5qc29uUGF0aDsKaW1wb3J0IHN0YXRpYyBvcmcuc3ByaW5nZnJhbWV3b3JrLnRlc3Qud2ViLnNlcnZsZXQucmVzdWx0Lk1vY2tNdmNSZXN1bHRNYXRjaGVycy5zdGF0dXM7CgppbXBvcnQgY29tLmFpcmV2aWV3LnN1cHBvcnQuQWJzdHJhY3RJbnRlZ3JhdGlvblRlc3Q7CmltcG9ydCBjb20uZmFzdGVyeG1sLmphY2tzb24uZGF0YWJpbmQuSnNvbk5vZGU7CmltcG9ydCBjb20uZmFzdGVyeG1sLmphY2tzb24uZGF0YWJpbmQuT2JqZWN0TWFwcGVyOwppbXBvcnQgY29tLmZhc3RlcnhtbC5qYWNrc29uLmRhdGFiaW5kLm5vZGUuT2JqZWN0Tm9kZTsKaW1wb3J0IG9yZy5qdW5pdC5qdXBpdGVyLmFwaS5CZWZvcmVFYWNoOwppbXBvcnQgb3JnLmp1bml0Lmp1cGl0ZXIuYXBpLlRlc3Q7CmltcG9ydCBvcmcuc3ByaW5nZnJhbWV3b3JrLmJlYW5zLmZhY3RvcnkuYW5ub3RhdGlvbi5BdXRvd2lyZWQ7CmltcG9ydCBvcmcuc3ByaW5nZnJhbWV3b3JrLmpkYmMuY29yZS5KZGJjVGVtcGxhdGU7CmltcG9ydCBvcmcuc3ByaW5nZnJhbWV3b3JrLnRlc3Qud2ViLnNlcnZsZXQuTW9ja012YzsKCmNsYXNzIE5vdGVDb250cm9sbGVyVGVzdCBleHRlbmRzIEFic3RyYWN0SW50ZWdyYXRpb25UZXN0IHsKICAgIEBBdXRvd2lyZWQKICAgIHByaXZhdGUgTW9ja012YyBtb2NrTXZjOwoKICAgIEBBdXRvd2lyZWQKICAgIHByaXZhdGUgT2JqZWN0TWFwcGVyIG9iamVjdE1hcHBlcjsKCiAgICBAQXV0b3dpcmVkCiAgICBwcml2YXRlIEpkYmNUZW1wbGF0ZSBqZGJjVGVtcGxhdGU7CgogICAgcHJpdmF0ZSBzdGF0aWMgZmluYWwgU3RyaW5nIFBBU1NXT1JEID0gIlNlY3JldDEyMyEiOwoKICAgIHByaXZhdGUgU3RyaW5nIGFsaWNlVG9rZW47CgogICAgcHJpdmF0ZSBTdHJpbmcgYm9iVG9rZW47CgogICAgQEJlZm9yZUVhY2gKICAgIHZvaWQgcmVzZXREYXRhKCkgdGhyb3dzIEV4Y2VwdGlvbiB7CiAgICAgICAgamRiY1RlbXBsYXRlLmV4ZWN1dGUoIlRSVU5DQVRFIFRBQkxFIGBub3RlYCIpOwogICAgICAgIGpkYmNUZW1wbGF0ZS5leGVjdXRlKCJUUlVOQ0FURSBUQUJMRSBgc3lzX3VzZXJfcm9sZWAiKTsKICAgICAgICBqZGJjVGVtcGxhdGUuZXhlY3V0ZSgiVFJVTkNBVEUgVEFCTEUgYHVzZXJgIik7CiAgICAgICAgLy8g5Y2g5L2N6aaW55So5oi3IOKGkiDoh6rliqggQURNSU7vvIznoa7kv53lkI7nu60gYWxpY2UvYm9iIOaYr+mdnummlueUqOaItyDihpIgUk9MRV9VU0VS77yMCiAgICAgICAgLy8g5LiOIHRhc2sgMuOAjOmmlueUqOaIt+iHquWKqCBBRE1JTuOAjeWNj+WQjO+8jOS/neaMgeOAjGFsaWNlIOiuv+mXriBib2Ig6LWE5rqQIOKGkiA0MDPjgI3nrYnnlKjkvovor63kuYkKICAgICAgICByZWdpc3RlcigiZmlyc3RfYWRtaW4iKTsKICAgICAgICBhbGljZVRva2VuID0gcmVnaXN0ZXIoImFsaWNlIik7CiAgICAgICAgYm9iVG9rZW4gPSByZWdpc3RlcigiYm9iIik7CiAgICB9CgogICAgQFRlc3QKICAgIHZvaWQgY3JlYXRlUmV0dXJuc1BlcnNpc3RlZE5vdGVXaXRoRGVmYXVsdHMoKSB0aHJvd3MgRXhjZXB0aW9uIHsKICAgICAgICBtb2NrTXZjLnBlcmZvcm0ocG9zdCgiL2FwaS9ub3RlcyIpCiAgICAgICAgICAgICAgICAuaGVhZGVyKCJBdXRob3JpemF0aW9uIiwgYmVhcmVyKGFsaWNlVG9rZW4pKQogICAgICAgICAgICAgICAgLmNvbnRlbnRUeXBlKEFQUExJQ0FUSU9OX0pTT04pCiAgICAgICAgICAgICAgICAuY29udGVudChub3RlQm9keSgiICDlkajkvJrnuqropoEgICIsICIjIOe7k+iuulxuXG4tIOe7p+e7reaOqOi/myIpKSkKICAgICAgICAgICAgLmFuZEV4cGVjdChzdGF0dXMoKS5pc09rKCkpCiAgICAgICAgICAgIC5hbmRFeHBlY3QoanNvblBhdGgoIiQuY29kZSIpLnZhbHVlKDApKQogICAgICAgICAgICAuYW5kRXhwZWN0KGpzb25QYXRoKCIkLmRhdGEudGl0bGUiKS52YWx1ZSgi5ZGo5Lya57qq6KaBIikpCiAgICAgICAgICAgIC5hbmRFeHBlY3QoanNvblBhdGgoIiQuZGF0YS5jb250ZW50IikudmFsdWUoIiMg57uT6K66XG5cbi0g57un57ut5o6o6L+bIikpCiAgICAgICAgICAgIC5hbmRFeHBlY3QoanNvblBhdGgoIiQuZGF0YS5pc1Bpbm5lZCIpLnZhbHVlKGZhbHNlKSkKICAgICAgICAgICAgLmFuZEV4cGVjdChqc29uUGF0aCgiJC5kYXRhLmlzQXJjaGl2ZWQiKS52YWx1ZShmYWxzZSkpCiAgICAgICAgICAgIC5hbmRFeHBlY3QoanNvblBhdGgoIiQuZGF0YS5jb250ZW50VmVyc2lvbiIpLnZhbHVlKDEpKQogICAgICAgICAgICAuYW5kRXhwZWN0KGpzb25QYXRoKCIkLmRhdGEuaW5kZXhTdGF0dXMiKS52YWx1ZSgiUEVORElORyIpKQogICAgICAgICAgICAuYW5kRXhwZWN0KGpzb25QYXRoKCIkLmRhdGEuY3JlYXRlZEF0IikuaXNOb3RFbXB0eSgpKQogICAgICAgICAgICAuYW5kRXhwZWN0KGpzb25QYXRoKCIkLmRhdGEudXBkYXRlZEF0IikuaXNOb3RFbXB0eSgpKTsKICAgIH0KCiAgICBAVGVzdAogICAgdm9pZCBsaXN0UmV0dXJuc09ubHlPd25Ob3Rlc0FuZE9taXRzQ29udGVudCgpIHRocm93cyBFeGNlcHRpb24gewogICAgICAgIGNyZWF0ZU5vdGUoYWxpY2VUb2tlbiwgIkExIiwgImFsaWNlIOato+aWhyIpOwogICAgICAgIGNyZWF0ZU5vdGUoYWxpY2VUb2tlbiwgIkEyIiwgImFsaWNlIOato+aWhyIpOwogICAgICAgIGNyZWF0ZU5vdGUoYm9iVG9rZW4sICJCMSIsICJib2Ig5q2j5paHIik7CgogICAgICAgIFN0cmluZyBib2R5ID0gbW9ja012Yy5wZXJmb3JtKGdldCgiL2FwaS9ub3RlcyIpLmhlYWRlcigiQXV0aG9yaXphdGlvbiIsIGJlYXJlcihhbGljZVRva2VuKSkpCiAgICAgICAgICAgIC5hbmRFeHBlY3Qoc3RhdHVzKCkuaXNPaygpKQogICAgICAgICAgICAuYW5kRXhwZWN0KGpzb25QYXRoKCIkLmRhdGEudG90YWwiKS52YWx1ZSgyKSkKICAgICAgICAgICAgLmFuZEV4cGVjdChqc29uUGF0aCgiJC5kYXRhLnBhZ2UiKS52YWx1ZSgxKSkKICAgICAgICAgICAgLmFuZEV4cGVjdChqc29uUGF0aCgiJC5kYXRhLnNpemUiKS52YWx1ZSgyMCkpCiAgICAgICAgICAgIC5hbmRFeHBlY3QoanNvblBhdGgoIiQuZGF0YS5yZWNvcmRzLmxlbmd0aCgpIikudmFsdWUoMikpCiAgICAgICAgICAgIC5hbmRFeHBlY3QoanNvblBhdGgoIiQuZGF0YS5yZWNvcmRzWzBdLnRpdGxlIikuaXNOb3RFbXB0eSgpKQogICAgICAgICAgICAuYW5kUmV0dXJuKCkuZ2V0UmVzcG9uc2UoKS5nZXRDb250ZW50QXNTdHJpbmcoKTsKCiAgICAgICAgYXNzZXJ0VGhhdChib2R5KS5kb2VzTm90Q29udGFpbigiYWxpY2Ug5q2j5paHIik7CiAgICAgICAgYXNzZXJ0VGhhdChvYmplY3RNYXBwZXIucmVhZFRyZWUoYm9keSkucGF0aCgiZGF0YSIpLnBhdGgoInJlY29yZHMiKS5nZXQoMCkuaGFzKCJjb250ZW50IikpLmlzRmFsc2UoKTsKICAgIH0KCiAgICBAVGVzdAogICAgdm9pZCBsaXN0T3JkZXJzUGlubmVkRmlyc3QoKSB0aHJvd3MgRXhjZXB0aW9uIHsKICAgICAgICBjcmVhdGVOb3RlKGFsaWNlVG9rZW4sICLmma7pgJrnrJTorrAiLCAieCIpOwogICAgICAgIFN0cmluZyBwaW5uZWQgPSBjcmVhdGVOb3RlKGFsaWNlVG9rZW4sICLnva7pobbnrJTorrAiLCAieCIpLnBhdGgoImlkIikuYXNUZXh0KCk7CgogICAgICAgIG1vY2tNdmMucGVyZm9ybShwYXRjaCgiL2FwaS9ub3Rlcy8iICsgcGlubmVkICsgIi9waW4iKS5oZWFkZXIoIkF1dGhvcml6YXRpb24iLCBiZWFyZXIoYWxpY2VUb2tlbikpKQogICAgICAgICAgICAuYW5kRXhwZWN0KHN0YXR1cygpLmlzT2soKSkKICAgICAgICAgICAgLmFuZEV4cGVjdChqc29uUGF0aCgiJC5kYXRhLmlzUGlubmVkIikudmFsdWUodHJ1ZSkpOwoKICAgICAgICBtb2NrTXZjLnBlcmZvcm0oZ2V0KCIvYXBpL25vdGVzIikuaGVhZGVyKCJBdXRob3JpemF0aW9uIiwgYmVhcmVyKGFsaWNlVG9rZW4pKSkKICAgICAgICAgICAgLmFuZEV4cGVjdChqc29uUGF0aCgiJC5kYXRhLnJlY29yZHNbMF0udGl0bGUiKS52YWx1ZSgi572u6aG256yU6K6wIikpOwogICAgfQoKICAgIEBUZXN0CiAgICB2b2lkIGxpc3RGaWx0ZXJzQnlBcmNoaXZlZEZsYWcoKSB0aHJvd3MgRXhjZXB0aW9uIHsKICAgICAgICBjcmVhdGVOb3RlKGFsaWNlVG9rZW4sICLmtLvot4PnrJTorrAiLCAieCIpOwogICAgICAgIFN0cmluZyBhcmNoaXZlZCA9IGNyZWF0ZU5vdGUoYWxpY2VUb2tlbiwgIuW9kuaho+eslOiusCIsICJ4IikucGF0aCgiaWQiKS5hc1RleHQoKTsKCiAgICAgICAgbW9ja012Yy5wZXJmb3JtKHBhdGNoKCIvYXBpL25vdGVzLyIgKyBhcmNoaXZlZCArICIvYXJjaGl2ZSIpLmhlYWRlcigiQXV0aG9yaXphdGlvbiIsIGJlYXJlcihhbGljZVRva2VuKSkpCiAgICAgICAgICAgIC5hbmRFeHBlY3Qoc3RhdHVzKCkuaXNPaygpKQogICAgICAgICAgICAuYW5kRXhwZWN0KGpzb25QYXRoKCIkLmRhdGEuaXNBcmNoaXZlZCIpLnZhbHVlKHRydWUpKTsKCiAgICAgICAgbW9ja012Yy5wZXJmb3JtKGdldCgiL2FwaS9ub3Rlcz9pc0FyY2hpdmVkPWZhbHNlIikuaGVhZGVyKCJBdXRob3JpemF0aW9uIiwgYmVhcmVyKGFsaWNlVG9rZW4pKSkKICAgICAgICAgICAgLmFuZEV4cGVjdChqc29uUGF0aCgiJC5kYXRhLnRvdGFsIikudmFsdWUoMSkpCiAgICAgICAgICAgIC5hbmRFeHBlY3QoanNvblBhdGgoIiQuZGF0YS5yZWNvcmRzWzBdLnRpdGxlIikudmFsdWUoIua0u+i3g+eslOiusCIpKTsKCiAgICAgICAgbW9ja012Yy5wZXJmb3JtKGdldCgiL2FwaS9ub3Rlcz9pc0FyY2hpdmVkPXRydWUiKS5oZWFkZXIoIkF1dGhvcml6YXRpb24iLCBiZWFyZXIoYWxpY2VUb2tlbikpKQogICAgICAgICAgICAuYW5kRXhwZWN0KGpzb25QYXRoKCIkLmRhdGEudG90YWwiKS52YWx1ZSgxKSkKICAgICAgICAgICAgLmFuZEV4cGVjdChqc29uUGF0aCgiJC5kYXRhLnJlY29yZHNbMF0udGl0bGUiKS52YWx1ZSgi5b2S5qGj56yU6K6wIikpOwogICAgfQoKICAgIEBUZXN0CiAgICB2b2lkIHRvZ2dsaW5nQXJjaGl2ZUtlZXBzQ3JlYXRlZEFuZE1vZGlmaWVkVGltZSgpIHRocm93cyBFeGNlcHRpb24gewogICAgICAgIFN0cmluZyBpZCA9IGNyZWF0ZU5vdGUoYWxpY2VUb2tlbiwgIuaXtumXtOa1i+ivlSIsICJ4IikucGF0aCgiaWQiKS5hc1RleHQoKTsKICAgICAgICBqZGJjVGVtcGxhdGUudXBkYXRlKAogICAgICAgICAgICAiVVBEQVRFIGBub3RlYCBTRVQgY3JlYXRlZF9hdCA9ICcyMDI2LTAxLTAxIDA5OjAwOjAwJywgdXBkYXRlZF9hdCA9ICcyMDI2LTAxLTAxIDEwOjAwOjAwJyBXSEVSRSBpZCA9ID8iLAogICAgICAgICAgICBMb25nLnBhcnNlTG9uZyhpZCkpOwoKICAgICAgICAvLyDlvZLmoaPjgIHlj5bmtojlvZLmoaPpg73lj6rmmK/nirbmgIHliIfmjaLvvIzkuI3lupTmiorigJzmnIDov5Hkv67mlLnml7bpl7TigJ3liLfmiJDlvZPliY3ml7bpl7QKICAgICAgICBmb3IgKGludCBpID0gMDsgaSA8IDI7IGkrKykgewogICAgICAgICAgICBtb2NrTXZjLnBlcmZvcm0ocGF0Y2goIi9hcGkvbm90ZXMvIiArIGlkICsgIi9hcmNoaXZlIikuaGVhZGVyKCJBdXRob3JpemF0aW9uIiwgYmVhcmVyKGFsaWNlVG9rZW4pKSkKICAgICAgICAgICAgICAgIC5hbmRFeHBlY3Qoc3RhdHVzKCkuaXNPaygpKTsKICAgICAgICB9CgogICAgICAgIG1vY2tNdmMucGVyZm9ybShnZXQoIi9hcGkvbm90ZXM/aXNBcmNoaXZlZD1mYWxzZSIpLmhlYWRlcigiQXV0aG9yaXphdGlvbiIsIGJlYXJlcihhbGljZVRva2VuKSkpCiAgICAgICAgICAgIC5hbmRFeHBlY3Qoc3RhdHVzKCkuaXNPaygpKQogICAgICAgICAgICAuYW5kRXhwZWN0KGpzb25QYXRoKCIkLmRhdGEucmVjb3Jkc1swXS5jcmVhdGVkQXQiKS52YWx1ZSgiMjAyNi0wMS0wMSAwOTowMDowMCIpKQogICAgICAgICAgICAuYW5kRXhwZWN0KGpzb25QYXRoKCIkLmRhdGEucmVjb3Jkc1swXS51cGRhdGVkQXQiKS52YWx1ZSgiMjAyNi0wMS0wMSAxMDowMDowMCIpKTsKICAgIH0KCiAgICBAVGVzdAogICAgdm9pZCBsaXN0UGFnaW5hdGVzKCkgdGhyb3dzIEV4Y2VwdGlvbiB7CiAgICAgICAgZm9yIChpbnQgaW5kZXggPSAwOyBpbmRleCA8IDM7IGluZGV4KyspIHsKICAgICAgICAgICAgY3JlYXRlTm90ZShhbGljZVRva2VuLCAi56yU6K6wIiArIGluZGV4LCAieCIpOwogICAgICAgIH0KCiAgICAgICAgbW9ja012Yy5wZXJmb3JtKGdldCgiL2FwaS9ub3Rlcz9wYWdlPTImc2l6ZT0yIikuaGVhZGVyKCJBdXRob3JpemF0aW9uIiwgYmVhcmVyKGFsaWNlVG9rZW4pKSkKICAgICAgICAgICAgLmFuZEV4cGVjdChqc29uUGF0aCgiJC5kYXRhLnRvdGFsIikudmFsdWUoMykpCiAgICAgICAgICAgIC5hbmRFeHBlY3QoanNvblBhdGgoIiQuZGF0YS5wYWdlIikudmFsdWUoMikpCiAgICAgICAgICAgIC5hbmRFeHBlY3QoanNvblBhdGgoIiQuZGF0YS5zaXplIikudmFsdWUoMikpCiAgICAgICAgICAgIC5hbmRFeHBlY3QoanNvblBhdGgoIiQuZGF0YS5yZWNvcmRzLmxlbmd0aCgpIikudmFsdWUoMSkpOwogICAgfQoKICAgIEBUZXN0CiAgICB2b2lkIGludmFsaWRQYWdpbmF0aW9uSXNSZWplY3RlZCgpIHRocm93cyBFeGNlcHRpb24gewogICAgICAgIG1vY2tNdmMucGVyZm9ybShnZXQoIi9hcGkvbm90ZXM/cGFnZT0wIikuaGVhZGVyKCJBdXRob3JpemF0aW9uIiwgYmVhcmVyKGFsaWNlVG9rZW4pKSkKICAgICAgICAgICAgLmFuZEV4cGVjdChzdGF0dXMoKS5pc0JhZFJlcXVlc3QoKSkKICAgICAgICAgICAgLmFuZEV4cGVjdChqc29uUGF0aCgiJC5jb2RlIikudmFsdWUoNDAwKSk7CgogICAgICAgIG1vY2tNdmMucGVyZm9ybShnZXQoIi9hcGkvbm90ZXM/c2l6ZT0xMDAwIikuaGVhZGVyKCJBdXRob3JpemF0aW9uIiwgYmVhcmVyKGFsaWNlVG9rZW4pKSkKICAgICAgICAgICAgLmFuZEV4cGVjdChzdGF0dXMoKS5pc0JhZFJlcXVlc3QoKSkKICAgICAgICAgICAgLmFuZEV4cGVjdChqc29uUGF0aCgiJC5jb2RlIikudmFsdWUoNDAwKSk7CiAgICB9CgogICAgQFRlc3QKICAgIHZvaWQgZGV0YWlsUmV0dXJuc1RoZVJlcXVlc3RlZE5vdGUoKSB0aHJvd3MgRXhjZXB0aW9uIHsKICAgICAgICBTdHJpbmcgaWQgPSBjcmVhdGVOb3RlKGFsaWNlVG9rZW4sICLmoIfpopgiLCAi5q2j5paHIikucGF0aCgiaWQiKS5hc1RleHQoKTsKCiAgICAgICAgbW9ja012Yy5wZXJmb3JtKGdldCgiL2FwaS9ub3Rlcy8iICsgaWQpLmhlYWRlcigiQXV0aG9yaXphdGlvbiIsIGJlYXJlcihhbGljZVRva2VuKSkpCiAgICAgICAgICAgIC5hbmRFeHBlY3Qoc3RhdHVzKCkuaXNPaygpKQogICAgICAgICAgICAuYW5kRXhwZWN0KGpzb25QYXRoKCIkLmRhdGEudGl0bGUiKS52YWx1ZSgi5qCH6aKYIikpCiAgICAgICAgICAgIC5hbmRFeHBlY3QoanNvblBhdGgoIiQuZGF0YS5jb250ZW50IikudmFsdWUoIuato+aWhyIpKTsKICAgIH0KCiAgICBAVGVzdAogICAgdm9pZCB1cGRhdGVQZXJzaXN0c1RpdGxlQW5kQ29udGVudEFuZEJ1bXBzVmVyc2lvbigpIHRocm93cyBFeGNlcHRpb24gewogICAgICAgIFN0cmluZyBpZCA9IGNyZWF0ZU5vdGUoYWxpY2VUb2tlbiwgIuaXp+agh+mimCIsICLml6fmraPmlociKS5wYXRoKCJpZCIpLmFzVGV4dCgpOwoKICAgICAgICBtb2NrTXZjLnBlcmZvcm0ocHV0KCIvYXBpL25vdGVzLyIgKyBpZCkKICAgICAgICAgICAgICAgIC5oZWFkZXIoIkF1dGhvcml6YXRpb24iLCBiZWFyZXIoYWxpY2VUb2tlbikpCiAgICAgICAgICAgICAgICAuY29udGVudFR5cGUoQVBQTElDQVRJT05fSlNPTikKICAgICAgICAgICAgICAgIC5jb250ZW50KG5vdGVCb2R5KCLmlrDmoIfpopgiLCAi5paw5q2j5paHIikpKQogICAgICAgICAgICAuYW5kRXhwZWN0KHN0YXR1cygpLmlzT2soKSkKICAgICAgICAgICAgLmFuZEV4cGVjdChqc29uUGF0aCgiJC5kYXRhLnRpdGxlIikudmFsdWUoIuaWsOagh+mimCIpKQogICAgICAgICAgICAuYW5kRXhwZWN0KGpzb25QYXRoKCIkLmRhdGEuY29udGVudCIpLnZhbHVlKCLmlrDmraPmlociKSkKICAgICAgICAgICAgLmFuZEV4cGVjdChqc29uUGF0aCgiJC5kYXRhLmNvbnRlbnRWZXJzaW9uIikudmFsdWUoMikpOwoKICAgICAgICBtb2NrTXZjLnBlcmZvcm0oZ2V0KCIvYXBpL25vdGVzLyIgKyBpZCkuaGVhZGVyKCJBdXRob3JpemF0aW9uIiwgYmVhcmVyKGFsaWNlVG9rZW4pKSkKICAgICAgICAgICAgLmFuZEV4cGVjdChqc29uUGF0aCgiJC5kYXRhLmNvbnRlbnQiKS52YWx1ZSgi5paw5q2j5paHIikpCiAgICAgICAgICAgIC5hbmRFeHBlY3QoanNvblBhdGgoIiQuZGF0YS5jb250ZW50VmVyc2lvbiIpLnZhbHVlKDIpKTsKICAgIH0KCiAgICBAVGVzdAogICAgdm9pZCB1cGRhdGVXaXRob3V0Q29udGVudENoYW5nZUtlZXBzVGhlVmVyc2lvbigpIHRocm93cyBFeGNlcHRpb24gewogICAgICAgIFN0cmluZyBpZCA9IGNyZWF0ZU5vdGUoYWxpY2VUb2tlbiwgIuaXp+agh+mimCIsICLmraPmlociKS5wYXRoKCJpZCIpLmFzVGV4dCgpOwoKICAgICAgICBtb2NrTXZjLnBlcmZvcm0ocHV0KCIvYXBpL25vdGVzLyIgKyBpZCkKICAgICAgICAgICAgICAgIC5oZWFkZXIoIkF1dGhvcml6YXRpb24iLCBiZWFyZXIoYWxpY2VUb2tlbikpCiAgICAgICAgICAgICAgICAuY29udGVudFR5cGUoQVBQTElDQVRJT05fSlNPTikKICAgICAgICAgICAgICAgIC5jb250ZW50KG5vdGVCb2R5KCLlj6rmlLnmoIfpopgiLCAi5q2j5paHIikpKQogICAgICAgICAgICAuYW5kRXhwZWN0KHN0YXR1cygpLmlzT2soKSkKICAgICAgICAgICAgLmFuZEV4cGVjdChqc29uUGF0aCgiJC5kYXRhLnRpdGxlIikudmFsdWUoIuWPquaUueagh+mimCIpKQogICAgICAgICAgICAuYW5kRXhwZWN0KGpzb25QYXRoKCIkLmRhdGEuY29udGVudFZlcnNpb24iKS52YWx1ZSgxKSk7CiAgICB9CgogICAgQFRlc3QKICAgIHZvaWQgbWFwcGluZ01hcmtkb3duQ29udGVudElzU3RvcmVkVmVyYmF0aW0oKSB0aHJvd3MgRXhjZXB0aW9uIHsKICAgICAgICBTdHJpbmcgbWFya2Rvd24gPSAiPHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0PlxuXG58IGEgfCBiIHxcbnwgLSB8IC0gfFxufCAxIHwgMiB8IjsKCiAgICAgICAgU3RyaW5nIGlkID0gY3JlYXRlTm90ZShhbGljZVRva2VuLCAi5ZCr5qCH6K6wIiwgbWFya2Rvd24pLnBhdGgoImlkIikuYXNUZXh0KCk7CgogICAgICAgIG1vY2tNdmMucGVyZm9ybShnZXQoIi9hcGkvbm90ZXMvIiArIGlkKS5oZWFkZXIoIkF1dGhvcml6YXRpb24iLCBiZWFyZXIoYWxpY2VUb2tlbikpKQogICAgICAgICAgICAuYW5kRXhwZWN0KGpzb25QYXRoKCIkLmRhdGEuY29udGVudCIpLnZhbHVlKG1hcmtkb3duKSk7CiAgICB9CgogICAgQFRlc3QKICAgIHZvaWQgZGVsZXRlUmVtb3Zlc1RoZU5vdGUoKSB0aHJvd3MgRXhjZXB0aW9uIHsKICAgICAgICBTdHJpbmcgaWQgPSBjcmVhdGVOb3RlKGFsaWNlVG9rZW4sICLlvoXliKDpmaQiLCAieCIpLnBhdGgoImlkIikuYXNUZXh0KCk7CgogICAgICAgIG1vY2tNdmMucGVyZm9ybShkZWxldGUoIi9hcGkvbm90ZXMvIiArIGlkKS5oZWFkZXIoIkF1dGhvcml6YXRpb24iLCBiZWFyZXIoYWxpY2VUb2tlbikpKQogICAgICAgICAgICAuYW5kRXhwZWN0KHN0YXR1cygpLmlzT2soKSkKICAgICAgICAgICAgLmFuZEV4cGVjdChqc29uUGF0aCgiJC5jb2RlIikudmFsdWUoMCkpOwoKICAgICAgICBhc3NlcnRUaGF0KGNvdW50Tm90ZXMoKSkuaXNaZXJvKCk7CgogICAgICAgIG1vY2tNdmMucGVyZm9ybShnZXQoIi9hcGkvbm90ZXMvIiArIGlkKS5oZWFkZXIoIkF1dGhvcml6YXRpb24iLCBiZWFyZXIoYWxpY2VUb2tlbikpKQogICAgICAgICAgICAuYW5kRXhwZWN0KHN0YXR1cygpLmlzRm9yYmlkZGVuKCkpOwogICAgfQoKICAgIEBUZXN0CiAgICB2b2lkIG90aGVyVXNlcnNOb3RlSXNGb3JiaWRkZW5BbmRJbmRpc3Rpbmd1aXNoYWJsZUZyb21NaXNzaW5nKCkgdGhyb3dzIEV4Y2VwdGlvbiB7CiAgICAgICAgU3RyaW5nIGJvYk5vdGUgPSBjcmVhdGVOb3RlKGJvYlRva2VuLCAiYm9iIOeahOeslOiusCIsICLmnLrlr4blhoXlrrkiKS5wYXRoKCJpZCIpLmFzVGV4dCgpOwoKICAgICAgICBtb2NrTXZjLnBlcmZvcm0oZ2V0KCIvYXBpL25vdGVzLyIgKyBib2JOb3RlKS5oZWFkZXIoIkF1dGhvcml6YXRpb24iLCBiZWFyZXIoYWxpY2VUb2tlbikpKQogICAgICAgICAgICAuYW5kRXhwZWN0KHN0YXR1cygpLmlzRm9yYmlkZGVuKCkpCiAgICAgICAgICAgIC5hbmRFeHBlY3QoanNvblBhdGgoIiQuY29kZSIpLnZhbHVlKDQwMykpOwoKICAgICAgICBtb2NrTXZjLnBlcmZvcm0oZ2V0KCIvYXBpL25vdGVzLzk5OTk5OSIpLmhlYWRlcigiQXV0aG9yaXphdGlvbiIsIGJlYXJlcihhbGljZVRva2VuKSkpCiAgICAgICAgICAgIC5hbmRFeHBlY3Qoc3RhdHVzKCkuaXNGb3JiaWRkZW4oKSkKICAgICAgICAgICAgLmFuZEV4cGVjdChqc29uUGF0aCgiJC5jb2RlIikudmFsdWUoNDAzKSk7CgogICAgICAgIG1vY2tNdmMucGVyZm9ybShwdXQoIi9hcGkvbm90ZXMvIiArIGJvYk5vdGUpCiAgICAgICAgICAgICAgICAuaGVhZGVyKCJBdXRob3JpemF0aW9uIiwgYmVhcmVyKGFsaWNlVG9rZW4pKQogICAgICAgICAgICAgICAgLmNvbnRlbnRUeXBlKEFQUExJQ0FUSU9OX0pTT04pCiAgICAgICAgICAgICAgICAuY29udGVudChub3RlQm9keSgi56+h5pS5IiwgIuevoeaUuSIpKSkKICAgICAgICAgICAgLmFuZEV4cGVjdChzdGF0dXMoKS5pc0ZvcmJpZGRlbigpKTsKCiAgICAgICAgbW9ja012Yy5wZXJmb3JtKGRlbGV0ZSgiL2FwaS9ub3Rlcy8iICsgYm9iTm90ZSkuaGVhZGVyKCJBdXRob3JpemF0aW9uIiwgYmVhcmVyKGFsaWNlVG9rZW4pKSkKICAgICAgICAgICAgLmFuZEV4cGVjdChzdGF0dXMoKS5pc0ZvcmJpZGRlbigpKTsKCiAgICAgICAgbW9ja012Yy5wZXJmb3JtKHBhdGNoKCIvYXBpL25vdGVzLyIgKyBib2JOb3RlICsgIi9waW4iKS5oZWFkZXIoIkF1dGhvcml6YXRpb24iLCBiZWFyZXIoYWxpY2VUb2tlbikpKQogICAgICAgICAgICAuYW5kRXhwZWN0KHN0YXR1cygpLmlzRm9yYmlkZGVuKCkpOwoKICAgICAgICBtb2NrTXZjLnBlcmZvcm0oZ2V0KCIvYXBpL25vdGVzLyIgKyBib2JOb3RlKS5oZWFkZXIoIkF1dGhvcml6YXRpb24iLCBiZWFyZXIoYm9iVG9rZW4pKSkKICAgICAgICAgICAgLmFuZEV4cGVjdChqc29uUGF0aCgiJC5kYXRhLmNvbnRlbnQiKS52YWx1ZSgi5py65a+G5YaF5a65IikpOwogICAgfQoKICAgIEBUZXN0CiAgICB2b2lkIG5vdGVFbmRwb2ludHNSZXF1aXJlQXV0aGVudGljYXRpb24oKSB0aHJvd3MgRXhjZXB0aW9uIHsKICAgICAgICBtb2NrTXZjLnBlcmZvcm0oZ2V0KCIvYXBpL25vdGVzIikpCiAgICAgICAgICAgIC5hbmRFeHBlY3Qoc3RhdHVzKCkuaXNVbmF1dGhvcml6ZWQoKSkKICAgICAgICAgICAgLmFuZEV4cGVjdChqc29uUGF0aCgiJC5jb2RlIikudmFsdWUoNDAxKSk7CgogICAgICAgIG1vY2tNdmMucGVyZm9ybShwb3N0KCIvYXBpL25vdGVzIikuY29udGVudFR5cGUoQVBQTElDQVRJT05fSlNPTikuY29udGVudChub3RlQm9keSgidCIsICJjIikpKQogICAgICAgICAgICAuYW5kRXhwZWN0KHN0YXR1cygpLmlzVW5hdXRob3JpemVkKCkpOwogICAgfQoKICAgIEBUZXN0CiAgICB2b2lkIG92ZXJzaXplZFRpdGxlSXNSZWplY3RlZCgpIHRocm93cyBFeGNlcHRpb24gewogICAgICAgIG1vY2tNdmMucGVyZm9ybShwb3N0KCIvYXBpL25vdGVzIikKICAgICAgICAgICAgICAgIC5oZWFkZXIoIkF1dGhvcml6YXRpb24iLCBiZWFyZXIoYWxpY2VUb2tlbikpCiAgICAgICAgICAgICAgICAuY29udGVudFR5cGUoQVBQTElDQVRJT05fSlNPTikKICAgICAgICAgICAgICAgIC5jb250ZW50KG5vdGVCb2R5KCLmoIciLnJlcGVhdCgyNTYpLCAi5q2j5paHIikpKQogICAgICAgICAgICAuYW5kRXhwZWN0KHN0YXR1cygpLmlzQmFkUmVxdWVzdCgpKQogICAgICAgICAgICAuYW5kRXhwZWN0KGpzb25QYXRoKCIkLmNvZGUiKS52YWx1ZSg0MDApKTsKICAgIH0KCiAgICBwcml2YXRlIEpzb25Ob2RlIGNyZWF0ZU5vdGUoU3RyaW5nIHRva2VuLCBTdHJpbmcgdGl0bGUsIFN0cmluZyBjb250ZW50KSB0aHJvd3MgRXhjZXB0aW9uIHsKICAgICAgICBTdHJpbmcgYm9keSA9IG1vY2tNdmMucGVyZm9ybShwb3N0KCIvYXBpL25vdGVzIikKICAgICAgICAgICAgICAgIC5oZWFkZXIoIkF1dGhvcml6YXRpb24iLCBiZWFyZXIodG9rZW4pKQogICAgICAgICAgICAgICAgLmNvbnRlbnRUeXBlKEFQUExJQ0FUSU9OX0pTT04pCiAgICAgICAgICAgICAgICAuY29udGVudChub3RlQm9keSh0aXRsZSwgY29udGVudCkpKQogICAgICAgICAgICAuYW5kRXhwZWN0KHN0YXR1cygpLmlzT2soKSkKICAgICAgICAgICAgLmFuZFJldHVybigpLmdldFJlc3BvbnNlKCkuZ2V0Q29udGVudEFzU3RyaW5nKCk7CiAgICAgICAgcmV0dXJuIG9iamVjdE1hcHBlci5yZWFkVHJlZShib2R5KS5wYXRoKCJkYXRhIik7CiAgICB9CgogICAgcHJpdmF0ZSBsb25nIGNvdW50Tm90ZXMoKSB7CiAgICAgICAgTG9uZyBjb3VudCA9IGpkYmNUZW1wbGF0ZS5xdWVyeUZvck9iamVjdCgiU0VMRUNUIENPVU5UKCopIEZST00gYG5vdGVgIiwgTG9uZy5jbGFzcyk7CiAgICAgICAgcmV0dXJuIGNvdW50ID09IG51bGwgPyAwTCA6IGNvdW50OwogICAgfQoKICAgIHByaXZhdGUgU3RyaW5nIHJlZ2lzdGVyKFN0cmluZyB1c2VybmFtZSkgdGhyb3dzIEV4Y2VwdGlvbiB7CiAgICAgICAgT2JqZWN0Tm9kZSBjcmVkZW50aWFscyA9IG9iamVjdE1hcHBlci5jcmVhdGVPYmplY3ROb2RlKCkKICAgICAgICAgICAgLnB1dCgidXNlcm5hbWUiLCB1c2VybmFtZSkKICAgICAgICAgICAgLnB1dCgicGFzc3dvcmQiLCBQQVNTV09SRCk7CiAgICAgICAgU3RyaW5nIGJvZHkgPSBtb2NrTXZjLnBlcmZvcm0ocG9zdCgiL2FwaS9hdXRoL3JlZ2lzdGVyIikKICAgICAgICAgICAgICAgIC5jb250ZW50VHlwZShBUFBMSUNBVElPTl9KU09OKQogICAgICAgICAgICAgICAgLmNvbnRlbnQoY3JlZGVudGlhbHMudG9TdHJpbmcoKSkpCiAgICAgICAgICAgIC5hbmRFeHBlY3Qoc3RhdHVzKCkuaXNPaygpKQogICAgICAgICAgICAuYW5kUmV0dXJuKCkuZ2V0UmVzcG9uc2UoKS5nZXRDb250ZW50QXNTdHJpbmcoKTsKICAgICAgICByZXR1cm4gb2JqZWN0TWFwcGVyLnJlYWRUcmVlKGJvZHkpLnBhdGgoImRhdGEiKS5wYXRoKCJhY2Nlc3NUb2tlbiIpLmFzVGV4dCgpOwogICAgfQoKICAgIHByaXZhdGUgU3RyaW5nIG5vdGVCb2R5KFN0cmluZyB0aXRsZSwgU3RyaW5nIGNvbnRlbnQpIHsKICAgICAgICByZXR1cm4gb2JqZWN0TWFwcGVyLmNyZWF0ZU9iamVjdE5vZGUoKQogICAgICAgICAgICAucHV0KCJ0aXRsZSIsIHRpdGxlKQogICAgICAgICAgICAucHV0KCJjb250ZW50IiwgY29udGVudCkKICAgICAgICAgICAgLnRvU3RyaW5nKCk7CiAgICB9CgogICAgcHJpdmF0ZSBTdHJpbmcgYmVhcmVyKFN0cmluZyB0b2tlbikgewogICAgICAgIHJldHVybiAiQmVhcmVyICIgKyB0b2tlbjsKICAgIH0KfQo=
+package com.aireview.controller;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.http.MediaType.APPLICATION_JSON;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import com.aireview.support.AbstractIntegrationTest;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.web.servlet.MockMvc;
+
+class NoteControllerTest extends AbstractIntegrationTest {
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Autowired
+    private ObjectMapper objectMapper;
+
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
+
+    private static final String PASSWORD = "Secret123!";
+
+    private String aliceToken;
+
+    private String bobToken;
+
+    @BeforeEach
+    void resetData() throws Exception {
+        jdbcTemplate.execute("TRUNCATE TABLE `note`");
+        jdbcTemplate.execute("TRUNCATE TABLE `sys_user_role`");
+        jdbcTemplate.execute("TRUNCATE TABLE `user`");
+        // 占位首用户 → 自动 ADMIN，确保后续 alice/bob 是非首用户 → ROLE_USER，
+        // 与 task 2「首用户自动 ADMIN」协同，保持「alice 访问 bob 资源 → 403」等用例语义
+        register("first_admin");
+        aliceToken = register("alice");
+        bobToken = register("bob");
+    }
+
+    @Test
+    void createReturnsPersistedNoteWithDefaults() throws Exception {
+        mockMvc.perform(post("/api/notes")
+                .header("Authorization", bearer(aliceToken))
+                .contentType(APPLICATION_JSON)
+                .content(noteBody("  周会纪要  ", "# 结论\n\n- 继续推进")))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.code").value(0))
+            .andExpect(jsonPath("$.data.title").value("周会纪要"))
+            .andExpect(jsonPath("$.data.content").value("# 结论\n\n- 继续推进"))
+            .andExpect(jsonPath("$.data.isPinned").value(false))
+            .andExpect(jsonPath("$.data.isArchived").value(false))
+            .andExpect(jsonPath("$.data.contentVersion").value(1))
+            .andExpect(jsonPath("$.data.indexStatus").value("PENDING"))
+            .andExpect(jsonPath("$.data.createdAt").isNotEmpty())
+            .andExpect(jsonPath("$.data.updatedAt").isNotEmpty());
+    }
+
+    @Test
+    void listReturnsOnlyOwnNotesAndOmitsContent() throws Exception {
+        createNote(aliceToken, "A1", "alice 正文");
+        createNote(aliceToken, "A2", "alice 正文");
+        createNote(bobToken, "B1", "bob 正文");
+
+        String body = mockMvc.perform(get("/api/notes").header("Authorization", bearer(aliceToken)))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.data.total").value(2))
+            .andExpect(jsonPath("$.data.page").value(1))
+            .andExpect(jsonPath("$.data.size").value(20))
+            .andExpect(jsonPath("$.data.records.length()").value(2))
+            .andExpect(jsonPath("$.data.records[0].title").isNotEmpty())
+            .andReturn().getResponse().getContentAsString();
+
+        assertThat(body).doesNotContain("alice 正文");
+        assertThat(objectMapper.readTree(body).path("data").path("records").get(0).has("content")).isFalse();
+    }
+
+    @Test
+    void listOrdersPinnedFirst() throws Exception {
+        createNote(aliceToken, "普通笔记", "x");
+        String pinned = createNote(aliceToken, "置顶笔记", "x").path("id").asText();
+
+        mockMvc.perform(patch("/api/notes/" + pinned + "/pin").header("Authorization", bearer(aliceToken)))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.data.isPinned").value(true));
+
+        mockMvc.perform(get("/api/notes").header("Authorization", bearer(aliceToken)))
+            .andExpect(jsonPath("$.data.records[0].title").value("置顶笔记"));
+    }
+
+    @Test
+    void listFiltersByArchivedFlag() throws Exception {
+        createNote(aliceToken, "活跃笔记", "x");
+        String archived = createNote(aliceToken, "归档笔记", "x").path("id").asText();
+
+        mockMvc.perform(patch("/api/notes/" + archived + "/archive").header("Authorization", bearer(aliceToken)))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.data.isArchived").value(true));
+
+        mockMvc.perform(get("/api/notes?isArchived=false").header("Authorization", bearer(aliceToken)))
+            .andExpect(jsonPath("$.data.total").value(1))
+            .andExpect(jsonPath("$.data.records[0].title").value("活跃笔记"));
+
+        mockMvc.perform(get("/api/notes?isArchived=true").header("Authorization", bearer(aliceToken)))
+            .andExpect(jsonPath("$.data.total").value(1))
+            .andExpect(jsonPath("$.data.records[0].title").value("归档笔记"));
+    }
+
+    @Test
+    void togglingArchiveKeepsCreatedAndModifiedTime() throws Exception {
+        String id = createNote(aliceToken, "时间测试", "x").path("id").asText();
+        jdbcTemplate.update(
+            "UPDATE `note` SET created_at = '2026-01-01 09:00:00', updated_at = '2026-01-01 10:00:00' WHERE id = ?",
+            Long.parseLong(id));
+
+        // 归档、取消归档都只是状态切换，不应把“最近修改时间”刷成当前时间
+        for (int i = 0; i < 2; i++) {
+            mockMvc.perform(patch("/api/notes/" + id + "/archive").header("Authorization", bearer(aliceToken)))
+                .andExpect(status().isOk());
+        }
+
+        mockMvc.perform(get("/api/notes?isArchived=false").header("Authorization", bearer(aliceToken)))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.data.records[0].createdAt").value("2026-01-01 09:00:00"))
+            .andExpect(jsonPath("$.data.records[0].updatedAt").value("2026-01-01 10:00:00"));
+    }
+
+    @Test
+    void listPaginates() throws Exception {
+        for (int index = 0; index < 3; index++) {
+            createNote(aliceToken, "笔记" + index, "x");
+        }
+
+        mockMvc.perform(get("/api/notes?page=2&size=2").header("Authorization", bearer(aliceToken)))
+            .andExpect(jsonPath("$.data.total").value(3))
+            .andExpect(jsonPath("$.data.page").value(2))
+            .andExpect(jsonPath("$.data.size").value(2))
+            .andExpect(jsonPath("$.data.records.length()").value(1));
+    }
+
+    @Test
+    void invalidPaginationIsRejected() throws Exception {
+        mockMvc.perform(get("/api/notes?page=0").header("Authorization", bearer(aliceToken)))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.code").value(400));
+
+        mockMvc.perform(get("/api/notes?size=1000").header("Authorization", bearer(aliceToken)))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.code").value(400));
+    }
+
+    @Test
+    void detailReturnsTheRequestedNote() throws Exception {
+        String id = createNote(aliceToken, "标题", "正文").path("id").asText();
+
+        mockMvc.perform(get("/api/notes/" + id).header("Authorization", bearer(aliceToken)))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.data.title").value("标题"))
+            .andExpect(jsonPath("$.data.content").value("正文"));
+    }
+
+    @Test
+    void updatePersistsTitleAndContentAndBumpsVersion() throws Exception {
+        String id = createNote(aliceToken, "旧标题", "旧正文").path("id").asText();
+
+        mockMvc.perform(put("/api/notes/" + id)
+                .header("Authorization", bearer(aliceToken))
+                .contentType(APPLICATION_JSON)
+                .content(noteBody("新标题", "新正文")))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.data.title").value("新标题"))
+            .andExpect(jsonPath("$.data.content").value("新正文"))
+            .andExpect(jsonPath("$.data.contentVersion").value(2));
+
+        mockMvc.perform(get("/api/notes/" + id).header("Authorization", bearer(aliceToken)))
+            .andExpect(jsonPath("$.data.content").value("新正文"))
+            .andExpect(jsonPath("$.data.contentVersion").value(2));
+    }
+
+    @Test
+    void updateWithoutContentChangeKeepsTheVersion() throws Exception {
+        String id = createNote(aliceToken, "旧标题", "正文").path("id").asText();
+
+        mockMvc.perform(put("/api/notes/" + id)
+                .header("Authorization", bearer(aliceToken))
+                .contentType(APPLICATION_JSON)
+                .content(noteBody("只改标题", "正文")))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.data.title").value("只改标题"))
+            .andExpect(jsonPath("$.data.contentVersion").value(1));
+    }
+
+    @Test
+    void mappingMarkdownContentIsStoredVerbatim() throws Exception {
+        String markdown = "<script>alert(1)</script>\n\n| a | b |\n| - | - |\n| 1 | 2 |";
+
+        String id = createNote(aliceToken, "含标记", markdown).path("id").asText();
+
+        mockMvc.perform(get("/api/notes/" + id).header("Authorization", bearer(aliceToken)))
+            .andExpect(jsonPath("$.data.content").value(markdown));
+    }
+
+    @Test
+    void deleteRemovesTheNote() throws Exception {
+        String id = createNote(aliceToken, "待删除", "x").path("id").asText();
+
+        mockMvc.perform(delete("/api/notes/" + id).header("Authorization", bearer(aliceToken)))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.code").value(0));
+
+        assertThat(countNotes()).isZero();
+
+        mockMvc.perform(get("/api/notes/" + id).header("Authorization", bearer(aliceToken)))
+            .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void otherUsersNoteIsForbiddenAndIndistinguishableFromMissing() throws Exception {
+        String bobNote = createNote(bobToken, "bob 的笔记", "机密内容").path("id").asText();
+
+        mockMvc.perform(get("/api/notes/" + bobNote).header("Authorization", bearer(aliceToken)))
+            .andExpect(status().isForbidden())
+            .andExpect(jsonPath("$.code").value(403));
+
+        mockMvc.perform(get("/api/notes/999999").header("Authorization", bearer(aliceToken)))
+            .andExpect(status().isForbidden())
+            .andExpect(jsonPath("$.code").value(403));
+
+        mockMvc.perform(put("/api/notes/" + bobNote)
+                .header("Authorization", bearer(aliceToken))
+                .contentType(APPLICATION_JSON)
+                .content(noteBody("篡改", "篡改")))
+            .andExpect(status().isForbidden());
+
+        mockMvc.perform(delete("/api/notes/" + bobNote).header("Authorization", bearer(aliceToken)))
+            .andExpect(status().isForbidden());
+
+        mockMvc.perform(patch("/api/notes/" + bobNote + "/pin").header("Authorization", bearer(aliceToken)))
+            .andExpect(status().isForbidden());
+
+        mockMvc.perform(get("/api/notes/" + bobNote).header("Authorization", bearer(bobToken)))
+            .andExpect(jsonPath("$.data.content").value("机密内容"));
+    }
+
+    @Test
+    void noteEndpointsRequireAuthentication() throws Exception {
+        mockMvc.perform(get("/api/notes"))
+            .andExpect(status().isUnauthorized())
+            .andExpect(jsonPath("$.code").value(401));
+
+        mockMvc.perform(post("/api/notes").contentType(APPLICATION_JSON).content(noteBody("t", "c")))
+            .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void oversizedTitleIsRejected() throws Exception {
+        mockMvc.perform(post("/api/notes")
+                .header("Authorization", bearer(aliceToken))
+                .contentType(APPLICATION_JSON)
+                .content(noteBody("标".repeat(256), "正文")))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.code").value(400));
+    }
+
+    private JsonNode createNote(String token, String title, String content) throws Exception {
+        String body = mockMvc.perform(post("/api/notes")
+                .header("Authorization", bearer(token))
+                .contentType(APPLICATION_JSON)
+                .content(noteBody(title, content)))
+            .andExpect(status().isOk())
+            .andReturn().getResponse().getContentAsString();
+        return objectMapper.readTree(body).path("data");
+    }
+
+    private long countNotes() {
+        Long count = jdbcTemplate.queryForObject("SELECT COUNT(*) FROM `note`", Long.class);
+        return count == null ? 0L : count;
+    }
+
+    private String register(String username) throws Exception {
+        ObjectNode credentials = objectMapper.createObjectNode()
+            .put("username", username)
+            .put("password", PASSWORD);
+        String body = mockMvc.perform(post("/api/auth/register")
+                .contentType(APPLICATION_JSON)
+                .content(credentials.toString()))
+            .andExpect(status().isOk())
+            .andReturn().getResponse().getContentAsString();
+        return objectMapper.readTree(body).path("data").path("accessToken").asText();
+    }
+
+    private String noteBody(String title, String content) {
+        return objectMapper.createObjectNode()
+            .put("title", title)
+            .put("content", content)
+            .toString();
+    }
+
+    private String bearer(String token) {
+        return "Bearer " + token;
+    }
+}

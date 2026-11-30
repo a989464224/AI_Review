@@ -1,1 +1,110 @@
-cGFja2FnZSBjb20uYWlyZXZpZXcuaW5kZXg7CgppbXBvcnQgc3RhdGljIG9yZy5tb2NraXRvLkFyZ3VtZW50TWF0Y2hlcnMuYW55OwppbXBvcnQgc3RhdGljIG9yZy5tb2NraXRvLkFyZ3VtZW50TWF0Y2hlcnMuYW55SW50OwppbXBvcnQgc3RhdGljIG9yZy5tb2NraXRvLkFyZ3VtZW50TWF0Y2hlcnMuYW55TG9uZzsKaW1wb3J0IHN0YXRpYyBvcmcubW9ja2l0by5Bcmd1bWVudE1hdGNoZXJzLmVxOwppbXBvcnQgc3RhdGljIG9yZy5tb2NraXRvLk1vY2tpdG8uZG9BbnN3ZXI7CmltcG9ydCBzdGF0aWMgb3JnLm1vY2tpdG8uTW9ja2l0by5uZXZlcjsKaW1wb3J0IHN0YXRpYyBvcmcubW9ja2l0by5Nb2NraXRvLnRpbWVzOwppbXBvcnQgc3RhdGljIG9yZy5tb2NraXRvLk1vY2tpdG8udmVyaWZ5OwppbXBvcnQgc3RhdGljIG9yZy5tb2NraXRvLk1vY2tpdG8udmVyaWZ5Tm9JbnRlcmFjdGlvbnM7CmltcG9ydCBzdGF0aWMgb3JnLm1vY2tpdG8uTW9ja2l0by53aGVuOwoKaW1wb3J0IGNvbS5haXJldmlldy5lbnRpdHkuRG9jdW1lbnRDaHVuazsKaW1wb3J0IGNvbS5haXJldmlldy5tYXBwZXIuRG9jdW1lbnRDaHVua01hcHBlcjsKaW1wb3J0IGphdmEudXRpbC5MaXN0OwppbXBvcnQgb3JnLmp1bml0Lmp1cGl0ZXIuYXBpLkJlZm9yZUVhY2g7CmltcG9ydCBvcmcuanVuaXQuanVwaXRlci5hcGkuVGVzdDsKaW1wb3J0IG9yZy5qdW5pdC5qdXBpdGVyLmFwaS5leHRlbnNpb24uRXh0ZW5kV2l0aDsKaW1wb3J0IG9yZy5tb2NraXRvLk1vY2s7CmltcG9ydCBvcmcubW9ja2l0by5qdW5pdC5qdXBpdGVyLk1vY2tpdG9FeHRlbnNpb247CgpARXh0ZW5kV2l0aChNb2NraXRvRXh0ZW5zaW9uLmNsYXNzKQpjbGFzcyBJbmRleGluZ1NlcnZpY2VJbXBsVGVzdCB7CiAgICBATW9jayBwcml2YXRlIEluZGV4UmVzb3VyY2VSZXBvc2l0b3J5IHJlcG9zaXRvcnk7CiAgICBATW9jayBwcml2YXRlIERvY3VtZW50Q2h1bmtNYXBwZXIgY2h1bmtNYXBwZXI7CiAgICBATW9jayBwcml2YXRlIEVtYmVkZGluZ0NsaWVudCBlbWJlZGRpbmdDbGllbnQ7CiAgICBATW9jayBwcml2YXRlIFZlY3RvclN0b3JlIHZlY3RvclN0b3JlOwogICAgQE1vY2sgcHJpdmF0ZSBJbmRleFRhc2tTaW5rIHRhc2tTaW5rOwoKICAgIHByaXZhdGUgSW5kZXhpbmdTZXJ2aWNlSW1wbCBzZXJ2aWNlOwoKICAgIEBCZWZvcmVFYWNoCiAgICB2b2lkIHNldFVwKCkgewogICAgICAgIHNlcnZpY2UgPSBuZXcgSW5kZXhpbmdTZXJ2aWNlSW1wbChyZXBvc2l0b3J5LCBjaHVua01hcHBlciwgbmV3IE1hcmtkb3duQ2h1bmtlcig4MDAsIDEwMCksCiAgICAgICAgICAgIGVtYmVkZGluZ0NsaWVudCwgdmVjdG9yU3RvcmUsIHRhc2tTaW5rKTsKICAgIH0KCiAgICBAVGVzdAogICAgdm9pZCBza2lwc0FscmVhZHlJbmRleGVkUmVzb3VyY2UoKSB7CiAgICAgICAgd2hlbihyZXBvc2l0b3J5LmxvYWQoUmVzb3VyY2VUeXBlLk5PVEUsIDEsIDQyKSkKICAgICAgICAgICAgLnRoZW5SZXR1cm4obmV3IEluZGV4UmVzb3VyY2UoMSwgNDIsICLlhoXlrrkiLCAxLCAiSU5ERVhFRCIpKTsKCiAgICAgICAgc2VydmljZS5pbmRleE5vdyhSZXNvdXJjZVR5cGUuTk9URSwgMSwgNDIpOwoKICAgICAgICB2ZXJpZnlOb0ludGVyYWN0aW9ucyhlbWJlZGRpbmdDbGllbnQsIGNodW5rTWFwcGVyLCB2ZWN0b3JTdG9yZSk7CiAgICAgICAgdmVyaWZ5KHJlcG9zaXRvcnksIG5ldmVyKCkpLm1hcmtJbmRleGVkKGFueSgpLCBhbnlMb25nKCksIGFueUludCgpKTsKICAgIH0KCiAgICBAVGVzdAogICAgdm9pZCBza2lwc01pc3NpbmdSZXNvdXJjZSgpIHsKICAgICAgICB3aGVuKHJlcG9zaXRvcnkubG9hZChSZXNvdXJjZVR5cGUuTk9URSwgMSwgNDIpKS50aGVuUmV0dXJuKG51bGwpOwoKICAgICAgICBzZXJ2aWNlLmluZGV4Tm93KFJlc291cmNlVHlwZS5OT1RFLCAxLCA0Mik7CgogICAgICAgIHZlcmlmeU5vSW50ZXJhY3Rpb25zKGVtYmVkZGluZ0NsaWVudCwgY2h1bmtNYXBwZXIsIHZlY3RvclN0b3JlKTsKICAgIH0KCiAgICBAVGVzdAogICAgdm9pZCBpbmRleGVzQW5kTWFya3NJbmRleGVkKCkgewogICAgICAgIHdoZW4ocmVwb3NpdG9yeS5sb2FkKFJlc291cmNlVHlwZS5OT1RFLCAxLCA0MikpCiAgICAgICAgICAgIC50aGVuUmV0dXJuKG5ldyBJbmRleFJlc291cmNlKDEsIDQyLCAiIyBBXG4jIEIiLCAxLCAiUEVORElORyIpKTsKICAgICAgICB3aGVuKGVtYmVkZGluZ0NsaWVudC5lbWJlZChhbnkoKSkpLnRoZW5SZXR1cm4oTGlzdC5vZihuZXcgZmxvYXRbXSB7MWZ9LCBuZXcgZmxvYXRbXSB7MmZ9KSk7CiAgICAgICAgZG9BbnN3ZXIoaW52b2NhdGlvbiAtPiB7CiAgICAgICAgICAgIERvY3VtZW50Q2h1bmsgY2h1bmsgPSBpbnZvY2F0aW9uLmdldEFyZ3VtZW50KDApOwogICAgICAgICAgICBjaHVuay5zZXRJZCgxMDBMICsgY2h1bmsuZ2V0Q2h1bmtJbmRleCgpKTsKICAgICAgICAgICAgcmV0dXJuIDE7CiAgICAgICAgfSkud2hlbihjaHVua01hcHBlcikuaW5zZXJ0KGFueShEb2N1bWVudENodW5rLmNsYXNzKSk7CgogICAgICAgIHNlcnZpY2UuaW5kZXhOb3coUmVzb3VyY2VUeXBlLk5PVEUsIDEsIDQyKTsKCiAgICAgICAgdmVyaWZ5KGNodW5rTWFwcGVyKS5kZWxldGUoYW55KCkpOwogICAgICAgIHZlcmlmeShjaHVua01hcHBlciwgdGltZXMoMikpLmluc2VydChhbnkoRG9jdW1lbnRDaHVuay5jbGFzcykpOwogICAgICAgIHZlcmlmeSh2ZWN0b3JTdG9yZSkucmVwbGFjZShlcShSZXNvdXJjZVR5cGUuTk9URSksIGVxKDFMKSwgYW55KCkpOwogICAgICAgIHZlcmlmeShyZXBvc2l0b3J5KS5tYXJrSW5kZXhlZChSZXNvdXJjZVR5cGUuTk9URSwgMSwgMSk7CiAgICB9CgogICAgQFRlc3QKICAgIHZvaWQgZW1wdHlDb250ZW50RGVsZXRlc1ZlY3RvcnNBbmRNYXJrc0luZGV4ZWQoKSB7CiAgICAgICAgd2hlbihyZXBvc2l0b3J5LmxvYWQoUmVzb3VyY2VUeXBlLk5PVEUsIDEsIDQyKSkKICAgICAgICAgICAgLnRoZW5SZXR1cm4obmV3IEluZGV4UmVzb3VyY2UoMSwgNDIsICIiLCAxLCAiUEVORElORyIpKTsKCiAgICAgICAgc2VydmljZS5pbmRleE5vdyhSZXNvdXJjZVR5cGUuTk9URSwgMSwgNDIpOwoKICAgICAgICB2ZXJpZnkodmVjdG9yU3RvcmUpLmRlbGV0ZShSZXNvdXJjZVR5cGUuTk9URSwgMSk7CiAgICAgICAgdmVyaWZ5KHZlY3RvclN0b3JlLCBuZXZlcigpKS5yZXBsYWNlKGFueSgpLCBhbnlMb25nKCksIGFueSgpKTsKICAgICAgICB2ZXJpZnkocmVwb3NpdG9yeSkubWFya0luZGV4ZWQoUmVzb3VyY2VUeXBlLk5PVEUsIDEsIDEpOwogICAgfQoKICAgIEBUZXN0CiAgICB2b2lkIGVtYmVkZGluZ0ZhaWx1cmVNYXJrc0ZhaWxlZFdpdGhHZW5lcmljUmVhc29uKCkgewogICAgICAgIHdoZW4ocmVwb3NpdG9yeS5sb2FkKFJlc291cmNlVHlwZS5OT1RFLCAxLCA0MikpCiAgICAgICAgICAgIC50aGVuUmV0dXJuKG5ldyBJbmRleFJlc291cmNlKDEsIDQyLCAi5q2j5paHIiwgMSwgIlBFTkRJTkciKSk7CiAgICAgICAgd2hlbihlbWJlZGRpbmdDbGllbnQuZW1iZWQoYW55KCkpKS50aGVuVGhyb3cobmV3IEluZGV4aW5nRXhjZXB0aW9uKCLltYzlhaXmnI3liqHkuI3lj6/nlKgiKSk7CgogICAgICAgIHNlcnZpY2UuaW5kZXhOb3coUmVzb3VyY2VUeXBlLk5PVEUsIDEsIDQyKTsKCiAgICAgICAgdmVyaWZ5KHJlcG9zaXRvcnkpLm1hcmtGYWlsZWQoUmVzb3VyY2VUeXBlLk5PVEUsIDEsIDEsICLntKLlvJXlpLHotKXvvIzor6bmg4Xop4HmnI3liqHml6Xlv5ciKTsKICAgICAgICB2ZXJpZnkocmVwb3NpdG9yeSwgbmV2ZXIoKSkubWFya0ZhaWxlZChlcShSZXNvdXJjZVR5cGUuTk9URSksIGFueUxvbmcoKSwgYW55SW50KCksIGVxKCLltYzlhaXmnI3liqHkuI3lj6/nlKgiKSk7CiAgICAgICAgdmVyaWZ5KHJlcG9zaXRvcnksIG5ldmVyKCkpLm1hcmtJbmRleGVkKGFueSgpLCBhbnlMb25nKCksIGFueUludCgpKTsKICAgIH0KCiAgICBAVGVzdAogICAgdm9pZCBkZWxldGVSZXNvdXJjZUNsZWFyc0NodW5rc0FuZFZlY3RvcnMoKSB7CiAgICAgICAgc2VydmljZS5kZWxldGVSZXNvdXJjZShSZXNvdXJjZVR5cGUuTk9URSwgMSk7CgogICAgICAgIHZlcmlmeShjaHVua01hcHBlcikuZGVsZXRlKGFueSgpKTsKICAgICAgICB2ZXJpZnkodmVjdG9yU3RvcmUpLmRlbGV0ZShSZXNvdXJjZVR5cGUuTk9URSwgMSk7CiAgICB9Cn0K
+package com.aireview.index;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
+
+import com.aireview.entity.DocumentChunk;
+import com.aireview.mapper.DocumentChunkMapper;
+import java.util.List;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+class IndexingServiceImplTest {
+    @Mock private IndexResourceRepository repository;
+    @Mock private DocumentChunkMapper chunkMapper;
+    @Mock private EmbeddingClient embeddingClient;
+    @Mock private VectorStore vectorStore;
+    @Mock private IndexTaskSink taskSink;
+
+    private IndexingServiceImpl service;
+
+    @BeforeEach
+    void setUp() {
+        service = new IndexingServiceImpl(repository, chunkMapper, new MarkdownChunker(800, 100),
+            embeddingClient, vectorStore, taskSink);
+    }
+
+    @Test
+    void skipsAlreadyIndexedResource() {
+        when(repository.load(ResourceType.NOTE, 1, 42))
+            .thenReturn(new IndexResource(1, 42, "内容", 1, "INDEXED"));
+
+        service.indexNow(ResourceType.NOTE, 1, 42);
+
+        verifyNoInteractions(embeddingClient, chunkMapper, vectorStore);
+        verify(repository, never()).markIndexed(any(), anyLong(), anyInt());
+    }
+
+    @Test
+    void skipsMissingResource() {
+        when(repository.load(ResourceType.NOTE, 1, 42)).thenReturn(null);
+
+        service.indexNow(ResourceType.NOTE, 1, 42);
+
+        verifyNoInteractions(embeddingClient, chunkMapper, vectorStore);
+    }
+
+    @Test
+    void indexesAndMarksIndexed() {
+        when(repository.load(ResourceType.NOTE, 1, 42))
+            .thenReturn(new IndexResource(1, 42, "# A\n# B", 1, "PENDING"));
+        when(embeddingClient.embed(any())).thenReturn(List.of(new float[] {1f}, new float[] {2f}));
+        doAnswer(invocation -> {
+            DocumentChunk chunk = invocation.getArgument(0);
+            chunk.setId(100L + chunk.getChunkIndex());
+            return 1;
+        }).when(chunkMapper).insert(any(DocumentChunk.class));
+
+        service.indexNow(ResourceType.NOTE, 1, 42);
+
+        verify(chunkMapper).delete(any());
+        verify(chunkMapper, times(2)).insert(any(DocumentChunk.class));
+        verify(vectorStore).replace(eq(ResourceType.NOTE), eq(1L), any());
+        verify(repository).markIndexed(ResourceType.NOTE, 1, 1);
+    }
+
+    @Test
+    void emptyContentDeletesVectorsAndMarksIndexed() {
+        when(repository.load(ResourceType.NOTE, 1, 42))
+            .thenReturn(new IndexResource(1, 42, "", 1, "PENDING"));
+
+        service.indexNow(ResourceType.NOTE, 1, 42);
+
+        verify(vectorStore).delete(ResourceType.NOTE, 1);
+        verify(vectorStore, never()).replace(any(), anyLong(), any());
+        verify(repository).markIndexed(ResourceType.NOTE, 1, 1);
+    }
+
+    @Test
+    void embeddingFailureMarksFailedWithGenericReason() {
+        when(repository.load(ResourceType.NOTE, 1, 42))
+            .thenReturn(new IndexResource(1, 42, "正文", 1, "PENDING"));
+        when(embeddingClient.embed(any())).thenThrow(new IndexingException("嵌入服务不可用"));
+
+        service.indexNow(ResourceType.NOTE, 1, 42);
+
+        verify(repository).markFailed(ResourceType.NOTE, 1, 1, "索引失败，详情见服务日志");
+        verify(repository, never()).markFailed(eq(ResourceType.NOTE), anyLong(), anyInt(), eq("嵌入服务不可用"));
+        verify(repository, never()).markIndexed(any(), anyLong(), anyInt());
+    }
+
+    @Test
+    void deleteResourceClearsChunksAndVectors() {
+        service.deleteResource(ResourceType.NOTE, 1);
+
+        verify(chunkMapper).delete(any());
+        verify(vectorStore).delete(ResourceType.NOTE, 1);
+    }
+}

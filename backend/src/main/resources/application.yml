@@ -1,1 +1,92 @@
-c3ByaW5nOgogIGFwcGxpY2F0aW9uOgogICAgbmFtZTogYWktcmV2aWV3CiAgZGF0YXNvdXJjZToKICAgICMgY2hhcmFjdGVyRW5jb2Rpbmcg5b+F6aG75pivIEphdmEg5a2X56ym6ZuG5ZCN77yIVVRGLTjvvInvvIzlhpnmiJAgdXRmOG1iNCDkvJrooqvpqbHliqjmi5Lnu50KICAgIHVybDogJHtEQl9VUkw6amRiYzpteXNxbDovL2xvY2FsaG9zdDozMzA2L21lbW8/dXNlVW5pY29kZT10cnVlJmNoYXJhY3RlckVuY29kaW5nPVVURi04JnNlcnZlclRpbWV6b25lPUFzaWEvU2hhbmdoYWl9CiAgICB1c2VybmFtZTogJHtEQl9VU0VSTkFNRTptZW1vfQogICAgcGFzc3dvcmQ6ICR7REJfUEFTU1dPUkQ6bWVtb30KICBqYWNrc29uOgogICAgdGltZS16b25lOiBHTVQrOAogIHNlcnZsZXQ6CiAgICBtdWx0aXBhcnQ6CiAgICAgICMg5Y2V6ZmE5Lu2IDIwME1CICsg5L2Z6YeP77yb5Lia5Yqh5bGCIEF0dGFjaG1lbnRTdG9yYWdlU2V0dGluZy5tYXhTaXplTWIg5YaN5YGa57K+56Gu5qCh6aqMCiAgICAgIG1heC1maWxlLXNpemU6IDIxME1CCiAgICAgIG1heC1yZXF1ZXN0LXNpemU6IDIxME1CCiAgZGF0YToKICAgIHJlZGlzOgogICAgICBob3N0OiAke1JFRElTX0hPU1Q6bG9jYWxob3N0fQogICAgICBwb3J0OiAke1JFRElTX1BPUlQ6NjM3OX0KICBtYWlsOgogICAgaG9zdDogJHtNQUlMX0hPU1Q6fQogICAgcG9ydDogJHtNQUlMX1BPUlQ6NTg3fQogICAgdXNlcm5hbWU6ICR7TUFJTF9VU0VSTkFNRTp9CiAgICBwYXNzd29yZDogJHtNQUlMX1BBU1NXT1JEOn0KCm15YmF0aXMtcGx1czoKICBtYXBwZXItbG9jYXRpb25zOiBjbGFzc3BhdGgqOi9tYXBwZXIvKiovKi54bWwKICBjb25maWd1cmF0aW9uOgogICAgbWFwLXVuZGVyc2NvcmUtdG8tY2FtZWwtY2FzZTogdHJ1ZQoKand0OgogICMg5pys5Zyw5byA5Y+R5Y2g5L2N5a+G6ZKl77yM55Sf5Lqn5b+F6aG76YCa6L+H546v5aKD5Y+Y6YeP5rOo5YWl6Iez5bCRIDMyIOWtl+iKgueahOmaj+acuuS4sgogIHNlY3JldDogJHtKV1RfU0VDUkVUOmRldi1vbmx5LXNlY3JldC1jaGFuZ2UtbWUtcGxlYXNlLTMyYnl0ZXN9CiAgYWNjZXNzLXR0bC1zZWNvbmRzOiAke0pXVF9BQ0NFU1NfVFRMX1NFQ09ORFM6MTgwMH0KICByZWZyZXNoLXR0bC1zZWNvbmRzOiAke0pXVF9SRUZSRVNIX1RUTF9TRUNPTkRTOjYwNDgwMH0KCnNlcnZlcjoKICBwb3J0OiAke1NFUlZFUl9QT1JUOjgwODB9Cgpsb2dnaW5nOgogIGZpbGU6CiAgICBuYW1lOiAke0xPR19GSUxFOmxvZ3MvYWlyZXZpZXcubG9nfQogIGxldmVsOgogICAgcm9vdDogJHtMT0dfTEVWRUxfUk9PVDpJTkZPfQogICAgY29tLmFpcmV2aWV3OiAke0xPR19MRVZFTF9BUFA6SU5GT30KCmFpLXJldmlldzoKICBhdXRoOgogICAgIyDnirbmgIHlrZjlgqjvvJpyZWRpc++8iOeUn+S6p++8iSAvIG1lbW9yee+8iOa1i+ivleaIluWNleacuui9u+mHj+mDqOe9su+8jOS4jeS+nei1liBSZWRpc++8iQogICAgc3RvcmU6ICR7QVVUSF9TVE9SRTpyZWRpc30KICAgICMg5a+G56CB55m75b2V5piv5ZCm5qCh6aqM5Zu+5b2i6aqM6K+B56CB77yI6buY6K6k5YWz6Zet77yM6ZyA6KaB5pe255SoIEFVVEhfQ0FQVENIQV9FTkFCTEVEPXRydWUg5omT5byA77yJCiAgICBjYXB0Y2hhLWVuYWJsZWQ6ICR7QVVUSF9DQVBUQ0hBX0VOQUJMRUQ6ZmFsc2V9CiAgICAjIOmCruS7tumqjOivgeeggeaYr+WQpui1sOecn+WuniBTTVRQ77yb5YWz6Zet5pe25LiO55+t5L+h5LiA6Ie06ZmN57qn5Li65o6n5Yi25Y+w5omT5Y2wCiAgICBtYWlsLWVuYWJsZWQ6ICR7QVVUSF9NQUlMX0VOQUJMRUQ6ZmFsc2V9CiAgICAjIFNTTyDmqKHmi58gSWRQIOeZu+W9lemhteWcqOWJjeerr+Wbnui3s+eahOWcsOWdgO+8iOW4puWNj+iuru+8ie+8jOeUqOS6jua8lOekuuWujOaVtCBPSURDIOWbnuiwgwogICAgZnJvbnRlbmQtYmFzZS11cmw6ICR7RlJPTlRFTkRfQkFTRV9VUkw6aHR0cDovL2xvY2FsaG9zdDo1MTczfQogIHBlcnNpc3RlbmNlOgogICAgIyDov5Dnu7TnoazlvIDlhbPvvJrlhbPpl63lkI7lkI7lj7DphY3nva7nmoQgYXV0b0JhY2t1cCDkuI3nlJ/mlYjvvIjlupTmgKXmraLooYDvvIkKICAgIGF1dG8tYmFja3VwLWVuYWJsZWQ6ICR7UEVSU0lTVEVOQ0VfQVVUT19CQUNLVVBfRU5BQkxFRDp0cnVlfQogICAgc2NoZWR1bGVyLWVuYWJsZWQ6ICR7UEVSU0lTVEVOQ0VfU0NIRURVTEVSX0VOQUJMRUQ6dHJ1ZX0KICAgIHJlZGlzLWxvY2stZW5hYmxlZDogJHtQRVJTSVNURU5DRV9SRURJU19MT0NLX0VOQUJMRUQ6dHJ1ZX0KICAgIGRlZmF1bHQtZGlyOiAke0FJUkVWSUVXX0JBQ0tVUF9ESVI6Li9kYXRhL2JhY2t1cHN9CiAgICBjaGVjay1pbnRlcnZhbC1tczogJHtQRVJTSVNURU5DRV9DSEVDS19JTlRFUlZBTF9NUzo2MDAwMH0KICAgIHdvcmtlci1jb3JlOiAke1BFUlNJU1RFTkNFX1dPUktFUl9DT1JFOjF9CiAgICB3b3JrZXItbWF4OiAke1BFUlNJU1RFTkNFX1dPUktFUl9NQVg6Mn0KICAgIHdvcmtlci1xdWV1ZTogJHtQRVJTSVNURU5DRV9XT1JLRVJfUVVFVUU6NH0KICBpbmRleDoKICAgIGNodW5rOgogICAgICBtYXgtc2l6ZTogJHtJTkRFWF9DSFVOS19NQVhfU0laRTo4MDB9CiAgICAgIG92ZXJsYXA6ICR7SU5ERVhfQ0hVTktfT1ZFUkxBUDoxMDB9CiAgICBlbWJlZGRpbmc6CiAgICAgIGJhc2UtdXJsOiAke0lOREVYX0VNQkVERElOR19CQVNFX1VSTDpodHRwczovL2Rhc2hzY29wZS5hbGl5dW5jcy5jb219CiAgICAgIGFwaS1rZXk6ICR7SU5ERVhfRU1CRURESU5HX0FQSV9LRVk6fQogICAgICBtb2RlbDogJHtJTkRFWF9FTUJFRERJTkdfTU9ERUw6dGV4dC1lbWJlZGRpbmctdjR9CiAgICAgIGJhdGNoLXNpemU6ICR7SU5ERVhfRU1CRURESU5HX0JBVENIX1NJWkU6MTB9CiAgICBtaWx2dXM6CiAgICAgIGhvc3Q6ICR7TUlMVlVTX0hPU1Q6bG9jYWxob3N0fQogICAgICBwb3J0OiAke01JTFZVU19QT1JUOjE5NTMwfQogICAgICBjb2xsZWN0aW9uOiAke01JTFZVU19DT0xMRUNUSU9OOm1lbW9fY2h1bmtzfQogICAgICBkaW1lbnNpb246ICR7TUlMVlVTX0RJTUVOU0lPTjoxMDI0fQogICAgICB0aW1lb3V0LW1zOiAke01JTFZVU19USU1FT1VUX01TOjEwMDAwfQogIG1vZGVsOgogICAgIyDlpKfmqKHlnovphY3nva7pu5jorqTlgLzvvIjmnaXoh6ogLmVudiDms6jlhaXvvInjgILmlbDmja7lupMgaW5zdGFuY2Vfc2V0dGluZy5NT0RFTCDmnInlgLzml7bkvJropobnm5bmraTlpITpu5jorqTlgLzjgIIKICAgICMg5Z2H6YG15b6qIE9wZW5BSSDlhbzlrrnljY/orq7vvIzlj6/mjInpnIDmm7/mjaLkuLrku7vmhI/lhbzlrrnljoLllYbvvIhEZWVwU2VlayAvIOehheWfuua1geWKqCAvIOmAmuS5ieeZvueCvOWFvOWuueaooeW8j+etie+8ieOAggogICAgZW1iZWRkaW5nOgogICAgICBiYXNlLXVybDogJHtNT0RFTF9FTUJFRERJTkdfQkFTRV9VUkw6aHR0cHM6Ly9hcGkuc2lsaWNvbmZsb3cuY24vdjF9CiAgICAgIGFwaS1rZXk6ICR7TU9ERUxfRU1CRURESU5HX0FQSV9LRVk6fQogICAgICBtb2RlbDogJHtNT0RFTF9FTUJFRERJTkdfTU9ERUw6QkFBSS9iZ2UtbGFyZ2UtemgtdjEuNX0KICAgIHRleHQ6CiAgICAgIGJhc2UtdXJsOiAke01PREVMX1RFWFRfQkFTRV9VUkw6aHR0cHM6Ly9hcGkuZGVlcHNlZWsuY29tfQogICAgICBhcGkta2V5OiAke01PREVMX1RFWFRfQVBJX0tFWTp9CiAgICAgIG1vZGVsOiAke01PREVMX1RFWFRfTU9ERUw6ZGVlcHNlZWstY2hhdH0K
+spring:
+  application:
+    name: ai-review
+  datasource:
+    # characterEncoding 必须是 Java 字符集名（UTF-8），写成 utf8mb4 会被驱动拒绝
+    url: ${DB_URL:jdbc:mysql://localhost:3306/memo?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai}
+    username: ${DB_USERNAME:memo}
+    password: ${DB_PASSWORD:memo}
+  jackson:
+    time-zone: GMT+8
+  servlet:
+    multipart:
+      # 单附件 200MB + 余量；业务层 AttachmentStorageSetting.maxSizeMb 再做精确校验
+      max-file-size: 210MB
+      max-request-size: 210MB
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+jwt:
+  # 本地开发占位密钥，生产必须通过环境变量注入至少 32 字节的随机串
+  secret: ${JWT_SECRET:dev-only-secret-change-me-please-32bytes}
+  access-ttl-seconds: ${JWT_ACCESS_TTL_SECONDS:1800}
+  refresh-ttl-seconds: ${JWT_REFRESH_TTL_SECONDS:604800}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+logging:
+  file:
+    name: ${LOG_FILE:logs/aireview.log}
+  level:
+    root: ${LOG_LEVEL_ROOT:INFO}
+    com.aireview: ${LOG_LEVEL_APP:INFO}
+
+ai-review:
+  auth:
+    # 状态存储：redis（生产） / memory（测试或单机轻量部署，不依赖 Redis）
+    store: ${AUTH_STORE:redis}
+    # 密码登录是否校验图形验证码（默认关闭，需要时用 AUTH_CAPTCHA_ENABLED=true 打开）
+    captcha-enabled: ${AUTH_CAPTCHA_ENABLED:false}
+    # 邮件验证码是否走真实 SMTP；关闭时与短信一致降级为控制台打印
+    mail-enabled: ${AUTH_MAIL_ENABLED:false}
+    # SSO 模拟 IdP 登录页在前端回跳的地址（带协议），用于演示完整 OIDC 回调
+    frontend-base-url: ${FRONTEND_BASE_URL:http://localhost:5173}
+  persistence:
+    # 运维硬开关：关闭后后台配置的 autoBackup 不生效（应急止血）
+    auto-backup-enabled: ${PERSISTENCE_AUTO_BACKUP_ENABLED:true}
+    scheduler-enabled: ${PERSISTENCE_SCHEDULER_ENABLED:true}
+    redis-lock-enabled: ${PERSISTENCE_REDIS_LOCK_ENABLED:true}
+    default-dir: ${AIREVIEW_BACKUP_DIR:./data/backups}
+    check-interval-ms: ${PERSISTENCE_CHECK_INTERVAL_MS:60000}
+    worker-core: ${PERSISTENCE_WORKER_CORE:1}
+    worker-max: ${PERSISTENCE_WORKER_MAX:2}
+    worker-queue: ${PERSISTENCE_WORKER_QUEUE:4}
+  index:
+    chunk:
+      max-size: ${INDEX_CHUNK_MAX_SIZE:800}
+      overlap: ${INDEX_CHUNK_OVERLAP:100}
+    embedding:
+      base-url: ${INDEX_EMBEDDING_BASE_URL:https://dashscope.aliyuncs.com}
+      api-key: ${INDEX_EMBEDDING_API_KEY:}
+      model: ${INDEX_EMBEDDING_MODEL:text-embedding-v4}
+      batch-size: ${INDEX_EMBEDDING_BATCH_SIZE:10}
+    milvus:
+      host: ${MILVUS_HOST:localhost}
+      port: ${MILVUS_PORT:19530}
+      collection: ${MILVUS_COLLECTION:memo_chunks}
+      dimension: ${MILVUS_DIMENSION:1024}
+      timeout-ms: ${MILVUS_TIMEOUT_MS:10000}
+  model:
+    # 大模型配置默认值（来自 .env 注入）。数据库 instance_setting.MODEL 有值时会覆盖此处默认值。
+    # 均遵循 OpenAI 兼容协议，可按需替换为任意兼容厂商（DeepSeek / 硅基流动 / 通义百炼兼容模式等）。
+    embedding:
+      base-url: ${MODEL_EMBEDDING_BASE_URL:https://api.siliconflow.cn/v1}
+      api-key: ${MODEL_EMBEDDING_API_KEY:}
+      model: ${MODEL_EMBEDDING_MODEL:BAAI/bge-large-zh-v1.5}
+    text:
+      base-url: ${MODEL_TEXT_BASE_URL:https://api.deepseek.com}
+      api-key: ${MODEL_TEXT_API_KEY:}
+      model: ${MODEL_TEXT_MODEL:deepseek-chat}

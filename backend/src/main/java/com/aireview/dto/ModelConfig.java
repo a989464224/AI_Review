@@ -1,1 +1,108 @@
-cGFja2FnZSBjb20uYWlyZXZpZXcuZHRvOwoKaW1wb3J0IGNvbS5mYXN0ZXJ4bWwuamFja3Nvbi5kYXRhYmluZC5Kc29uTm9kZTsKaW1wb3J0IGNvbS5mYXN0ZXJ4bWwuamFja3Nvbi5kYXRhYmluZC5PYmplY3RNYXBwZXI7CgovKioKICog5aSn5qih5Z6L6YWN572u77yI5a+55bqUIGluc3RhbmNlX3NldHRpbmcuTU9ERUzvvInjgIIKICoKICogPHA+5oyJ55So6YCU5YiG5oiQ5Lik57G75qih5Z6L77yM5ZCE6Ieq54us56uL6YWN572u5Zyw5Z2A44CB5a+G6ZKl5LiO5qih5Z6L5ZCN77yaCiAqIDx1bD4KICogICA8bGk+e0BsaW5rICNlbWJlZGRpbmcoKX3vvJrltYzlhaXlvI/mqKHlnovvvIznlKjkuo7miormlofmnKzliIfniYfovazmiJDlkJHph4/vvJs8L2xpPgogKiAgIDxsaT57QGxpbmsgI3RleHQoKX3vvJrmlofmnKzmqKHlnovvvIjlpKfor63oqIDmqKHlnovvvInvvIznlKjkuo7nlJ/miJAv6Zeu562U562J5paH5pys5Lu75Yqh44CCPC9saT4KICogPC91bD4KICog5q+P57G75Z2H6YG15b6qIE9wZW5BSSDlhbzlrrnljY/orq7vvIjpmL/ph4zkupHnmb7ngrwgRGFzaFNjb3Bl77yJ77yM5LuF5Zyo6K+35rGC6Lev5b6E5LiO6K+35rGC5L2T5LiK55Wl5pyJ5beu5byC44CCCiAqLwpwdWJsaWMgcmVjb3JkIE1vZGVsQ29uZmlnKAogICAgTW9kZWxUYXJnZXQgZW1iZWRkaW5nLAogICAgTW9kZWxUYXJnZXQgdGV4dCkgewoKICAgIC8qKiDljZXnsbvmqKHlnovnmoTmjqXlhaXlj4LmlbDjgIIgKi8KICAgIHB1YmxpYyByZWNvcmQgTW9kZWxUYXJnZXQoCiAgICAgICAgYm9vbGVhbiBlbmFibGVkLAogICAgICAgIFN0cmluZyBiYXNlVXJsLAogICAgICAgIFN0cmluZyBhcGlLZXksCiAgICAgICAgU3RyaW5nIG1vZGVsKSB7CgogICAgICAgIHB1YmxpYyBzdGF0aWMgTW9kZWxUYXJnZXQgZGVmYXVsdHMoYm9vbGVhbiBlbmFibGVkLCBTdHJpbmcgYmFzZVVybCwgU3RyaW5nIG1vZGVsKSB7CiAgICAgICAgICAgIHJldHVybiBuZXcgTW9kZWxUYXJnZXQoZW5hYmxlZCwgYmFzZVVybCwgIiIsIG1vZGVsKTsKICAgICAgICB9CiAgICB9CgogICAgcHJpdmF0ZSBzdGF0aWMgZmluYWwgT2JqZWN0TWFwcGVyIE1BUFBFUiA9IG5ldyBPYmplY3RNYXBwZXIoKTsKCiAgICAvKiog6buY6K6k77ya5bWM5YWl6LWw6YCa55SoIE9wZW5BSSDlhbzlrrkgZW1iZWRkaW5nc++8jOaWh+acrOi1sOmAmueUqCBjaGF0IGNvbXBsZXRpb25z77yM5Z2H5pyq5ZCv55So44CCICovCiAgICBwdWJsaWMgc3RhdGljIE1vZGVsQ29uZmlnIGRlZmF1bHRzKCkgewogICAgICAgIHJldHVybiBuZXcgTW9kZWxDb25maWcoCiAgICAgICAgICAgIE1vZGVsVGFyZ2V0LmRlZmF1bHRzKGZhbHNlLCAiaHR0cHM6Ly9hcGkuc2lsaWNvbmZsb3cuY24vdjEiLCAiQkFBSS9iZ2UtbGFyZ2UtemgtdjEuNSIpLAogICAgICAgICAgICBNb2RlbFRhcmdldC5kZWZhdWx0cyhmYWxzZSwgImh0dHBzOi8vYXBpLmRlZXBzZWVrLmNvbSIsICJkZWVwc2Vlay1jaGF0IikpOwogICAgfQoKICAgIHB1YmxpYyBzdGF0aWMgTW9kZWxDb25maWcgZnJvbUpzb24oU3RyaW5nIHZhbHVlKSB7CiAgICAgICAgTW9kZWxDb25maWcgZGVmYXVsdHMgPSBkZWZhdWx0cygpOwogICAgICAgIGlmICh2YWx1ZSA9PSBudWxsIHx8IHZhbHVlLmlzQmxhbmsoKSkgewogICAgICAgICAgICByZXR1cm4gZGVmYXVsdHM7CiAgICAgICAgfQogICAgICAgIHRyeSB7CiAgICAgICAgICAgIEpzb25Ob2RlIG5vZGUgPSBNQVBQRVIucmVhZFRyZWUodmFsdWUpOwogICAgICAgICAgICBpZiAoIW5vZGUuaXNPYmplY3QoKSkgewogICAgICAgICAgICAgICAgcmV0dXJuIGRlZmF1bHRzOwogICAgICAgICAgICB9CiAgICAgICAgICAgIHJldHVybiBuZXcgTW9kZWxDb25maWcoCiAgICAgICAgICAgICAgICBwYXJzZVRhcmdldChub2RlLmdldCgiZW1iZWRkaW5nIiksIGRlZmF1bHRzLmVtYmVkZGluZygpKSwKICAgICAgICAgICAgICAgIHBhcnNlVGFyZ2V0KG5vZGUuZ2V0KCJ0ZXh0IiksIGRlZmF1bHRzLnRleHQoKSkpOwogICAgICAgIH0gY2F0Y2ggKEV4Y2VwdGlvbiBleGNlcHRpb24pIHsKICAgICAgICAgICAgcmV0dXJuIGRlZmF1bHRzOwogICAgICAgIH0KICAgIH0KCiAgICBwcml2YXRlIHN0YXRpYyBNb2RlbFRhcmdldCBwYXJzZVRhcmdldChKc29uTm9kZSBub2RlLCBNb2RlbFRhcmdldCBkZWZhdWx0cykgewogICAgICAgIGlmIChub2RlID09IG51bGwgfHwgIW5vZGUuaXNPYmplY3QoKSkgewogICAgICAgICAgICByZXR1cm4gZGVmYXVsdHM7CiAgICAgICAgfQogICAgICAgIGJvb2xlYW4gZW5hYmxlZCA9IG5vZGUuaGFzKCJlbmFibGVkIikgJiYgbm9kZS5nZXQoImVuYWJsZWQiKS5pc0Jvb2xlYW4oKQogICAgICAgICAgICA/IG5vZGUuZ2V0KCJlbmFibGVkIikuYXNCb29sZWFuKCkgOiBkZWZhdWx0cy5lbmFibGVkKCk7CiAgICAgICAgU3RyaW5nIGJhc2VVcmwgPSBub2RlLmhhcygiYmFzZVVybCIpICYmIG5vZGUuZ2V0KCJiYXNlVXJsIikuaXNUZXh0dWFsKCkKICAgICAgICAgICAgPyBub2RlLmdldCgiYmFzZVVybCIpLmFzVGV4dCgpIDogZGVmYXVsdHMuYmFzZVVybCgpOwogICAgICAgIFN0cmluZyBhcGlLZXkgPSBub2RlLmhhcygiYXBpS2V5IikgJiYgbm9kZS5nZXQoImFwaUtleSIpLmlzVGV4dHVhbCgpCiAgICAgICAgICAgID8gbm9kZS5nZXQoImFwaUtleSIpLmFzVGV4dCgpIDogZGVmYXVsdHMuYXBpS2V5KCk7CiAgICAgICAgU3RyaW5nIG1vZGVsID0gbm9kZS5oYXMoIm1vZGVsIikgJiYgbm9kZS5nZXQoIm1vZGVsIikuaXNUZXh0dWFsKCkKICAgICAgICAgICAgPyBub2RlLmdldCgibW9kZWwiKS5hc1RleHQoKSA6IGRlZmF1bHRzLm1vZGVsKCk7CiAgICAgICAgcmV0dXJuIG5ldyBNb2RlbFRhcmdldChlbmFibGVkLCBiYXNlVXJsLCBhcGlLZXksIG1vZGVsKTsKICAgIH0KCiAgICBwdWJsaWMgc3RhdGljIGJvb2xlYW4gaXNWYWxpZEpzb24oU3RyaW5nIHZhbHVlKSB7CiAgICAgICAgaWYgKHZhbHVlID09IG51bGwgfHwgdmFsdWUuaXNCbGFuaygpKSB7CiAgICAgICAgICAgIHJldHVybiB0cnVlOwogICAgICAgIH0KICAgICAgICB0cnkgewogICAgICAgICAgICByZXR1cm4gTUFQUEVSLnJlYWRUcmVlKHZhbHVlKS5pc09iamVjdCgpOwogICAgICAgIH0gY2F0Y2ggKEV4Y2VwdGlvbiBleGNlcHRpb24pIHsKICAgICAgICAgICAgcmV0dXJuIGZhbHNlOwogICAgICAgIH0KICAgIH0KCiAgICBwdWJsaWMgU3RyaW5nIHRvSnNvbigpIHsKICAgICAgICB0cnkgewogICAgICAgICAgICByZXR1cm4gTUFQUEVSLndyaXRlVmFsdWVBc1N0cmluZyh0aGlzKTsKICAgICAgICB9IGNhdGNoIChFeGNlcHRpb24gZXhjZXB0aW9uKSB7CiAgICAgICAgICAgIHJldHVybiAie1wiZW1iZWRkaW5nXCI6e1wiZW5hYmxlZFwiOmZhbHNlfSxcInRleHRcIjp7XCJlbmFibGVkXCI6ZmFsc2V9fSI7CiAgICAgICAgfQogICAgfQoKICAgIC8qKiDmoKHpqozlubbop4TojIPljJbvvJrljrvmjonlnLDlnYDpppblsL7nqbrnmb3kuI7lsL7pg6jmlpzmnaDvvIzlr4bpkqXkuI7mqKHlnovlkI3ljrvpppblsL7nqbrnmb3jgIIgKi8KICAgIHB1YmxpYyBNb2RlbENvbmZpZyBub3JtYWxpemUoKSB7CiAgICAgICAgcmV0dXJuIG5ldyBNb2RlbENvbmZpZyhub3JtYWxpemVUYXJnZXQoZW1iZWRkaW5nKSwgbm9ybWFsaXplVGFyZ2V0KHRleHQpKTsKICAgIH0KCiAgICBwcml2YXRlIE1vZGVsVGFyZ2V0IG5vcm1hbGl6ZVRhcmdldChNb2RlbFRhcmdldCB0YXJnZXQpIHsKICAgICAgICBpZiAodGFyZ2V0ID09IG51bGwpIHsKICAgICAgICAgICAgcmV0dXJuIG51bGw7CiAgICAgICAgfQogICAgICAgIFN0cmluZyBiYXNlVXJsID0gdGFyZ2V0LmJhc2VVcmwoKSA9PSBudWxsIHx8IHRhcmdldC5iYXNlVXJsKCkuaXNCbGFuaygpCiAgICAgICAgICAgID8gIiIgOiB0YXJnZXQuYmFzZVVybCgpLnRyaW0oKS5yZXBsYWNlQWxsKCIvKyQiLCAiIik7CiAgICAgICAgU3RyaW5nIGFwaUtleSA9IHRhcmdldC5hcGlLZXkoKSA9PSBudWxsID8gIiIgOiB0YXJnZXQuYXBpS2V5KCkudHJpbSgpOwogICAgICAgIFN0cmluZyBtb2RlbCA9IHRhcmdldC5tb2RlbCgpID09IG51bGwgPyAiIiA6IHRhcmdldC5tb2RlbCgpLnRyaW0oKTsKICAgICAgICByZXR1cm4gbmV3IE1vZGVsVGFyZ2V0KHRhcmdldC5lbmFibGVkKCksIGJhc2VVcmwsIGFwaUtleSwgbW9kZWwpOwogICAgfQp9Cg==
+package com.aireview.dto;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+/**
+ * 大模型配置（对应 instance_setting.MODEL）。
+ *
+ * <p>按用途分成两类模型，各自独立配置地址、密钥与模型名：
+ * <ul>
+ *   <li>{@link #embedding()}：嵌入式模型，用于把文本切片转成向量；</li>
+ *   <li>{@link #text()}：文本模型（大语言模型），用于生成/问答等文本任务。</li>
+ * </ul>
+ * 每类均遵循 OpenAI 兼容协议（阿里云百炼 DashScope），仅在请求路径与请求体上略有差异。
+ */
+public record ModelConfig(
+    ModelTarget embedding,
+    ModelTarget text) {
+
+    /** 单类模型的接入参数。 */
+    public record ModelTarget(
+        boolean enabled,
+        String baseUrl,
+        String apiKey,
+        String model) {
+
+        public static ModelTarget defaults(boolean enabled, String baseUrl, String model) {
+            return new ModelTarget(enabled, baseUrl, "", model);
+        }
+    }
+
+    private static final ObjectMapper MAPPER = new ObjectMapper();
+
+    /** 默认：嵌入走通用 OpenAI 兼容 embeddings，文本走通用 chat completions，均未启用。 */
+    public static ModelConfig defaults() {
+        return new ModelConfig(
+            ModelTarget.defaults(false, "https://api.siliconflow.cn/v1", "BAAI/bge-large-zh-v1.5"),
+            ModelTarget.defaults(false, "https://api.deepseek.com", "deepseek-chat"));
+    }
+
+    public static ModelConfig fromJson(String value) {
+        ModelConfig defaults = defaults();
+        if (value == null || value.isBlank()) {
+            return defaults;
+        }
+        try {
+            JsonNode node = MAPPER.readTree(value);
+            if (!node.isObject()) {
+                return defaults;
+            }
+            return new ModelConfig(
+                parseTarget(node.get("embedding"), defaults.embedding()),
+                parseTarget(node.get("text"), defaults.text()));
+        } catch (Exception exception) {
+            return defaults;
+        }
+    }
+
+    private static ModelTarget parseTarget(JsonNode node, ModelTarget defaults) {
+        if (node == null || !node.isObject()) {
+            return defaults;
+        }
+        boolean enabled = node.has("enabled") && node.get("enabled").isBoolean()
+            ? node.get("enabled").asBoolean() : defaults.enabled();
+        String baseUrl = node.has("baseUrl") && node.get("baseUrl").isTextual()
+            ? node.get("baseUrl").asText() : defaults.baseUrl();
+        String apiKey = node.has("apiKey") && node.get("apiKey").isTextual()
+            ? node.get("apiKey").asText() : defaults.apiKey();
+        String model = node.has("model") && node.get("model").isTextual()
+            ? node.get("model").asText() : defaults.model();
+        return new ModelTarget(enabled, baseUrl, apiKey, model);
+    }
+
+    public static boolean isValidJson(String value) {
+        if (value == null || value.isBlank()) {
+            return true;
+        }
+        try {
+            return MAPPER.readTree(value).isObject();
+        } catch (Exception exception) {
+            return false;
+        }
+    }
+
+    public String toJson() {
+        try {
+            return MAPPER.writeValueAsString(this);
+        } catch (Exception exception) {
+            return "{\"embedding\":{\"enabled\":false},\"text\":{\"enabled\":false}}";
+        }
+    }
+
+    /** 校验并规范化：去掉地址首尾空白与尾部斜杠，密钥与模型名去首尾空白。 */
+    public ModelConfig normalize() {
+        return new ModelConfig(normalizeTarget(embedding), normalizeTarget(text));
+    }
+
+    private ModelTarget normalizeTarget(ModelTarget target) {
+        if (target == null) {
+            return null;
+        }
+        String baseUrl = target.baseUrl() == null || target.baseUrl().isBlank()
+            ? "" : target.baseUrl().trim().replaceAll("/+$", "");
+        String apiKey = target.apiKey() == null ? "" : target.apiKey().trim();
+        String model = target.model() == null ? "" : target.model().trim();
+        return new ModelTarget(target.enabled(), baseUrl, apiKey, model);
+    }
+}
