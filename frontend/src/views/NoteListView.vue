@@ -21,6 +21,8 @@ const scope = ref<Scope>('active')
 const error = ref('')
 const calendarNotes = ref<NoteSummary[]>([])
 const selectedDate = ref<string | null>(null)
+const searchInput = ref('')
+const hasSearch = computed(() => (notes.query.keyword ?? '') !== '')
 
 const totalPages = computed(() => Math.max(1, Math.ceil(notes.total / (notes.query.size ?? 20))))
 const currentPage = computed(() => notes.query.page ?? 1)
@@ -63,6 +65,21 @@ async function changeScope(next: Scope): Promise<void> {
   scope.value = next
   selectedDate.value = null
   await load()
+}
+
+async function submitSearch(): Promise<void> {
+  const keyword = searchInput.value.trim()
+  error.value = ''
+  try {
+    await notes.fetchList({ keyword: keyword === '' ? undefined : keyword, page: 1 })
+  } catch (caught) {
+    error.value = caught instanceof Error ? caught.message : '搜索失败'
+  }
+}
+
+function clearSearch(): void {
+  searchInput.value = ''
+  void submitSearch()
 }
 
 async function goToPage(page: number): Promise<void> {
@@ -128,6 +145,15 @@ async function indexNote(id: number): Promise<void> {
         <header class="head">
           <h1>我的笔记</h1>
           <div class="head-actions">
+            <form class="search" role="search" @submit.prevent="submitSearch">
+              <input
+                v-model="searchInput"
+                type="search"
+                placeholder="搜索标题或正文"
+                aria-label="搜索笔记"
+              />
+              <button v-if="hasSearch" type="button" class="btn" @click="clearSearch">清除</button>
+            </form>
             <span v-if="selectedDate !== null" class="filter-chip">
               {{ selectedDate }} · {{ visibleNotes.length }} 篇
               <button type="button" aria-label="清除日期筛选" @click="selectDate(null)">×</button>
@@ -159,11 +185,13 @@ async function indexNote(id: number): Promise<void> {
 
         <p v-else-if="visibleNotes.length === 0" class="muted empty">
           {{
-            selectedDate !== null
-              ? '那天没有笔记'
-              : scope === 'archived'
-                ? '还没有归档的笔记'
-                : '还没有笔记，点击右上角新建一篇'
+            hasSearch
+              ? '没有找到相关笔记'
+              : selectedDate !== null
+                ? '那天没有笔记'
+                : scope === 'archived'
+                  ? '还没有归档的笔记'
+                  : '还没有笔记，点击右上角新建一篇'
           }}
         </p>
 
@@ -259,6 +287,22 @@ h1 {
   align-items: center;
   gap: var(--space-2);
   flex-wrap: wrap;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search input {
+  width: 220px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: inherit;
+  font-size: 14px;
 }
 
 .filter-chip {

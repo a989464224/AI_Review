@@ -10,6 +10,8 @@ export type NoteSummary = {
   indexError?: string
   createdAt: string
   updatedAt: string
+  /** 关键词搜索命中的匹配片段（后端已 HTML 转义，仅含 <mark> 标签）；普通列表为空。 */
+  highlight?: string
 }
 
 export type Note = {
@@ -35,4 +37,5 @@ export type NoteQuery = {
   isArchived?: boolean
   page?: number
   size?: number
+  keyword?: string
 }

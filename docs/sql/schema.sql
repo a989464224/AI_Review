@@ -113,6 +113,7 @@ CREATE TABLE IF NOT EXISTS `note` (
   `is_pinned`       TINYINT      NOT NULL DEFAULT 0 COMMENT '是否置顶 0/1',
   `is_archived`     TINYINT      NOT NULL DEFAULT 0 COMMENT '是否归档 0/1',
   `content_version` INT          NOT NULL DEFAULT 1 COMMENT '内容版本，正文变更时递增',
+  `search_version`  BIGINT       NOT NULL DEFAULT 1 COMMENT '全文搜索索引单调版本',
   `index_status`    VARCHAR(16)  NOT NULL DEFAULT 'PENDING' COMMENT '索引状态 PENDING/INDEXED/FAILED',
   `index_error`     VARCHAR(500) DEFAULT NULL COMMENT '最近一次索引失败原因',
   `retry_count`     INT          NOT NULL DEFAULT 0 COMMENT '索引重试次数',
@@ -121,6 +122,15 @@ CREATE TABLE IF NOT EXISTS `note` (
   PRIMARY KEY (`id`),
   KEY `idx_user_archived_pinned` (`user_id`, `is_archived`, `is_pinned`, `updated_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='笔记';
+
+CREATE TABLE IF NOT EXISTS `note_tombstone` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT,
+  `note_id` BIGINT NOT NULL,
+  `search_version` BIGINT NOT NULL COMMENT '删除版本高水位',
+  `deleted_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_note_tombstone_note` (`note_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='笔记搜索删除版本账本';
 
 -- Markdown 文件
 CREATE TABLE IF NOT EXISTS `document` (

@@ -45,6 +45,24 @@ services:
       interval: 5s
       timeout: 3s
       retries: 12
+  elasticsearch:
+    build:
+      context: ./elasticsearch
+    image: aireview-elasticsearch:8.13.4
+    environment:
+      # 单节点 + 关闭安全：课程项目走明文 HTTP、无鉴权，避免 TLS/证书坑
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      xpack.security.http.ssl.enabled: "false"
+      xpack.security.transport.ssl.enabled: "false"
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ports: ["${ES_PORT:-9200}:9200"]
+    volumes: ["es-data:/usr/share/elasticsearch/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9200/_cluster/health >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
   backend:
     image: aireview-backend:${AIREVIEW_VERSION:-0.0.1-SNAPSHOT}
     build:
@@ -59,6 +77,9 @@ services:
       MILVUS_PORT: ${MILVUS_PORT:-19530}
       MILVUS_COLLECTION: ${MILVUS_COLLECTION:-memo_chunks}
       MILVUS_DIMENSION: ${MILVUS_DIMENSION:-1024}
+      ES_HOST: ${ES_HOST:-elasticsearch}
+      ES_PORT: ${ES_PORT:-9200}
+      ES_INDEX_NAME: ${ES_INDEX_NAME:-note_search}
       INDEX_EMBEDDING_API_KEY: ${INDEX_EMBEDDING_API_KEY:-}
       INDEX_EMBEDDING_BATCH_SIZE: ${INDEX_EMBEDDING_BATCH_SIZE:-10}
       MODEL_EMBEDDING_BASE_URL: ${MODEL_EMBEDDING_BASE_URL:-https://api.siliconflow.cn/v1}
@@ -80,6 +101,8 @@ services:
         condition: service_healthy
       milvus:
         condition: service_started
+      elasticsearch:
+        condition: service_started
   frontend:
     image: aireview-frontend:${AIREVIEW_VERSION:-0.0.1-SNAPSHOT}
     build:
@@ -93,3 +116,4 @@ volumes:
   etcd-data:
   minio-data:
   milvus-data:
+  es-data:

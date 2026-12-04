@@ -30,11 +30,14 @@ const emit = defineEmits<{
   <li class="item card-hover">
     <div class="main-wrap">
       <button class="main" type="button" @click="emit('open', note.id)">
-        <span class="title">
-          <span :class="['index-dot', indexState.dot]" :title="indexState.label" :aria-label="indexState.label" role="img"></span>
-          <span v-if="note.isPinned" class="badge badge-pin">置顶</span>
-          <span v-if="note.isArchived" class="badge">已归档</span>
-          <span :class="['text', { untitled: note.title === '' }]">{{ note.title === '' ? '无标题' : note.title }}</span>
+        <span class="main-left">
+          <span class="title">
+            <span :class="['index-dot', indexState.dot]" :title="indexState.label" :aria-label="indexState.label" role="img"></span>
+            <span v-if="note.isPinned" class="badge badge-pin">置顶</span>
+            <span v-if="note.isArchived" class="badge">已归档</span>
+            <span :class="['text', { untitled: note.title === '' }]">{{ note.title === '' ? '无标题' : note.title }}</span>
+          </span>
+          <span v-if="note.highlight" class="snippet" v-html="note.highlight"></span>
         </span>
         <span class="time">
           <span>创建 {{ formatTime(note.createdAt) }}</span>
@@ -93,6 +96,32 @@ const emit = defineEmits<{
   align-items: center;
   gap: 8px;
   min-width: 0;
+}
+
+.main-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.snippet {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--fg-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-all;
+}
+
+.snippet :deep(mark) {
+  color: var(--danger);
+  background: transparent;
+  font-weight: 600;
 }
 
 .text {

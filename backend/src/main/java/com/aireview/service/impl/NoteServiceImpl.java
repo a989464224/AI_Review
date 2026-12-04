@@ -12,39 +12,57 @@ import com.aireview.entity.Note;
 import com.aireview.index.IndexingService;
 import com.aireview.index.ResourceType;
 import com.aireview.mapper.NoteMapper;
+import com.aireview.mapper.NoteTombstoneMapper;
+import com.aireview.search.NoteSearchPage;
+import com.aireview.search.NoteSearchService;
 import com.aireview.security.OwnershipService;
 import com.aireview.service.KnowledgeBaseService;
 import com.aireview.service.NoteService;
+import com.aireview.util.TransactionSynchronizationExecutor;
 import com.aireview.util.UserContext;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.function.Consumer;
+import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class NoteServiceImpl implements NoteService {
-    /** 未索引：新建笔记的初始状态，正文变更后也会回到此状态，等待用户手动索引。 */
+    /** 未索引：新建笔记的初始状态，正文变更后也会回到此状态，等待用户手动索引（Milvus 语义，与 ES 无关）。 */
     private static final String INDEX_STATUS_PENDING = "PENDING";
 
     private final NoteMapper noteMapper;
     private final IndexingService indexingService;
     private final KnowledgeBaseService knowledgeBaseService;
     private final OwnershipService ownershipService;
+    private final NoteSearchService noteSearchService;
+    private final NoteTombstoneMapper tombstoneMapper;
+    private final TransactionSynchronizationExecutor transactionSync;
 
     public NoteServiceImpl(NoteMapper noteMapper, IndexingService indexingService,
-        KnowledgeBaseService knowledgeBaseService, OwnershipService ownershipService) {
+        KnowledgeBaseService knowledgeBaseService, OwnershipService ownershipService,
+        NoteSearchService noteSearchService, NoteTombstoneMapper tombstoneMapper,
+        TransactionSynchronizationExecutor transactionSync) {
         this.noteMapper = noteMapper;
         this.indexingService = indexingService;
         this.knowledgeBaseService = knowledgeBaseService;
         this.ownershipService = ownershipService;
+        this.noteSearchService = noteSearchService;
+        this.tombstoneMapper = tombstoneMapper;
+        this.transactionSync = transactionSync;
     }
 
     @Override
     public PageResult<NoteSummaryVO> list(NoteQueryRequest query) {
+        if (query.keyword() != null && !query.keyword().isBlank()) {
+            return searchByKeyword(query);
+        }
         long pageNo = query.pageOrDefault();
         long size = query.sizeOrDefault();
         LambdaQueryWrapper<Note> wrapper = Wrappers.<Note>lambdaQuery()
@@ -60,16 +78,51 @@ public class NoteServiceImpl implements NoteService {
         return PageResult.of(records, result.getTotal(), pageNo, size);
     }
 
+    /** 关键词全文搜索：ES 只负责按当前用户命中排序，最终以 MySQL 回查结果为准。 */
+    private PageResult<NoteSummaryVO> searchByKeyword(NoteQueryRequest query) {
+        long pageNo = query.pageOrDefault();
+        long size = query.sizeOrDefault();
+        Long userId = UserContext.require();
+        NoteSearchPage result = noteSearchService.search(userId, query.keyword().trim(),
+            query.isPinned(), query.isArchived(), pageNo, size);
+        if (result.noteIds().isEmpty()) {
+            return PageResult.of(List.of(), result.total(), pageNo, size);
+        }
+        // 只按 (noteId, 当前 userId) 回查，绝不用 loadOwned()（它允许管理员跨用户读）
+        List<Note> notes = noteMapper.selectList(Wrappers.<Note>lambdaQuery()
+            .in(Note::getId, result.noteIds())
+            .eq(Note::getUserId, userId));
+        Map<Long, Note> byId = notes.stream().collect(Collectors.toMap(Note::getId, n -> n));
+        List<NoteSummaryVO> records = new ArrayList<>(result.noteIds().size());
+        for (Long id : result.noteIds()) {
+            Note note = byId.get(id);
+            if (note == null) {
+                continue; // 已删除 / 陈旧命中
+            }
+            // 归档/置顶以 MySQL 当前值为准，剔除同步滞后导致的陈旧命中
+            if (query.isArchived() != null && !Objects.equals(note.getIsArchived(), query.isArchived())) {
+                continue;
+            }
+            if (query.isPinned() != null && !Objects.equals(note.getIsPinned(), query.isPinned())) {
+                continue;
+            }
+            records.add(toSummary(note, result.highlights().get(id)));
+        }
+        return PageResult.of(records, result.total(), pageNo, size);
+    }
+
     @Override
     public NoteVO create(NoteCreateRequest request) {
         Note note = new Note();
         note.setUserId(UserContext.require());
         note.setTitle(normalizeTitle(request.title()));
         note.setContent(request.content() == null ? "" : request.content());
+        note.setSearchVersion(1L);
         noteMapper.insert(note);
-        // 笔记不自动索引，保持数据库默认的 PENDING（未索引），由用户在列表里自行选择
-        // 回读以拿到数据库生成的时间戳与默认值
-        return toVO(noteMapper.selectById(note.getId()));
+        // 笔记不自动进 Milvus（保持 PENDING），但立即同步到全文搜索副本
+        Note fresh = noteMapper.selectById(note.getId());
+        noteSearchService.upsert(fresh);
+        return toVO(fresh);
     }
 
     @Override
@@ -91,21 +144,31 @@ public class NoteServiceImpl implements NoteService {
         // 置空时间戳，让数据库的 ON UPDATE CURRENT_TIMESTAMP 生效而不是写回旧值
         note.setCreatedAt(null);
         note.setUpdatedAt(null);
-        noteMapper.updateById(note);
+        if (noteMapper.updateById(note) == 0) {
+            throw new BusinessException(ResultCode.CONFLICT);
+        }
         if (contentChanged) {
-            // 旧切片与向量已过期，先清掉并置回未索引；是否重建交给用户手动选择
+            // 旧切片与向量已过期，先清掉并置回未索引；是否重建交给用户手动选择（Milvus）
             indexingService.deleteResource(ResourceType.NOTE, id);
         }
-        return toVO(noteMapper.selectById(id));
+        Note fresh = noteMapper.selectById(id);
+        noteSearchService.upsert(fresh);
+        return toVO(fresh);
     }
 
     @Override
     @Transactional
     public void delete(Long id) {
-        Note note = loadOwned(id);
+        // 行锁下读取权威版本，删除版本 = 锁定版本 + 1（任何内容版本都 ≤ 锁定版本）
+        Note note = lockOwnedForUpdate(id);
+        final long tombstoneVersion = (note.getSearchVersion() == null ? 1L : note.getSearchVersion()) + 1;
         noteMapper.deleteById(note.getId());
         knowledgeBaseService.deleteResourceAssociations(ResourceType.NOTE, id);
         indexingService.deleteResource(ResourceType.NOTE, id);
+        // 删除版本账本与删除同事务原子提交，ES 不可用也不丢
+        tombstoneMapper.upsert(note.getId(), tombstoneVersion);
+        // 提交后写 ES tombstone；回调只携带局部变量，不重读已删行
+        transactionSync.afterCommit(() -> noteSearchService.delete(id, tombstoneVersion));
     }
 
     @Override
@@ -123,6 +186,26 @@ public class NoteServiceImpl implements NoteService {
     @Override
     public NoteVO toggleArchived(Long id) {
         return mutate(id, note -> note.setIsArchived(!Boolean.TRUE.equals(note.getIsArchived())));
+    }
+
+    /**
+     * 按 id 锁定笔记行（FOR UPDATE）并做归属校验，供删除事务使用。
+     * 语义与 {@link #loadOwned(Long)} 一致，但带行锁以拿到权威版本。
+     */
+    private Note lockOwnedForUpdate(Long id) {
+        Long currentUserId = UserContext.require();
+        Note note = noteMapper.selectByIdAndUserIdForUpdate(id, currentUserId);
+        if (note != null) {
+            return note;
+        }
+        if (ownershipService.isAdmin(currentUserId)) {
+            Note any = noteMapper.selectByIdForUpdate(id);
+            if (any == null) {
+                throw new BusinessException(ResultCode.NOT_FOUND);
+            }
+            return any;
+        }
+        throw new BusinessException(ResultCode.FORBIDDEN);
     }
 
     /**
@@ -158,8 +241,12 @@ public class NoteServiceImpl implements NoteService {
         // createdAt 置空，避免被旧值覆盖；updatedAt 显式写回读到的原值，
         // 否则数据库的 ON UPDATE CURRENT_TIMESTAMP 会把归档/置顶等状态变更误记为“最近修改”。
         note.setCreatedAt(null);
-        noteMapper.updateById(note);
-        return toVO(noteMapper.selectById(id));
+        if (noteMapper.updateById(note) == 0) {
+            throw new BusinessException(ResultCode.CONFLICT);
+        }
+        Note fresh = noteMapper.selectById(id);
+        noteSearchService.upsert(fresh);
+        return toVO(fresh);
     }
 
     private String normalizeTitle(String title) {
@@ -167,8 +254,12 @@ public class NoteServiceImpl implements NoteService {
     }
 
     private NoteSummaryVO toSummary(Note note) {
+        return toSummary(note, null);
+    }
+
+    private NoteSummaryVO toSummary(Note note, String highlight) {
         return new NoteSummaryVO(note.getId(), note.getTitle(), note.getIsPinned(), note.getIsArchived(),
-            note.getIndexStatus(), note.getIndexError(), note.getCreatedAt(), note.getUpdatedAt());
+            note.getIndexStatus(), note.getIndexError(), note.getCreatedAt(), note.getUpdatedAt(), highlight);
     }
 
     private NoteVO toVO(Note note) {

@@ -79,6 +79,11 @@ ai-review:
       collection: ${MILVUS_COLLECTION:memo_chunks}
       dimension: ${MILVUS_DIMENSION:1024}
       timeout-ms: ${MILVUS_TIMEOUT_MS:10000}
+  search:
+    elasticsearch:
+      host: ${ES_HOST:localhost}
+      port: ${ES_PORT:9200}
+      index-name: ${ES_INDEX_NAME:note_search}
   model:
     # 大模型配置默认值（来自 .env 注入）。数据库 instance_setting.MODEL 有值时会覆盖此处默认值。
     # 均遵循 OpenAI 兼容协议，可按需替换为任意兼容厂商（DeepSeek / 硅基流动 / 通义百炼兼容模式等）。
