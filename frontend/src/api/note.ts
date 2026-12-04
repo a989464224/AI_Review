@@ -8,6 +8,7 @@ function toSearchParams(query: NoteQuery): string {
   if (query.isArchived !== undefined) params.set('isArchived', String(query.isArchived))
   if (query.page !== undefined) params.set('page', String(query.page))
   if (query.size !== undefined) params.set('size', String(query.size))
+  if (query.keyword !== undefined && query.keyword !== '') params.set('keyword', query.keyword)
   const serialized = params.toString()
   return serialized === '' ? '' : `?${serialized}`
 }

@@ -261,4 +261,15 @@
             </when>
         </choose>
     </insert>
+
+    <select id="selectMaxSearchVersion" resultType="java.lang.Long">
+        SELECT GREATEST(
+            (SELECT COALESCE(MAX(search_version), 0) FROM note),
+            (SELECT COALESCE(MAX(search_version), 0) FROM note_tombstone)
+        )
+    </select>
+
+    <update id="bumpNoteSearchVersion">
+        UPDATE note SET search_version = #{version}
+    </update>
 </mapper>

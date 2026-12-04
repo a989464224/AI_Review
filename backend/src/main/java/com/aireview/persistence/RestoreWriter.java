@@ -47,6 +47,9 @@ public class RestoreWriter {
             }
             JsonNode hint = mapper.readTree(readEntry(zip, "index-hint.json"));
 
+            // 清空前锁定全库最高搜索版本：恢复后要抬升到它之上，确保能覆盖任何已记录 tombstone
+            long preMax = dumpMapper.selectMaxSearchVersion();
+
             // 先逆序清空，再按父表在前的顺序写回；库中无外键约束，顺序仅为可读性与排查友好
             List<String> tables = new ArrayList<>(BackupTables.ALL);
             for (int i = tables.size() - 1; i >= 0; i--) {
@@ -80,6 +83,8 @@ public class RestoreWriter {
                     restored += batch.size();
                 }
             }
+            // 抬升全体被恢复笔记的搜索版本，使其高于任何删除版本（覆盖旧 tombstone 复活）
+            dumpMapper.bumpNoteSearchVersion(preMax + 1);
             int reindex = 0;
             JsonNode notes = hint.path("notes");
             if (notes.isArray()) {

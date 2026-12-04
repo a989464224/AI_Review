@@ -1,1 +1,41 @@
-ZXhwb3J0IHR5cGUgSW5kZXhTdGF0dXMgPSAnUEVORElORycgfCAnSU5ERVhFRCcgfCAnRkFJTEVEJwoKLyoqIOWIl+ihqOmhue+8jOWQjuerr+S4jeS4i+WPkeato+aWh+OAgiAqLwpleHBvcnQgdHlwZSBOb3RlU3VtbWFyeSA9IHsKICBpZDogbnVtYmVyCiAgdGl0bGU6IHN0cmluZwogIGlzUGlubmVkOiBib29sZWFuCiAgaXNBcmNoaXZlZDogYm9vbGVhbgogIGluZGV4U3RhdHVzOiBJbmRleFN0YXR1cwogIGluZGV4RXJyb3I/OiBzdHJpbmcKICBjcmVhdGVkQXQ6IHN0cmluZwogIHVwZGF0ZWRBdDogc3RyaW5nCn0KCmV4cG9ydCB0eXBlIE5vdGUgPSB7CiAgaWQ6IG51bWJlcgogIHRpdGxlOiBzdHJpbmcKICBjb250ZW50OiBzdHJpbmcKICBpc1Bpbm5lZDogYm9vbGVhbgogIGlzQXJjaGl2ZWQ6IGJvb2xlYW4KICBjb250ZW50VmVyc2lvbjogbnVtYmVyCiAgaW5kZXhTdGF0dXM6IEluZGV4U3RhdHVzCiAgaW5kZXhFcnJvcj86IHN0cmluZwogIGNyZWF0ZWRBdDogc3RyaW5nCiAgdXBkYXRlZEF0OiBzdHJpbmcKfQoKZXhwb3J0IHR5cGUgTm90ZVBheWxvYWQgPSB7CiAgdGl0bGU6IHN0cmluZwogIGNvbnRlbnQ6IHN0cmluZwp9CgpleHBvcnQgdHlwZSBOb3RlUXVlcnkgPSB7CiAgaXNQaW5uZWQ/OiBib29sZWFuCiAgaXNBcmNoaXZlZD86IGJvb2xlYW4KICBwYWdlPzogbnVtYmVyCiAgc2l6ZT86IG51bWJlcgp9Cg==
+export type IndexStatus = 'PENDING' | 'INDEXED' | 'FAILED'
+
+/** 列表项，后端不下发正文。 */
+export type NoteSummary = {
+  id: number
+  title: string
+  isPinned: boolean
+  isArchived: boolean
+  indexStatus: IndexStatus
+  indexError?: string
+  createdAt: string
+  updatedAt: string
+  /** 关键词搜索命中的匹配片段（后端已 HTML 转义，仅含 <mark> 标签）；普通列表为空。 */
+  highlight?: string
+}
+
+export type Note = {
+  id: number
+  title: string
+  content: string
+  isPinned: boolean
+  isArchived: boolean
+  contentVersion: number
+  indexStatus: IndexStatus
+  indexError?: string
+  createdAt: string
+  updatedAt: string
+}
+
+export type NotePayload = {
+  title: string
+  content: string
+}
+
+export type NoteQuery = {
+  isPinned?: boolean
+  isArchived?: boolean
+  page?: number
+  size?: number
+  keyword?: string
+}

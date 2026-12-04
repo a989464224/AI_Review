@@ -1,1 +1,135 @@
-cGFja2FnZSBjb20uYWlyZXZpZXcuaW5kZXg7CgppbXBvcnQgY29tLmFpcmV2aWV3LmVudGl0eS5Eb2N1bWVudENodW5rOwppbXBvcnQgY29tLmFpcmV2aWV3Lm1hcHBlci5Eb2N1bWVudENodW5rTWFwcGVyOwppbXBvcnQgY29tLmFpcmV2aWV3LnV0aWwuVXNlckNvbnRleHQ7CmltcG9ydCBjb20uYmFvbWlkb3UubXliYXRpc3BsdXMuY29yZS50b29sa2l0LldyYXBwZXJzOwppbXBvcnQgamF2YS5uaW8uY2hhcnNldC5TdGFuZGFyZENoYXJzZXRzOwppbXBvcnQgamF2YS5zZWN1cml0eS5NZXNzYWdlRGlnZXN0OwppbXBvcnQgamF2YS5zZWN1cml0eS5Ob1N1Y2hBbGdvcml0aG1FeGNlcHRpb247CmltcG9ydCBqYXZhLnV0aWwuQXJyYXlMaXN0OwppbXBvcnQgamF2YS51dGlsLkxpc3Q7CmltcG9ydCBvcmcuc2xmNGouTG9nZ2VyOwppbXBvcnQgb3JnLnNsZjRqLkxvZ2dlckZhY3Rvcnk7CmltcG9ydCBvcmcuc3ByaW5nZnJhbWV3b3JrLmNvbnRleHQuYW5ub3RhdGlvbi5MYXp5OwppbXBvcnQgb3JnLnNwcmluZ2ZyYW1ld29yay5zdGVyZW90eXBlLlNlcnZpY2U7CgovKioKICog57Si5byV5rWB5rC057q/77ya6K+75Y+W6LWE5paZ5b2T5YmN5YaF5a655LiO54mI5pysIOKGkiDmuIXmtJfliIfniYcg4oaSIOaMgeS5heWMluWIh+eJhyDihpIg5om56YeP5bWM5YWlIOKGkgogKiDmlbTkvZPmm7/mjaLlkJHph48g4oaSIOagh+iusOW3sue0ouW8le+8m+S7u+S4gOatpeWksei0peWImeagh+iusCBGQUlMRUQg5bm26K6w5b2V5Y6f5Zug77yM6YeN6K+V5bmC562J44CCCiAqLwpAU2VydmljZQpwdWJsaWMgY2xhc3MgSW5kZXhpbmdTZXJ2aWNlSW1wbCBpbXBsZW1lbnRzIEluZGV4aW5nU2VydmljZSB7CiAgICBwcml2YXRlIHN0YXRpYyBmaW5hbCBMb2dnZXIgbG9nID0gTG9nZ2VyRmFjdG9yeS5nZXRMb2dnZXIoSW5kZXhpbmdTZXJ2aWNlSW1wbC5jbGFzcyk7CiAgICBwcml2YXRlIHN0YXRpYyBmaW5hbCBTdHJpbmcgSU5ERVhFRCA9ICJJTkRFWEVEIjsKICAgIC8qKiDlpLHotKXor6bmg4Xlj6rlhpnml6Xlv5fvvIzlupPph4zlj6rnlZnpgJrnlKjmj5DnpLrvvIzpgb/lhY3kuIrmuLjmiqXplJnmlofmoYjms4TpnLLliLDnlYzpnaLmiJblpIfku73jgIIgKi8KICAgIHByaXZhdGUgc3RhdGljIGZpbmFsIFN0cmluZyBHRU5FUklDX0ZBSUxVUkVfUkVBU09OID0gIue0ouW8leWksei0pe+8jOivpuaDheingeacjeWKoeaXpeW/lyI7CgogICAgcHJpdmF0ZSBmaW5hbCBJbmRleFJlc291cmNlUmVwb3NpdG9yeSByZXBvc2l0b3J5OwogICAgcHJpdmF0ZSBmaW5hbCBEb2N1bWVudENodW5rTWFwcGVyIGNodW5rTWFwcGVyOwogICAgcHJpdmF0ZSBmaW5hbCBNYXJrZG93bkNodW5rZXIgY2h1bmtlcjsKICAgIHByaXZhdGUgZmluYWwgRW1iZWRkaW5nQ2xpZW50IGVtYmVkZGluZ0NsaWVudDsKICAgIHByaXZhdGUgZmluYWwgVmVjdG9yU3RvcmUgdmVjdG9yU3RvcmU7CiAgICBwcml2YXRlIGZpbmFsIEluZGV4VGFza1NpbmsgdGFza1Npbms7CgogICAgcHVibGljIEluZGV4aW5nU2VydmljZUltcGwoSW5kZXhSZXNvdXJjZVJlcG9zaXRvcnkgcmVwb3NpdG9yeSwgRG9jdW1lbnRDaHVua01hcHBlciBjaHVua01hcHBlciwKICAgICAgICBNYXJrZG93bkNodW5rZXIgY2h1bmtlciwgRW1iZWRkaW5nQ2xpZW50IGVtYmVkZGluZ0NsaWVudCwgQExhenkgVmVjdG9yU3RvcmUgdmVjdG9yU3RvcmUsCiAgICAgICAgSW5kZXhUYXNrU2luayB0YXNrU2luaykgewogICAgICAgIHRoaXMucmVwb3NpdG9yeSA9IHJlcG9zaXRvcnk7CiAgICAgICAgdGhpcy5jaHVua01hcHBlciA9IGNodW5rTWFwcGVyOwogICAgICAgIHRoaXMuY2h1bmtlciA9IGNodW5rZXI7CiAgICAgICAgdGhpcy5lbWJlZGRpbmdDbGllbnQgPSBlbWJlZGRpbmdDbGllbnQ7CiAgICAgICAgdGhpcy52ZWN0b3JTdG9yZSA9IHZlY3RvclN0b3JlOwogICAgICAgIHRoaXMudGFza1NpbmsgPSB0YXNrU2luazsKICAgIH0KCiAgICBAT3ZlcnJpZGUKICAgIHB1YmxpYyB2b2lkIHNjaGVkdWxlKFJlc291cmNlVHlwZSB0eXBlLCBsb25nIHJlc291cmNlSWQpIHsKICAgICAgICBsb25nIHVzZXJJZCA9IFVzZXJDb250ZXh0LnJlcXVpcmUoKTsKICAgICAgICB0YXNrU2luay5zdWJtaXQoKCkgLT4gaW5kZXhOb3codHlwZSwgcmVzb3VyY2VJZCwgdXNlcklkKSk7CiAgICB9CgogICAgQE92ZXJyaWRlCiAgICBwdWJsaWMgdm9pZCBpbmRleE5vdyhSZXNvdXJjZVR5cGUgdHlwZSwgbG9uZyByZXNvdXJjZUlkLCBsb25nIHVzZXJJZCkgewogICAgICAgIEluZGV4UmVzb3VyY2UgcmVzb3VyY2UgPSByZXBvc2l0b3J5LmxvYWQodHlwZSwgcmVzb3VyY2VJZCwgdXNlcklkKTsKICAgICAgICBpZiAocmVzb3VyY2UgPT0gbnVsbCB8fCBJTkRFWEVELmVxdWFscyhyZXNvdXJjZS5pbmRleFN0YXR1cygpKSkgewogICAgICAgICAgICByZXR1cm47CiAgICAgICAgfQogICAgICAgIHRyeSB7CiAgICAgICAgICAgIExpc3Q8Q2h1bms+IGNodW5rcyA9IGNodW5rZXIuY2h1bmsocmVzb3VyY2UuY29udGVudCgpKTsKICAgICAgICAgICAgTGlzdDxmbG9hdFtdPiB2ZWN0b3JzID0gY2h1bmtzLmlzRW1wdHkoKSA/IExpc3Qub2YoKSA6IGVtYmVkZGluZ0NsaWVudC5lbWJlZChjaHVua3Muc3RyZWFtKCkubWFwKENodW5rOjp0ZXh0KS50b0xpc3QoKSk7CgogICAgICAgICAgICAvLyDlhYjliKDlkI7mj5LvvIzkv53or4HlvZPliY3niYjmnKzliIfniYfllK/kuIDvvJvmj5LlhaXlkI7mi7/lm57oh6rlop7kuLvplK7kvZzkuLrlkJHph4/kuLvplK4KICAgICAgICAgICAgY2h1bmtNYXBwZXIuZGVsZXRlKFdyYXBwZXJzLjxEb2N1bWVudENodW5rPmxhbWJkYVF1ZXJ5KCkKICAgICAgICAgICAgICAgIC5lcShEb2N1bWVudENodW5rOjpnZXRSZXNvdXJjZVR5cGUsIHR5cGUubmFtZSgpKQogICAgICAgICAgICAgICAgLmVxKERvY3VtZW50Q2h1bms6OmdldFJlc291cmNlSWQsIHJlc291cmNlSWQpKTsKICAgICAgICAgICAgTGlzdDxWZWN0b3JSZWNvcmQ+IHJlY29yZHMgPSBuZXcgQXJyYXlMaXN0PD4oY2h1bmtzLnNpemUoKSk7CiAgICAgICAgICAgIGZvciAoaW50IGkgPSAwOyBpIDwgY2h1bmtzLnNpemUoKTsgaSsrKSB7CiAgICAgICAgICAgICAgICBDaHVuayBjaHVuayA9IGNodW5rcy5nZXQoaSk7CiAgICAgICAgICAgICAgICBEb2N1bWVudENodW5rIGVudGl0eSA9IG5ldyBEb2N1bWVudENodW5rKCk7CiAgICAgICAgICAgICAgICBlbnRpdHkuc2V0VXNlcklkKHVzZXJJZCk7CiAgICAgICAgICAgICAgICBlbnRpdHkuc2V0UmVzb3VyY2VUeXBlKHR5cGUubmFtZSgpKTsKICAgICAgICAgICAgICAgIGVudGl0eS5zZXRSZXNvdXJjZUlkKHJlc291cmNlSWQpOwogICAgICAgICAgICAgICAgZW50aXR5LnNldENvbnRlbnRWZXJzaW9uKHJlc291cmNlLmNvbnRlbnRWZXJzaW9uKCkpOwogICAgICAgICAgICAgICAgZW50aXR5LnNldENodW5rSW5kZXgoY2h1bmsuaW5kZXgoKSk7CiAgICAgICAgICAgICAgICBlbnRpdHkuc2V0Q29udGVudChjaHVuay50ZXh0KCkpOwogICAgICAgICAgICAgICAgZW50aXR5LnNldFBvc2l0aW9uU3RhcnQoY2h1bmsuc3RhcnQoKSk7CiAgICAgICAgICAgICAgICBlbnRpdHkuc2V0UG9zaXRpb25FbmQoY2h1bmsuZW5kKCkpOwogICAgICAgICAgICAgICAgZW50aXR5LnNldENvbnRlbnRIYXNoKHNoYTI1NihjaHVuay50ZXh0KCkpKTsKICAgICAgICAgICAgICAgIGNodW5rTWFwcGVyLmluc2VydChlbnRpdHkpOwogICAgICAgICAgICAgICAgcmVjb3Jkcy5hZGQobmV3IFZlY3RvclJlY29yZCh1c2VySWQsIHR5cGUsIHJlc291cmNlSWQsIGVudGl0eS5nZXRJZCgpLCBjaHVuay5pbmRleCgpLAogICAgICAgICAgICAgICAgICAgIHJlc291cmNlLmNvbnRlbnRWZXJzaW9uKCksIGNodW5rLnRleHQoKSwgdmVjdG9ycy5nZXQoaSkpKTsKICAgICAgICAgICAgfQoKICAgICAgICAgICAgaWYgKHJlY29yZHMuaXNFbXB0eSgpKSB7CiAgICAgICAgICAgICAgICB2ZWN0b3JTdG9yZS5kZWxldGUodHlwZSwgcmVzb3VyY2VJZCk7CiAgICAgICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgICAgICB2ZWN0b3JTdG9yZS5yZXBsYWNlKHR5cGUsIHJlc291cmNlSWQsIHJlY29yZHMpOwogICAgICAgICAgICB9CiAgICAgICAgICAgIHJlcG9zaXRvcnkubWFya0luZGV4ZWQodHlwZSwgcmVzb3VyY2VJZCwgcmVzb3VyY2UuY29udGVudFZlcnNpb24oKSk7CiAgICAgICAgfSBjYXRjaCAoRXhjZXB0aW9uIGV4Y2VwdGlvbikgewogICAgICAgICAgICBTdHJpbmcgcmVhc29uID0gZXhjZXB0aW9uIGluc3RhbmNlb2YgSW5kZXhpbmdFeGNlcHRpb24KICAgICAgICAgICAgICAgID8gZXhjZXB0aW9uLmdldE1lc3NhZ2UoKSA6ICLntKLlvJXlpLHotKU6ICIgKyBleGNlcHRpb24uZ2V0TWVzc2FnZSgpOwogICAgICAgICAgICAvLyDlrozmlbTljp/lm6DvvIjlkKvkuIrmuLjlk43lupTjgIHloIbmoIjvvInlj6rokL3mnI3liqHml6Xlv5fvvIznlYzpnaLkuI3lsZXnpLoKICAgICAgICAgICAgbG9nLmVycm9yKCLotYTmlpnntKLlvJXlpLHotKUgdHlwZT17fSBpZD17fSB2ZXJzaW9uPXt9OiB7fSIsIHR5cGUsIHJlc291cmNlSWQsCiAgICAgICAgICAgICAgICByZXNvdXJjZS5jb250ZW50VmVyc2lvbigpLCByZWFzb24sIGV4Y2VwdGlvbik7CiAgICAgICAgICAgIHJlcG9zaXRvcnkubWFya0ZhaWxlZCh0eXBlLCByZXNvdXJjZUlkLCByZXNvdXJjZS5jb250ZW50VmVyc2lvbigpLCBHRU5FUklDX0ZBSUxVUkVfUkVBU09OKTsKICAgICAgICB9CiAgICB9CgogICAgQE92ZXJyaWRlCiAgICBwdWJsaWMgdm9pZCBkZWxldGVSZXNvdXJjZShSZXNvdXJjZVR5cGUgdHlwZSwgbG9uZyByZXNvdXJjZUlkKSB7CiAgICAgICAgdHJ5IHsKICAgICAgICAgICAgY2h1bmtNYXBwZXIuZGVsZXRlKFdyYXBwZXJzLjxEb2N1bWVudENodW5rPmxhbWJkYVF1ZXJ5KCkKICAgICAgICAgICAgICAgIC5lcShEb2N1bWVudENodW5rOjpnZXRSZXNvdXJjZVR5cGUsIHR5cGUubmFtZSgpKQogICAgICAgICAgICAgICAgLmVxKERvY3VtZW50Q2h1bms6OmdldFJlc291cmNlSWQsIHJlc291cmNlSWQpKTsKICAgICAgICB9IGNhdGNoIChFeGNlcHRpb24gZXhjZXB0aW9uKSB7CiAgICAgICAgICAgIGxvZy53YXJuKCLliKDpmaTliIfniYflpLHotKUgdHlwZT17fSBpZD17fToge30iLCB0eXBlLCByZXNvdXJjZUlkLCBleGNlcHRpb24uZ2V0TWVzc2FnZSgpKTsKICAgICAgICB9CiAgICAgICAgdHJ5IHsKICAgICAgICAgICAgdmVjdG9yU3RvcmUuZGVsZXRlKHR5cGUsIHJlc291cmNlSWQpOwogICAgICAgIH0gY2F0Y2ggKEV4Y2VwdGlvbiBleGNlcHRpb24pIHsKICAgICAgICAgICAgbG9nLndhcm4oIuWIoOmZpOWQkemHj+Wksei0pSB0eXBlPXt9IGlkPXt9OiB7fSIsIHR5cGUsIHJlc291cmNlSWQsIGV4Y2VwdGlvbi5nZXRNZXNzYWdlKCkpOwogICAgICAgIH0KICAgIH0KCiAgICBAT3ZlcnJpZGUKICAgIHB1YmxpYyB2b2lkIHJlaW5kZXgoUmVzb3VyY2VUeXBlIHR5cGUsIGxvbmcgcmVzb3VyY2VJZCkgewogICAgICAgIHJlcG9zaXRvcnkubWFya1BlbmRpbmcodHlwZSwgcmVzb3VyY2VJZCk7CiAgICAgICAgc2NoZWR1bGUodHlwZSwgcmVzb3VyY2VJZCk7CiAgICB9CgogICAgcHJpdmF0ZSBTdHJpbmcgc2hhMjU2KFN0cmluZyB0ZXh0KSB7CiAgICAgICAgdHJ5IHsKICAgICAgICAgICAgTWVzc2FnZURpZ2VzdCBkaWdlc3QgPSBNZXNzYWdlRGlnZXN0LmdldEluc3RhbmNlKCJTSEEtMjU2Iik7CiAgICAgICAgICAgIGJ5dGVbXSBoYXNoID0gZGlnZXN0LmRpZ2VzdCh0ZXh0LmdldEJ5dGVzKFN0YW5kYXJkQ2hhcnNldHMuVVRGXzgpKTsKICAgICAgICAgICAgU3RyaW5nQnVpbGRlciBidWlsZGVyID0gbmV3IFN0cmluZ0J1aWxkZXIoaGFzaC5sZW5ndGggKiAyKTsKICAgICAgICAgICAgZm9yIChieXRlIGIgOiBoYXNoKSB7CiAgICAgICAgICAgICAgICBidWlsZGVyLmFwcGVuZChTdHJpbmcuZm9ybWF0KCIlMDJ4IiwgYiAmIDB4ZmYpKTsKICAgICAgICAgICAgfQogICAgICAgICAgICByZXR1cm4gYnVpbGRlci50b1N0cmluZygpOwogICAgICAgIH0gY2F0Y2ggKE5vU3VjaEFsZ29yaXRobUV4Y2VwdGlvbiBleGNlcHRpb24pIHsKICAgICAgICAgICAgdGhyb3cgbmV3IElsbGVnYWxTdGF0ZUV4Y2VwdGlvbigiU0hBLTI1NiDkuI3lj6/nlKgiLCBleGNlcHRpb24pOwogICAgICAgIH0KICAgIH0KfQo=
+package com.aireview.index;
+
+import com.aireview.entity.DocumentChunk;
+import com.aireview.mapper.DocumentChunkMapper;
+import com.aireview.util.UserContext;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.context.annotation.Lazy;
+import org.springframework.stereotype.Service;
+
+/**
+ * 索引流水线：读取资料当前内容与版本 → 清洗切片 → 持久化切片 → 批量嵌入 →
+ * 整体替换向量 → 标记已索引；任一步失败则标记 FAILED 并记录原因，重试幂等。
+ */
+@Service
+public class IndexingServiceImpl implements IndexingService {
+    private static final Logger log = LoggerFactory.getLogger(IndexingServiceImpl.class);
+    private static final String INDEXED = "INDEXED";
+    /** 失败详情只写日志，库里只留通用提示，避免上游报错文案泄露到界面或备份。 */
+    private static final String GENERIC_FAILURE_REASON = "索引失败，详情见服务日志";
+
+    private final IndexResourceRepository repository;
+    private final DocumentChunkMapper chunkMapper;
+    private final MarkdownChunker chunker;
+    private final EmbeddingClient embeddingClient;
+    private final VectorStore vectorStore;
+    private final IndexTaskSink taskSink;
+
+    public IndexingServiceImpl(IndexResourceRepository repository, DocumentChunkMapper chunkMapper,
+        MarkdownChunker chunker, EmbeddingClient embeddingClient, @Lazy VectorStore vectorStore,
+        IndexTaskSink taskSink) {
+        this.repository = repository;
+        this.chunkMapper = chunkMapper;
+        this.chunker = chunker;
+        this.embeddingClient = embeddingClient;
+        this.vectorStore = vectorStore;
+        this.taskSink = taskSink;
+    }
+
+    @Override
+    public void schedule(ResourceType type, long resourceId) {
+        long userId = UserContext.require();
+        taskSink.submit(() -> indexNow(type, resourceId, userId));
+    }
+
+    @Override
+    public void indexNow(ResourceType type, long resourceId, long userId) {
+        IndexResource resource = repository.load(type, resourceId, userId);
+        if (resource == null || INDEXED.equals(resource.indexStatus())) {
+            return;
+        }
+        try {
+            List<Chunk> chunks = chunker.chunk(resource.content());
+            List<float[]> vectors = chunks.isEmpty() ? List.of() : embeddingClient.embed(chunks.stream().map(Chunk::text).toList());
+
+            // 先删后插，保证当前版本切片唯一；插入后拿回自增主键作为向量主键
+            chunkMapper.delete(Wrappers.<DocumentChunk>lambdaQuery()
+                .eq(DocumentChunk::getResourceType, type.name())
+                .eq(DocumentChunk::getResourceId, resourceId));
+            List<VectorRecord> records = new ArrayList<>(chunks.size());
+            for (int i = 0; i < chunks.size(); i++) {
+                Chunk chunk = chunks.get(i);
+                DocumentChunk entity = new DocumentChunk();
+                entity.setUserId(userId);
+                entity.setResourceType(type.name());
+                entity.setResourceId(resourceId);
+                entity.setContentVersion(resource.contentVersion());
+                entity.setChunkIndex(chunk.index());
+                entity.setContent(chunk.text());
+                entity.setPositionStart(chunk.start());
+                entity.setPositionEnd(chunk.end());
+                entity.setContentHash(sha256(chunk.text()));
+                chunkMapper.insert(entity);
+                records.add(new VectorRecord(userId, type, resourceId, entity.getId(), chunk.index(),
+                    resource.contentVersion(), chunk.text(), vectors.get(i)));
+            }
+
+            if (records.isEmpty()) {
+                vectorStore.delete(type, resourceId);
+            } else {
+                vectorStore.replace(type, resourceId, records);
+            }
+            repository.markIndexed(type, resourceId, resource.contentVersion());
+        } catch (Exception exception) {
+            String reason = exception instanceof IndexingException
+                ? exception.getMessage() : "索引失败: " + exception.getMessage();
+            // 完整原因（含上游响应、堆栈）只落服务日志，界面不展示
+            log.error("资料索引失败 type={} id={} version={}: {}", type, resourceId,
+                resource.contentVersion(), reason, exception);
+            repository.markFailed(type, resourceId, resource.contentVersion(), GENERIC_FAILURE_REASON);
+        }
+    }
+
+    @Override
+    public void deleteResource(ResourceType type, long resourceId) {
+        try {
+            chunkMapper.delete(Wrappers.<DocumentChunk>lambdaQuery()
+                .eq(DocumentChunk::getResourceType, type.name())
+                .eq(DocumentChunk::getResourceId, resourceId));
+        } catch (Exception exception) {
+            log.warn("删除切片失败 type={} id={}: {}", type, resourceId, exception.getMessage());
+        }
+        try {
+            vectorStore.delete(type, resourceId);
+        } catch (Exception exception) {
+            log.warn("删除向量失败 type={} id={}: {}", type, resourceId, exception.getMessage());
+        }
+    }
+
+    @Override
+    public void reindex(ResourceType type, long resourceId) {
+        repository.markPending(type, resourceId);
+        schedule(type, resourceId);
+    }
+
+    private String sha256(String text) {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            byte[] hash = digest.digest(text.getBytes(StandardCharsets.UTF_8));
+            StringBuilder builder = new StringBuilder(hash.length * 2);
+            for (byte b : hash) {
+                builder.append(String.format("%02x", b & 0xff));
+            }
+            return builder.toString();
+        } catch (NoSuchAlgorithmException exception) {
+            throw new IllegalStateException("SHA-256 不可用", exception);
+        }
+    }
+}

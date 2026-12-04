@@ -1,1 +1,20 @@
-cGFja2FnZSBjb20uYWlyZXZpZXcuZHRvOwoKaW1wb3J0IGphdmEudGltZS5Mb2NhbERhdGVUaW1lOwoKLyoqIOWIl+ihqOmhue+8jOS4jeWQq+ato+aWh++8jOmBv+WFjeS4gOmhteaLieWbnuWkp+mHjyBNYXJrZG93buOAgiAqLwpwdWJsaWMgcmVjb3JkIE5vdGVTdW1tYXJ5Vk8oCiAgICBMb25nIGlkLAogICAgU3RyaW5nIHRpdGxlLAogICAgQm9vbGVhbiBpc1Bpbm5lZCwKICAgIEJvb2xlYW4gaXNBcmNoaXZlZCwKICAgIFN0cmluZyBpbmRleFN0YXR1cywKICAgIFN0cmluZyBpbmRleEVycm9yLAogICAgTG9jYWxEYXRlVGltZSBjcmVhdGVkQXQsCiAgICBMb2NhbERhdGVUaW1lIHVwZGF0ZWRBdAopIHsKfQo=
+package com.aireview.dto;
+
+import java.time.LocalDateTime;
+
+/**
+ * 列表项，不含正文，避免一页拉回大量 Markdown。
+ * {@code highlight} 仅在关键词搜索命中时携带匹配片段（已转义，仅含 {@code <mark>} 标签），普通列表为 null。
+ */
+public record NoteSummaryVO(
+    Long id,
+    String title,
+    Boolean isPinned,
+    Boolean isArchived,
+    String indexStatus,
+    String indexError,
+    LocalDateTime createdAt,
+    LocalDateTime updatedAt,
+    String highlight
+) {
+}

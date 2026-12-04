@@ -1,1 +1,18 @@
-cGFja2FnZSBjb20uYWlyZXZpZXcuZHRvOwoKLyoqCiAqIOaooeWei+i/numAmuaAp+a1i+ivlee7k+aenOOAgua1i+ivleWksei0peaXtuS4jeaKm+W8guW4uO+8iOmBv+WFjeiQveWIsOWFqOWxgCA1MDDvvInvvIwKICog6ICM5piv5LulIHtAY29kZSBzdWNjZXNzPWZhbHNlfSDpmYTluKblj6/or7vljp/lm6Dov5Tlm57vvIzkvr/kuo7liY3nq6/nm7TmjqXlsZXnpLrjgIIKICovCnB1YmxpYyByZWNvcmQgTW9kZWxUZXN0Vk8oCiAgICBib29sZWFuIHN1Y2Nlc3MsCiAgICBTdHJpbmcgbWVzc2FnZSkgewoKICAgIHB1YmxpYyBzdGF0aWMgTW9kZWxUZXN0Vk8gb2soU3RyaW5nIG1lc3NhZ2UpIHsKICAgICAgICByZXR1cm4gbmV3IE1vZGVsVGVzdFZPKHRydWUsIG1lc3NhZ2UpOwogICAgfQoKICAgIHB1YmxpYyBzdGF0aWMgTW9kZWxUZXN0Vk8gZmFpbChTdHJpbmcgbWVzc2FnZSkgewogICAgICAgIHJldHVybiBuZXcgTW9kZWxUZXN0Vk8oZmFsc2UsIG1lc3NhZ2UpOwogICAgfQp9Cg==
+package com.aireview.dto;
+
+/**
+ * 模型连通性测试结果。测试失败时不抛异常（避免落到全局 500），
+ * 而是以 {@code success=false} 附带可读原因返回，便于前端直接展示。
+ */
+public record ModelTestVO(
+    boolean success,
+    String message) {
+
+    public static ModelTestVO ok(String message) {
+        return new ModelTestVO(true, message);
+    }
+
+    public static ModelTestVO fail(String message) {
+        return new ModelTestVO(false, message);
+    }
+}

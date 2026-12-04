@@ -1,1 +1,102 @@
-cGFja2FnZSBjb20uYWlyZXZpZXcuaW5kZXg7CgppbXBvcnQgY29tLmZhc3RlcnhtbC5qYWNrc29uLmRhdGFiaW5kLkpzb25Ob2RlOwppbXBvcnQgY29tLmZhc3RlcnhtbC5qYWNrc29uLmRhdGFiaW5kLk9iamVjdE1hcHBlcjsKaW1wb3J0IGNvbS5mYXN0ZXJ4bWwuamFja3Nvbi5kYXRhYmluZC5ub2RlLkFycmF5Tm9kZTsKaW1wb3J0IGNvbS5mYXN0ZXJ4bWwuamFja3Nvbi5kYXRhYmluZC5ub2RlLk9iamVjdE5vZGU7CmltcG9ydCBqYXZhLnV0aWwuQXJyYXlMaXN0OwppbXBvcnQgamF2YS51dGlsLkxpc3Q7CmltcG9ydCBvcmcuc3ByaW5nZnJhbWV3b3JrLmh0dHAuSHR0cEhlYWRlcnM7CmltcG9ydCBvcmcuc3ByaW5nZnJhbWV3b3JrLmh0dHAuTWVkaWFUeXBlOwppbXBvcnQgb3JnLnNwcmluZ2ZyYW1ld29yay53ZWIuY2xpZW50LlJlc3RDbGllbnQ7CgovKioKICog6YCa55So5paH5pys5bWM5YWl5a6i5oi356uv77yM6YG15b6qIE9wZW5BSSDlhbzlrrkgZW1iZWRkaW5ncyDljY/orq7vvJoKICoge0Bjb2RlIFBPU1Qge2Jhc2VVcmx9L2VtYmVkZGluZ3N977yM6K+35rGC5L2TIHtAY29kZSB7bW9kZWwsIGlucHV0fX3vvIwKICog5ZON5bqUIHtAY29kZSBkYXRhW10uZW1iZWRkaW5nfeOAggogKgogKiA8cD7mqKHlnovjgIHlnLDlnYDkuI7lr4bpkqXlnYfnlLHphY3nva7ms6jlhaXvvIzkuI3lhpnmrbvku7vkvZXljoLllYbkuJPlsZ7ot6/lvoTjgILpgILphY3noYXln7rmtYHliqjjgIEKICogT3BlbkFJ44CB6YCa5LmJ55m+54K877yIT3BlbkFJIOWFvOWuueaooeW8j++8ieetieaPkOS+myBPcGVuQUkg5YW85a65IGVtYmVkZGluZ3Mg5o6l5Y+j55qE5Y6C5ZWG44CCCiAqIOazqOaEj++8mkRlZXBTZWVrIOS4jeaPkOS+myBlbWJlZGRpbmdzIOaOpeWPo++8jOW1jOWFpeaooeWei+mcgOWPpumFjeS4gOS4quaUr+aMgeivpeWNj+iurueahOS+m+W6lOWVhuOAggogKi8KcHVibGljIGNsYXNzIFFpYW53ZW5FbWJlZGRpbmdDbGllbnQgaW1wbGVtZW50cyBFbWJlZGRpbmdDbGllbnQgewogICAgcHJpdmF0ZSBzdGF0aWMgZmluYWwgU3RyaW5nIEVNQkVEX1BBVEggPSAiL2VtYmVkZGluZ3MiOwogICAgcHJpdmF0ZSBzdGF0aWMgZmluYWwgaW50IERFRkFVTFRfQkFUQ0hfU0laRSA9IDEwOwoKICAgIHByaXZhdGUgZmluYWwgUmVzdENsaWVudCByZXN0Q2xpZW50OwogICAgcHJpdmF0ZSBmaW5hbCBTdHJpbmcgYXBpS2V5OwogICAgcHJpdmF0ZSBmaW5hbCBTdHJpbmcgbW9kZWw7CiAgICBwcml2YXRlIGZpbmFsIE9iamVjdE1hcHBlciBvYmplY3RNYXBwZXI7CiAgICBwcml2YXRlIGZpbmFsIGludCBiYXRjaFNpemU7CgogICAgcHVibGljIFFpYW53ZW5FbWJlZGRpbmdDbGllbnQoU3RyaW5nIGJhc2VVcmwsIFN0cmluZyBhcGlLZXksIFN0cmluZyBtb2RlbCwgT2JqZWN0TWFwcGVyIG9iamVjdE1hcHBlcikgewogICAgICAgIHRoaXMoYmFzZVVybCwgYXBpS2V5LCBtb2RlbCwgb2JqZWN0TWFwcGVyLCBERUZBVUxUX0JBVENIX1NJWkUpOwogICAgfQoKICAgIHB1YmxpYyBRaWFud2VuRW1iZWRkaW5nQ2xpZW50KFN0cmluZyBiYXNlVXJsLCBTdHJpbmcgYXBpS2V5LCBTdHJpbmcgbW9kZWwsIE9iamVjdE1hcHBlciBvYmplY3RNYXBwZXIsCiAgICAgICAgaW50IGJhdGNoU2l6ZSkgewogICAgICAgIGlmIChiYXRjaFNpemUgPD0gMCkgewogICAgICAgICAgICB0aHJvdyBuZXcgSWxsZWdhbEFyZ3VtZW50RXhjZXB0aW9uKCJiYXRjaFNpemUg5b+F6aG75Li65q2j5pWwIik7CiAgICAgICAgfQogICAgICAgIHRoaXMucmVzdENsaWVudCA9IFJlc3RDbGllbnQuYnVpbGRlcigpLmJhc2VVcmwoYmFzZVVybCkuYnVpbGQoKTsKICAgICAgICB0aGlzLmFwaUtleSA9IGFwaUtleTsKICAgICAgICB0aGlzLm1vZGVsID0gbW9kZWw7CiAgICAgICAgdGhpcy5vYmplY3RNYXBwZXIgPSBvYmplY3RNYXBwZXI7CiAgICAgICAgdGhpcy5iYXRjaFNpemUgPSBiYXRjaFNpemU7CiAgICB9CgogICAgQE92ZXJyaWRlCiAgICBwdWJsaWMgTGlzdDxmbG9hdFtdPiBlbWJlZChMaXN0PFN0cmluZz4gdGV4dHMpIHsKICAgICAgICBpZiAodGV4dHMgPT0gbnVsbCB8fCB0ZXh0cy5pc0VtcHR5KCkpIHsKICAgICAgICAgICAgcmV0dXJuIExpc3Qub2YoKTsKICAgICAgICB9CiAgICAgICAgTGlzdDxmbG9hdFtdPiByZXN1bHQgPSBuZXcgQXJyYXlMaXN0PD4odGV4dHMuc2l6ZSgpKTsKICAgICAgICBmb3IgKGludCBmcm9tID0gMDsgZnJvbSA8IHRleHRzLnNpemUoKTsgZnJvbSArPSBiYXRjaFNpemUpIHsKICAgICAgICAgICAgaW50IHRvID0gTWF0aC5taW4oZnJvbSArIGJhdGNoU2l6ZSwgdGV4dHMuc2l6ZSgpKTsKICAgICAgICAgICAgcmVzdWx0LmFkZEFsbChlbWJlZEJhdGNoKHRleHRzLnN1Ykxpc3QoZnJvbSwgdG8pKSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXN1bHQ7CiAgICB9CgogICAgcHJpdmF0ZSBMaXN0PGZsb2F0W10+IGVtYmVkQmF0Y2goTGlzdDxTdHJpbmc+IHRleHRzKSB7CiAgICAgICAgT2JqZWN0Tm9kZSBib2R5ID0gb2JqZWN0TWFwcGVyLmNyZWF0ZU9iamVjdE5vZGUoKTsKICAgICAgICBib2R5LnB1dCgibW9kZWwiLCBtb2RlbCk7CiAgICAgICAgQXJyYXlOb2RlIGlucHV0ID0gYm9keS5wdXRBcnJheSgiaW5wdXQiKTsKICAgICAgICB0ZXh0cy5mb3JFYWNoKGlucHV0OjphZGQpOwoKICAgICAgICBKc29uTm9kZSByZXNwb25zZTsKICAgICAgICB0cnkgewogICAgICAgICAgICBTdHJpbmcgcmF3ID0gcmVzdENsaWVudC5wb3N0KCkKICAgICAgICAgICAgICAgIC51cmkoRU1CRURfUEFUSCkKICAgICAgICAgICAgICAgIC5oZWFkZXIoSHR0cEhlYWRlcnMuQVVUSE9SSVpBVElPTiwgIkJlYXJlciAiICsgYXBpS2V5KQogICAgICAgICAgICAgICAgLmNvbnRlbnRUeXBlKE1lZGlhVHlwZS5BUFBMSUNBVElPTl9KU09OKQogICAgICAgICAgICAgICAgLmJvZHkoYm9keS50b1N0cmluZygpKQogICAgICAgICAgICAgICAgLnJldHJpZXZlKCkKICAgICAgICAgICAgICAgIC5ib2R5KFN0cmluZy5jbGFzcyk7CiAgICAgICAgICAgIHJlc3BvbnNlID0gb2JqZWN0TWFwcGVyLnJlYWRUcmVlKHJhdyk7CiAgICAgICAgfSBjYXRjaCAoRXhjZXB0aW9uIGV4Y2VwdGlvbikgewogICAgICAgICAgICB0aHJvdyBuZXcgSW5kZXhpbmdFeGNlcHRpb24oIuW1jOWFpeaooeWei+iwg+eUqOWksei0pTogIiArIGV4Y2VwdGlvbi5nZXRNZXNzYWdlKCksIGV4Y2VwdGlvbik7CiAgICAgICAgfQoKICAgICAgICBKc29uTm9kZSBkYXRhID0gcmVzcG9uc2UucGF0aCgiZGF0YSIpOwogICAgICAgIGlmICghZGF0YS5pc0FycmF5KCkpIHsKICAgICAgICAgICAgdGhyb3cgbmV3IEluZGV4aW5nRXhjZXB0aW9uKCLltYzlhaXmqKHlnovlk43lupTnvLrlsJEgZGF0YSDmlbDnu4QiKTsKICAgICAgICB9CiAgICAgICAgTGlzdDxmbG9hdFtdPiByZXN1bHQgPSBuZXcgQXJyYXlMaXN0PD4odGV4dHMuc2l6ZSgpKTsKICAgICAgICBmb3IgKEpzb25Ob2RlIGl0ZW0gOiBkYXRhKSB7CiAgICAgICAgICAgIEpzb25Ob2RlIHZlYyA9IGl0ZW0ucGF0aCgiZW1iZWRkaW5nIik7CiAgICAgICAgICAgIGlmICghdmVjLmlzQXJyYXkoKSkgewogICAgICAgICAgICAgICAgdGhyb3cgbmV3IEluZGV4aW5nRXhjZXB0aW9uKCLltYzlhaXmqKHlnovlk43lupTnvLrlsJEgZGF0YVtdLmVtYmVkZGluZyIpOwogICAgICAgICAgICB9CiAgICAgICAgICAgIGZsb2F0W10gdmVjdG9yID0gbmV3IGZsb2F0W3ZlYy5zaXplKCldOwogICAgICAgICAgICBmb3IgKGludCBpID0gMDsgaSA8IHZlYy5zaXplKCk7IGkrKykgewogICAgICAgICAgICAgICAgdmVjdG9yW2ldID0gKGZsb2F0KSB2ZWMuZ2V0KGkpLmFzRG91YmxlKCk7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgcmVzdWx0LmFkZCh2ZWN0b3IpOwogICAgICAgIH0KICAgICAgICBpZiAocmVzdWx0LnNpemUoKSAhPSB0ZXh0cy5zaXplKCkpIHsKICAgICAgICAgICAgdGhyb3cgbmV3IEluZGV4aW5nRXhjZXB0aW9uKCLltYzlhaXmqKHlnovov5Tlm57lkJHph4/mnaHmlbDkuI7ovpPlhaXkuI3kuIDoh7QiKTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlc3VsdDsKICAgIH0KfQo=
+package com.aireview.index;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import java.util.ArrayList;
+import java.util.List;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.web.client.RestClient;
+
+/**
+ * 通用文本嵌入客户端，遵循 OpenAI 兼容 embeddings 协议：
+ * {@code POST {baseUrl}/embeddings}，请求体 {@code {model, input}}，
+ * 响应 {@code data[].embedding}。
+ *
+ * <p>模型、地址与密钥均由配置注入，不写死任何厂商专属路径。适配硅基流动、
+ * OpenAI、通义百炼（OpenAI 兼容模式）等提供 OpenAI 兼容 embeddings 接口的厂商。
+ * 注意：DeepSeek 不提供 embeddings 接口，嵌入模型需另配一个支持该协议的供应商。
+ */
+public class QianwenEmbeddingClient implements EmbeddingClient {
+    private static final String EMBED_PATH = "/embeddings";
+    private static final int DEFAULT_BATCH_SIZE = 10;
+
+    private final RestClient restClient;
+    private final String apiKey;
+    private final String model;
+    private final ObjectMapper objectMapper;
+    private final int batchSize;
+
+    public QianwenEmbeddingClient(String baseUrl, String apiKey, String model, ObjectMapper objectMapper) {
+        this(baseUrl, apiKey, model, objectMapper, DEFAULT_BATCH_SIZE);
+    }
+
+    public QianwenEmbeddingClient(String baseUrl, String apiKey, String model, ObjectMapper objectMapper,
+        int batchSize) {
+        if (batchSize <= 0) {
+            throw new IllegalArgumentException("batchSize 必须为正数");
+        }
+        this.restClient = RestClient.builder().baseUrl(baseUrl).build();
+        this.apiKey = apiKey;
+        this.model = model;
+        this.objectMapper = objectMapper;
+        this.batchSize = batchSize;
+    }
+
+    @Override
+    public List<float[]> embed(List<String> texts) {
+        if (texts == null || texts.isEmpty()) {
+            return List.of();
+        }
+        List<float[]> result = new ArrayList<>(texts.size());
+        for (int from = 0; from < texts.size(); from += batchSize) {
+            int to = Math.min(from + batchSize, texts.size());
+            result.addAll(embedBatch(texts.subList(from, to)));
+        }
+        return result;
+    }
+
+    private List<float[]> embedBatch(List<String> texts) {
+        ObjectNode body = objectMapper.createObjectNode();
+        body.put("model", model);
+        ArrayNode input = body.putArray("input");
+        texts.forEach(input::add);
+
+        JsonNode response;
+        try {
+            String raw = restClient.post()
+                .uri(EMBED_PATH)
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(body.toString())
+                .retrieve()
+                .body(String.class);
+            response = objectMapper.readTree(raw);
+        } catch (Exception exception) {
+            throw new IndexingException("嵌入模型调用失败: " + exception.getMessage(), exception);
+        }
+
+        JsonNode data = response.path("data");
+        if (!data.isArray()) {
+            throw new IndexingException("嵌入模型响应缺少 data 数组");
+        }
+        List<float[]> result = new ArrayList<>(texts.size());
+        for (JsonNode item : data) {
+            JsonNode vec = item.path("embedding");
+            if (!vec.isArray()) {
+                throw new IndexingException("嵌入模型响应缺少 data[].embedding");
+            }
+            float[] vector = new float[vec.size()];
+            for (int i = 0; i < vec.size(); i++) {
+                vector[i] = (float) vec.get(i).asDouble();
+            }
+            result.add(vector);
+        }
+        if (result.size() != texts.size()) {
+            throw new IndexingException("嵌入模型返回向量条数与输入不一致");
+        }
+        return result;
+    }
+}

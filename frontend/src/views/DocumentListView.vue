@@ -1,1 +1,123 @@
-PHNjcmlwdCBzZXR1cCBsYW5nPSJ0cyI+CmltcG9ydCB7IG9uTW91bnRlZCwgcmVmIH0gZnJvbSAndnVlJwppbXBvcnQgeyBkb2N1bWVudEFwaSB9IGZyb20gJy4uL2FwaS9kb2N1bWVudCcKaW1wb3J0IHR5cGUgeyBEb2N1bWVudCwgRG9jdW1lbnRTdW1tYXJ5IH0gZnJvbSAnLi4vdHlwZXMvZG9jdW1lbnQnCgpjb25zdCBkb2N1bWVudHMgPSByZWY8RG9jdW1lbnRTdW1tYXJ5W10+KFtdKQpjb25zdCBzZWxlY3RlZCA9IHJlZjxEb2N1bWVudCB8IG51bGw+KG51bGwpCmNvbnN0IGVycm9yID0gcmVmKCcnKQpjb25zdCBsb2FkaW5nID0gcmVmKGZhbHNlKQpjb25zdCBpbnB1dCA9IHJlZjxIVE1MSW5wdXRFbGVtZW50IHwgbnVsbD4obnVsbCkKCmFzeW5jIGZ1bmN0aW9uIGxvYWQoKTogUHJvbWlzZTx2b2lkPiB7CiAgbG9hZGluZy52YWx1ZSA9IHRydWUKICBlcnJvci52YWx1ZSA9ICcnCiAgdHJ5IHsKICAgIGRvY3VtZW50cy52YWx1ZSA9IChhd2FpdCBkb2N1bWVudEFwaS5saXN0KCkpLnJlY29yZHMKICB9IGNhdGNoIChjYXVnaHQpIHsKICAgIGVycm9yLnZhbHVlID0gY2F1Z2h0IGluc3RhbmNlb2YgRXJyb3IgPyBjYXVnaHQubWVzc2FnZSA6ICfmlofku7bliqDovb3lpLHotKUnCiAgfSBmaW5hbGx5IHsKICAgIGxvYWRpbmcudmFsdWUgPSBmYWxzZQogIH0KfQoKYXN5bmMgZnVuY3Rpb24gdXBsb2FkKGV2ZW50OiBFdmVudCk6IFByb21pc2U8dm9pZD4gewogIGNvbnN0IGZpbGUgPSAoZXZlbnQudGFyZ2V0IGFzIEhUTUxJbnB1dEVsZW1lbnQpLmZpbGVzPy5bMF0KICBpZiAoIWZpbGUpIHJldHVybgogIGVycm9yLnZhbHVlID0gJycKICB0cnkgewogICAgYXdhaXQgZG9jdW1lbnRBcGkudXBsb2FkKGZpbGUpCiAgICBhd2FpdCBsb2FkKCkKICB9IGNhdGNoIChjYXVnaHQpIHsKICAgIGVycm9yLnZhbHVlID0gY2F1Z2h0IGluc3RhbmNlb2YgRXJyb3IgPyBjYXVnaHQubWVzc2FnZSA6ICfmlofku7bkuIrkvKDlpLHotKUnCiAgfSBmaW5hbGx5IHsKICAgIGlmIChpbnB1dC52YWx1ZSkgaW5wdXQudmFsdWUudmFsdWUgPSAnJwogIH0KfQoKYXN5bmMgZnVuY3Rpb24gb3BlbkRvY3VtZW50KGRvY3VtZW50OiBEb2N1bWVudFN1bW1hcnkpOiBQcm9taXNlPHZvaWQ+IHsKICB0cnkgewogICAgc2VsZWN0ZWQudmFsdWUgPSBhd2FpdCBkb2N1bWVudEFwaS5kZXRhaWwoZG9jdW1lbnQuaWQpCiAgfSBjYXRjaCAoY2F1Z2h0KSB7CiAgICBlcnJvci52YWx1ZSA9IGNhdWdodCBpbnN0YW5jZW9mIEVycm9yID8gY2F1Z2h0Lm1lc3NhZ2UgOiAn5paH5Lu26K+75Y+W5aSx6LSlJwogIH0KfQoKYXN5bmMgZnVuY3Rpb24gcmVtb3ZlKGRvY3VtZW50OiBEb2N1bWVudFN1bW1hcnkpOiBQcm9taXNlPHZvaWQ+IHsKICBpZiAoIXdpbmRvdy5jb25maXJtKGDliKDpmaTigJwke2RvY3VtZW50LmZpbGVOYW1lfeKAne+8n2ApKSByZXR1cm4KICB0cnkgewogICAgYXdhaXQgZG9jdW1lbnRBcGkucmVtb3ZlKGRvY3VtZW50LmlkKQogICAgaWYgKHNlbGVjdGVkLnZhbHVlPy5pZCA9PT0gZG9jdW1lbnQuaWQpIHNlbGVjdGVkLnZhbHVlID0gbnVsbAogICAgYXdhaXQgbG9hZCgpCiAgfSBjYXRjaCAoY2F1Z2h0KSB7CiAgICBlcnJvci52YWx1ZSA9IGNhdWdodCBpbnN0YW5jZW9mIEVycm9yID8gY2F1Z2h0Lm1lc3NhZ2UgOiAn5paH5Lu25Yig6Zmk5aSx6LSlJwogIH0KfQoKYXN5bmMgZnVuY3Rpb24gcmVpbmRleChkb2N1bWVudDogRG9jdW1lbnRTdW1tYXJ5KTogUHJvbWlzZTx2b2lkPiB7CiAgZXJyb3IudmFsdWUgPSAnJwogIHRyeSB7CiAgICBhd2FpdCBkb2N1bWVudEFwaS5yZWluZGV4KGRvY3VtZW50LmlkKQogICAgYXdhaXQgbG9hZCgpCiAgfSBjYXRjaCAoY2F1Z2h0KSB7CiAgICBlcnJvci52YWx1ZSA9IGNhdWdodCBpbnN0YW5jZW9mIEVycm9yID8gY2F1Z2h0Lm1lc3NhZ2UgOiAn6YeN6K+V57Si5byV5aSx6LSlJwogIH0KfQoKZnVuY3Rpb24gZm9ybWF0U2l6ZShzaXplOiBudW1iZXIpOiBzdHJpbmcgewogIHJldHVybiBzaXplIDwgMTAyNCA/IGAke3NpemV9IEJgIDogYCR7KHNpemUgLyAxMDI0KS50b0ZpeGVkKDEpfSBLQmAKfQoKb25Nb3VudGVkKGxvYWQpCjwvc2NyaXB0PgoKPHRlbXBsYXRlPgogIDxzZWN0aW9uIGNsYXNzPSJwYWdlIj4KICAgIDxoZWFkZXIgY2xhc3M9ImhlYWQiPgogICAgICA8ZGl2PgogICAgICAgIDxoMT5NYXJrZG93biDmlofku7Y8L2gxPgogICAgICAgIDxwIGNsYXNzPSJtdXRlZCI+5LiK5Lyg5bm2566h55CG5Y+v55So5LqO5ZCO57ut55+l6K+G5bqT57Si5byV55qEIE1hcmtkb3duIOi1hOaWmeOAgjwvcD4KICAgICAgPC9kaXY+CiAgICAgIDxsYWJlbCBjbGFzcz0iYnRuIGJ0bi1wcmltYXJ5IHVwbG9hZCI+CiAgICAgICAg5LiK5LygIC5tZAogICAgICAgIDxpbnB1dCByZWY9ImlucHV0IiB0eXBlPSJmaWxlIiBhY2NlcHQ9Ii5tZCx0ZXh0L21hcmtkb3duIiBAY2hhbmdlPSJ1cGxvYWQiIC8+CiAgICAgIDwvbGFiZWw+CiAgICA8L2hlYWRlcj4KICAgIDxwIHYtaWY9ImVycm9yICE9PSAnJyIgY2xhc3M9ImZvcm0tZXJyb3IiPnt7IGVycm9yIH19PC9wPgogICAgPHAgdi1pZj0ibG9hZGluZyIgY2xhc3M9Im11dGVkIj7liqDovb3kuK3igKY8L3A+CiAgICA8cCB2LWVsc2UtaWY9ImRvY3VtZW50cy5sZW5ndGggPT09IDAiIGNsYXNzPSJtdXRlZCBlbXB0eSI+6L+Y5rKh5pyJ5LiK5LygIE1hcmtkb3duIOaWh+S7tuOAgjwvcD4KICAgIDxkaXYgdi1lbHNlIGNsYXNzPSJ3b3Jrc3BhY2UiPgogICAgICA8dWwgY2xhc3M9Imxpc3QiPgogICAgICAgIDxsaSB2LWZvcj0iZG9jdW1lbnQgaW4gZG9jdW1lbnRzIiA6a2V5PSJkb2N1bWVudC5pZCIgOmNsYXNzPSJbJ2l0ZW0gY2FyZC1ob3ZlcicsIHsgc2VsZWN0ZWQ6IHNlbGVjdGVkPy5pZCA9PT0gZG9jdW1lbnQuaWQgfV0iPgogICAgICAgICAgPGJ1dHRvbiBjbGFzcz0iZmlsZSIgdHlwZT0iYnV0dG9uIiBAY2xpY2s9Im9wZW5Eb2N1bWVudChkb2N1bWVudCkiPgogICAgICAgICAgICA8c3Ryb25nPnt7IGRvY3VtZW50LmZpbGVOYW1lIH19PC9zdHJvbmc+CiAgICAgICAgICAgIDxzcGFuPnt7IGZvcm1hdFNpemUoZG9jdW1lbnQuZmlsZVNpemUpIH19IMK3IHt7IGRvY3VtZW50LmluZGV4U3RhdHVzIH19PC9zcGFuPgogICAgICAgICAgPC9idXR0b24+CiAgICAgICAgICA8YnV0dG9uIHYtaWY9ImRvY3VtZW50LmluZGV4U3RhdHVzID09PSAnRkFJTEVEJyIgY2xhc3M9ImJ0biIgdHlwZT0iYnV0dG9uIiBAY2xpY2s9InJlaW5kZXgoZG9jdW1lbnQpIj4KICAgICAgICAgICAg6YeN6K+V57Si5byVCiAgICAgICAgICA8L2J1dHRvbj4KICAgICAgICAgIDxidXR0b24gY2xhc3M9ImJ0biBkYW5nZXIiIHR5cGU9ImJ1dHRvbiIgQGNsaWNrPSJyZW1vdmUoZG9jdW1lbnQpIj7liKDpmaQ8L2J1dHRvbj4KICAgICAgICA8L2xpPgogICAgICA8L3VsPgogICAgICA8YXJ0aWNsZSB2LWlmPSJzZWxlY3RlZCIgY2xhc3M9InByZXZpZXciPjxoMj57eyBzZWxlY3RlZC5maWxlTmFtZSB9fTwvaDI+PHByZT57eyBzZWxlY3RlZC5jb250ZW50IH19PC9wcmU+PC9hcnRpY2xlPgogICAgICA8cCB2LWVsc2UgY2xhc3M9Im11dGVkIHByZXZpZXctZW1wdHkiPumAieaLqeW3puS+p+aWh+S7tuafpeeci+WOn+aWh+OAgjwvcD4KICAgIDwvZGl2PgogIDwvc2VjdGlvbj4KPC90ZW1wbGF0ZT4KCjxzdHlsZSBzY29wZWQ+Ci5wYWdlIHsgbWF4LXdpZHRoOiAxMDAwcHg7IG1hcmdpbjogMCBhdXRvOyB9Ci5oZWFkIHsgZGlzcGxheTogZmxleDsganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuOyBhbGlnbi1pdGVtczogY2VudGVyOyBnYXA6IDIwcHg7IG1hcmdpbi1ib3R0b206IDIwcHg7IH0KaDEgeyBtYXJnaW46IDA7IGZvbnQtc2l6ZTogMjJweDsgfSBoMiB7IG1hcmdpbjogMCAwIDEycHg7IGZvbnQtc2l6ZTogMThweDsgfQoubXV0ZWQgeyBjb2xvcjogdmFyKC0tZmctbXV0ZWQpOyBtYXJnaW46IDRweCAwOyB9Ci51cGxvYWQgeyBwb3NpdGlvbjogcmVsYXRpdmU7IG92ZXJmbG93OiBoaWRkZW47IH0gLnVwbG9hZCBpbnB1dCB7IHBvc2l0aW9uOiBhYnNvbHV0ZTsgaW5zZXQ6IDA7IG9wYWNpdHk6IDA7IGN1cnNvcjogcG9pbnRlcjsgfQoud29ya3NwYWNlIHsgZGlzcGxheTogZ3JpZDsgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOiAzMjBweCAxZnI7IGdhcDogMTZweDsgbWluLWhlaWdodDogNDQwcHg7IH0KLmxpc3QgeyBsaXN0LXN0eWxlOiBub25lOyBwYWRkaW5nOiAwOyBtYXJnaW46IDA7IGRpc3BsYXk6IGZsZXg7IGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47IGdhcDogOHB4OyB9Ci5pdGVtIHsgZGlzcGxheTogZmxleDsgZ2FwOiA4cHg7IGFsaWduLWl0ZW1zOiBzdHJldGNoOyBwYWRkaW5nOiA4cHg7IGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWJvcmRlcik7IGJvcmRlci1yYWRpdXM6IHZhcigtLXJhZGl1cyk7IH0KLml0ZW0uc2VsZWN0ZWQgeyBib3JkZXItY29sb3I6IHZhcigtLWFjY2VudCk7IGJhY2tncm91bmQ6IHZhcigtLWJnLXNvZnQpOyB9Ci5maWxlIHN0cm9uZywgLmZpbGUgc3BhbiB7IGRpc3BsYXk6IGJsb2NrOyBvdmVyZmxvdzogaGlkZGVuOyB0ZXh0LW92ZXJmbG93OiBlbGxpcHNpczsgd2hpdGUtc3BhY2U6IG5vd3JhcDsgfQouZmlsZSBzcGFuIHsgY29sb3I6IHZhcigtLWZnLW11dGVkKTsgZm9udC1zaXplOiAxMnB4OyBtYXJnaW4tdG9wOiAycHg7IH0gLmRhbmdlciB7IGNvbG9yOiB2YXIoLS1kYW5nZXIpOyBwYWRkaW5nOiA0cHggOHB4OyB9Ci5wcmV2aWV3IHsgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tYm9yZGVyKTsgYm9yZGVyLXJhZGl1czogdmFyKC0tcmFkaXVzKTsgcGFkZGluZzogMThweDsgb3ZlcmZsb3c6IGF1dG87IGJhY2tncm91bmQ6IHZhcigtLWJnLXNvZnQpOyB9CnByZSB7IHdoaXRlLXNwYWNlOiBwcmUtd3JhcDsgZm9udDogaW5oZXJpdDsgbGluZS1oZWlnaHQ6IDEuNjsgbWFyZ2luOiAwOyB9IC5wcmV2aWV3LWVtcHR5LCAuZW1wdHkgeyBwYWRkaW5nOiA0OHB4IDA7IHRleHQtYWxpZ246IGNlbnRlcjsgfQpAbWVkaWEgKG1heC13aWR0aDogNzIwcHgpIHsgLndvcmtzcGFjZSB7IGdyaWQtdGVtcGxhdGUtY29sdW1uczogMWZyOyB9IC5oZWFkIHsgYWxpZ24taXRlbXM6IGZsZXgtc3RhcnQ7IGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47IH0gfQo8L3N0eWxlPgo=
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
+import { documentApi } from '../api/document'
+import type { Document, DocumentSummary } from '../types/document'
+
+const documents = ref<DocumentSummary[]>([])
+const selected = ref<Document | null>(null)
+const error = ref('')
+const loading = ref(false)
+const input = ref<HTMLInputElement | null>(null)
+
+async function load(): Promise<void> {
+  loading.value = true
+  error.value = ''
+  try {
+    documents.value = (await documentApi.list()).records
+  } catch (caught) {
+    error.value = caught instanceof Error ? caught.message : '文件加载失败'
+  } finally {
+    loading.value = false
+  }
+}
+
+async function upload(event: Event): Promise<void> {
+  const file = (event.target as HTMLInputElement).files?.[0]
+  if (!file) return
+  error.value = ''
+  try {
+    await documentApi.upload(file)
+    await load()
+  } catch (caught) {
+    error.value = caught instanceof Error ? caught.message : '文件上传失败'
+  } finally {
+    if (input.value) input.value.value = ''
+  }
+}
+
+async function openDocument(document: DocumentSummary): Promise<void> {
+  try {
+    selected.value = await documentApi.detail(document.id)
+  } catch (caught) {
+    error.value = caught instanceof Error ? caught.message : '文件读取失败'
+  }
+}
+
+async function remove(document: DocumentSummary): Promise<void> {
+  if (!window.confirm(`删除“${document.fileName}”？`)) return
+  try {
+    await documentApi.remove(document.id)
+    if (selected.value?.id === document.id) selected.value = null
+    await load()
+  } catch (caught) {
+    error.value = caught instanceof Error ? caught.message : '文件删除失败'
+  }
+}
+
+async function reindex(document: DocumentSummary): Promise<void> {
+  error.value = ''
+  try {
+    await documentApi.reindex(document.id)
+    await load()
+  } catch (caught) {
+    error.value = caught instanceof Error ? caught.message : '重试索引失败'
+  }
+}
+
+function formatSize(size: number): string {
+  return size < 1024 ? `${size} B` : `${(size / 1024).toFixed(1)} KB`
+}
+
+onMounted(load)
+</script>
+
+<template>
+  <section class="page">
+    <header class="head">
+      <div>
+        <h1>Markdown 文件</h1>
+        <p class="muted">上传并管理可用于后续知识库索引的 Markdown 资料。</p>
+      </div>
+      <label class="btn btn-primary upload">
+        上传 .md
+        <input ref="input" type="file" accept=".md,text/markdown" @change="upload" />
+      </label>
+    </header>
+    <p v-if="error !== ''" class="form-error">{{ error }}</p>
+    <p v-if="loading" class="muted">加载中…</p>
+    <p v-else-if="documents.length === 0" class="muted empty">还没有上传 Markdown 文件。</p>
+    <div v-else class="workspace">
+      <ul class="list">
+        <li v-for="document in documents" :key="document.id" :class="['item card-hover', { selected: selected?.id === document.id }]">
+          <button class="file" type="button" @click="openDocument(document)">
+            <strong>{{ document.fileName }}</strong>
+            <span>{{ formatSize(document.fileSize) }} · {{ document.indexStatus }}</span>
+          </button>
+          <button v-if="document.indexStatus === 'FAILED'" class="btn" type="button" @click="reindex(document)">
+            重试索引
+          </button>
+          <button class="btn danger" type="button" @click="remove(document)">删除</button>
+        </li>
+      </ul>
+      <article v-if="selected" class="preview"><h2>{{ selected.fileName }}</h2><pre>{{ selected.content }}</pre></article>
+      <p v-else class="muted preview-empty">选择左侧文件查看原文。</p>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.page { max-width: 1000px; margin: 0 auto; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 20px; }
+h1 { margin: 0; font-size: 22px; } h2 { margin: 0 0 12px; font-size: 18px; }
+.muted { color: var(--fg-muted); margin: 4px 0; }
+.upload { position: relative; overflow: hidden; } .upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.workspace { display: grid; grid-template-columns: 320px 1fr; gap: 16px; min-height: 440px; }
+.list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.item { display: flex; gap: 8px; align-items: stretch; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius); }
+.item.selected { border-color: var(--accent); background: var(--bg-soft); }
+.file strong, .file span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file span { color: var(--fg-muted); font-size: 12px; margin-top: 2px; } .danger { color: var(--danger); padding: 4px 8px; }
+.preview { border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; overflow: auto; background: var(--bg-soft); }
+pre { white-space: pre-wrap; font: inherit; line-height: 1.6; margin: 0; } .preview-empty, .empty { padding: 48px 0; text-align: center; }
+@media (max-width: 720px) { .workspace { grid-template-columns: 1fr; } .head { align-items: flex-start; flex-direction: column; } }
+</style>

@@ -18,4 +18,10 @@ public interface BackupDumpMapper {
 
     /** 分批写回，rows 的 key 与 selectRows 的别名一致。 */
     int insertRows(@Param("table") String table, @Param("rows") List<Map<String, Object>> rows);
+
+    /** 读取全库最高 search_version（note + note_tombstone），恢复时用于抬升被恢复笔记的版本。 */
+    long selectMaxSearchVersion();
+
+    /** 恢复后把全体笔记 search_version 抬到指定值，保证高于任何删除版本。 */
+    int bumpNoteSearchVersion(@Param("version") long version);
 }

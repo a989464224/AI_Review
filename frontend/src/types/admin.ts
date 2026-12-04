@@ -1,1 +1,89 @@
-ZXhwb3J0IHR5cGUgSWRlbnRpdHlQcm92aWRlciA9IHsKICB1aWQ6IHN0cmluZwogIG5hbWU6IHN0cmluZwogIHR5cGU6IHN0cmluZwogIGlkZW50aWZpZXJGaWx0ZXI6IHN0cmluZyB8IG51bGwKICBjb25maWc6IHN0cmluZyB8IG51bGwKfQoKZXhwb3J0IHR5cGUgSWRlbnRpdHlQcm92aWRlclBheWxvYWQgPSB7CiAgbmFtZTogc3RyaW5nCiAgdHlwZTogc3RyaW5nCiAgaWRlbnRpZmllckZpbHRlcj86IHN0cmluZyB8IG51bGwKICBjb25maWc/OiBzdHJpbmcgfCBudWxsCn0KCmV4cG9ydCB0eXBlIEluc3RhbmNlU2V0dGluZyA9IHsKICBuYW1lOiBzdHJpbmcKICB2YWx1ZTogc3RyaW5nIHwgbnVsbAogIGRlc2NyaXB0aW9uOiBzdHJpbmcgfCBudWxsCn0KCmV4cG9ydCB0eXBlIEluc3RhbmNlU2V0dGluZ1BheWxvYWQgPSB7CiAgdmFsdWU/OiBzdHJpbmcgfCBudWxsCiAgZGVzY3JpcHRpb24/OiBzdHJpbmcgfCBudWxsCn0KCi8qKiDnrqHnkIblkI7lj7DnlKjmiLfop4blm77vvIxyb2xlcyDkuLrlvZPliY3mjIHmnInnmoTop5LoibLnoIHpm4blkIjjgIIgKi8KZXhwb3J0IHR5cGUgQWRtaW5Vc2VyID0gewogIGlkOiBudW1iZXIKICB1c2VybmFtZTogc3RyaW5nCiAgbmlja25hbWU6IHN0cmluZyB8IG51bGwKICBzdGF0dXM6IG51bWJlcgogIHJvbGVzOiBzdHJpbmdbXQogIC8qKiDmmK/lkKbkuLrlrp7kvovnmoTliJ3lp4vnrqHnkIblkZjvvIjpppbkvY3ms6jlhozotKblj7fvvInvvJrkuI3lj6/ooqvlhbbku5bnrqHnkIblkZjmm7TmlrDmiJbliKDpmaTjgIIgKi8KICBpbml0aWFsQWRtaW46IGJvb2xlYW4KfQoKLyoqIOWunuS+i+iuv+mXruS4juetlueVpeW8gOWFs++8iOWvueW6lOWQjuerryBHZW5lcmFsU2V0dGluZ++8ieOAgiAqLwpleHBvcnQgdHlwZSBHZW5lcmFsU2V0dGluZyA9IHsKICBkaXNhbGxvd1VzZXJSZWdpc3RyYXRpb246IGJvb2xlYW4KICBkaXNhbGxvd1Bhc3N3b3JkQXV0aDogYm9vbGVhbgogIGZvcmJpZENoYW5nZVVzZXJuYW1lOiBib29sZWFuCiAgZm9yYmlkQ2hhbmdlTmlja25hbWU6IGJvb2xlYW4KfQoKLyoqIOWunuS+i+WIneWni+WMlueKtuaAge+8muepuuW6k+aXtummluS9jeazqOWGjOiAheiHquWKqOaIkOS4uueuoeeQhuWRmOOAgiAqLwpleHBvcnQgdHlwZSBCb290c3RyYXBTdGF0dXMgPSB7CiAgaW5pdGlhbGl6ZWQ6IGJvb2xlYW4KfQoKLyoqIOWkp+aooeWei+mFjee9ru+8iOWvueW6lOWQjuerryBpbnN0YW5jZV9zZXR0aW5nLk1PREVM77yM57y65aSx5pe25Zue6YCAIC5lbnYg546v5aKD5Y+Y6YeP6buY6K6k5YC877yJ44CCICovCmV4cG9ydCB0eXBlIE1vZGVsVGFyZ2V0ID0gewogIGVuYWJsZWQ6IGJvb2xlYW4KICBiYXNlVXJsOiBzdHJpbmcKICBhcGlLZXk6IHN0cmluZwogIG1vZGVsOiBzdHJpbmcKfQoKZXhwb3J0IHR5cGUgTW9kZWxDb25maWcgPSB7CiAgZW1iZWRkaW5nOiBNb2RlbFRhcmdldAogIHRleHQ6IE1vZGVsVGFyZ2V0Cn0KCi8qKiDmqKHlnovov57pgJrmgKfmtYvor5Xnu5PmnpzjgIIgKi8KZXhwb3J0IHR5cGUgTW9kZWxUZXN0UmVzdWx0ID0gewogIHN1Y2Nlc3M6IGJvb2xlYW4KICBtZXNzYWdlOiBzdHJpbmcKfQoKLyoqIOWNleadoei/kOihjOaXpeW/l+OAgnJhdyDkuLrohLHmlY/lkI7nmoTlrozmlbTml6Xlv5fooYzjgIIgKi8KZXhwb3J0IHR5cGUgTG9nRW50cnkgPSB7CiAgdGltZXN0YW1wOiBzdHJpbmcKICBsZXZlbDogc3RyaW5nCiAgdHJhY2VJZDogc3RyaW5nIHwgbnVsbAogIGxvZ2dlcjogc3RyaW5nCiAgbWVzc2FnZTogc3RyaW5nCiAgcmF3OiBzdHJpbmcKfQoKLyoqIOi/kOihjOaXpeW/l+WIhumhtee7k+aenO+8jOaMieaXtumXtOWAkuW6j+OAgiAqLwpleHBvcnQgdHlwZSBMb2dQYWdlID0gewogIGl0ZW1zOiBMb2dFbnRyeVtdCiAgcGFnZTogbnVtYmVyCiAgc2l6ZTogbnVtYmVyCiAgdG90YWw6IG51bWJlcgogIGhhc01vcmU6IGJvb2xlYW4KfQoKZXhwb3J0IHR5cGUgTG9nTGV2ZWxGaWx0ZXIgPSAnQUxMJyB8ICdJTkZPJyB8ICdXQVJOJyB8ICdFUlJPUicK
+export type IdentityProvider = {
+  uid: string
+  name: string
+  type: string
+  identifierFilter: string | null
+  config: string | null
+}
+
+export type IdentityProviderPayload = {
+  name: string
+  type: string
+  identifierFilter?: string | null
+  config?: string | null
+}
+
+export type InstanceSetting = {
+  name: string
+  value: string | null
+  description: string | null
+}
+
+export type InstanceSettingPayload = {
+  value?: string | null
+  description?: string | null
+}
+
+/** 管理后台用户视图，roles 为当前持有的角色码集合。 */
+export type AdminUser = {
+  id: number
+  username: string
+  nickname: string | null
+  status: number
+  roles: string[]
+  /** 是否为实例的初始管理员（首位注册账号）：不可被其他管理员更新或删除。 */
+  initialAdmin: boolean
+}
+
+/** 实例访问与策略开关（对应后端 GeneralSetting）。 */
+export type GeneralSetting = {
+  disallowUserRegistration: boolean
+  disallowPasswordAuth: boolean
+  forbidChangeUsername: boolean
+  forbidChangeNickname: boolean
+}
+
+/** 实例初始化状态：空库时首位注册者自动成为管理员。 */
+export type BootstrapStatus = {
+  initialized: boolean
+}
+
+/** 大模型配置（对应后端 instance_setting.MODEL，缺失时回退 .env 环境变量默认值）。 */
+export type ModelTarget = {
+  enabled: boolean
+  baseUrl: string
+  apiKey: string
+  model: string
+}
+
+export type ModelConfig = {
+  embedding: ModelTarget
+  text: ModelTarget
+}
+
+/** 模型连通性测试结果。 */
+export type ModelTestResult = {
+  success: boolean
+  message: string
+}
+
+/** 单条运行日志。raw 为脱敏后的完整日志行。 */
+export type LogEntry = {
+  timestamp: string
+  level: string
+  traceId: string | null
+  logger: string
+  message: string
+  raw: string
+}
+
+/** 运行日志分页结果，按时间倒序。 */
+export type LogPage = {
+  items: LogEntry[]
+  page: number
+  size: number
+  total: number
+  hasMore: boolean
+}
+
+export type LogLevelFilter = 'ALL' | 'INFO' | 'WARN' | 'ERROR'

@@ -1,1 +1,198 @@
-PHNjcmlwdCBzZXR1cCBsYW5nPSJ0cyI+CmltcG9ydCB7IGNvbXB1dGVkIH0gZnJvbSAndnVlJwppbXBvcnQgeyB1c2VSb3V0ZSB9IGZyb20gJ3Z1ZS1yb3V0ZXInCmltcG9ydCB7IHVzZUF1dGhTdG9yZSB9IGZyb20gJy4uLy4uL3N0b3Jlcy9hdXRoJwppbXBvcnQgeyBpc0FkbWluVXNlciB9IGZyb20gJy4uLy4uL3V0aWxzL2FkbWluJwoKdHlwZSBBZG1pblNlY3Rpb24gPSAndXNlcnMnIHwgJ3BvbGljaWVzJyB8ICdyYWcnIHwgJ3BlcnNpc3RlbmNlJyB8ICdhdHRhY2htZW50cycgfCAncHJvdmlkZXJzJyB8ICdzZXR0aW5ncycgfCAnbG9ncycKCmNvbnN0IHJvdXRlID0gdXNlUm91dGUoKQpjb25zdCBhdXRoID0gdXNlQXV0aFN0b3JlKCkKCmNvbnN0IGlzQWRtaW4gPSBjb21wdXRlZCgoKSA9PiBpc0FkbWluVXNlcihhdXRoLnVzZXI/LnJvbGVzKSkKCmNvbnN0IGFkbWluSXRlbXM6IHsgaWQ6IEFkbWluU2VjdGlvbjsgbGFiZWw6IHN0cmluZzsgaWNvbjogc3RyaW5nIH1bXSA9IFsKICB7IGlkOiAndXNlcnMnLCBsYWJlbDogJ+aIkOWRmOeuoeeQhicsIGljb246ICdNMTYgMjF2LTJhNCA0IDAgMCAwLTQtNEg2YTQgNCAwIDAgMC00IDR2Mk05IDExYTQgNCAwIDEgMCAwLTggNCA0IDAgMCAwIDAgOE0yMiAyMXYtMmE0IDQgMCAwIDAtMy0zLjg3TTE2IDMuMTNhNCA0IDAgMCAxIDAgNy43NScgfSwKICB7IGlkOiAncG9saWNpZXMnLCBsYWJlbDogJ+iuv+mXruS4juetlueVpScsIGljb246ICdNMTIgMjJzOC00IDgtMTBWNWwtOC0zLTggM3Y3YzAgNiA4IDEwIDggMTB6JyB9LAogIHsgaWQ6ICdyYWcnLCBsYWJlbDogJ+aooeWei+mFjee9ricsIGljb246ICdNMTIgMnY0TTEyIDE4djRNNC45IDQuOWwyLjggMi44TTE2LjMgMTYuM2wyLjggMi44TTIgMTJoNE0xOCAxMmg0TTQuOSAxOS4xbDIuOC0yLjhNMTYuMyA3LjdsMi44LTIuOE0xMiA4YTQgNCAwIDEgMCAwIDggNCA0IDAgMCAwIDAtOHonIH0sCiAgeyBpZDogJ3BlcnNpc3RlbmNlJywgbGFiZWw6ICfmlbDmja7mjIHkuYXljJYnLCBpY29uOiAnTTQgN2MwLTIgMi43LTMgOC0zczggMSA4IDMtMi43IDMtOCAzLTgtMS04LTN6TTQgN3Y1YzAgMiAyLjcgMyA4IDNzOC0xIDgtM1Y3TTQgMTJ2NWMwIDIgMi43IDMgOCAzczgtMSA4LTN2LTUnIH0sCiAgeyBpZDogJ2F0dGFjaG1lbnRzJywgbGFiZWw6ICfpmYTku7blrZjlgqgnLCBpY29uOiAnTTE1IDdoM2EyIDIgMCAwIDEgMiAydjlhMiAyIDAgMCAxLTIgMkg2YTIgMiAwIDAgMS0yLTJWOWEyIDIgMCAwIDEgMi0yaDNNOSA3bDEuNS0zaDNMMTUgN005IDEzaDZNOSAxNmg0JyB9LAogIHsgaWQ6ICdwcm92aWRlcnMnLCBsYWJlbDogJ+i6q+S7vea6kCcsIGljb246ICdNOSAxMmEzIDMgMCAxIDAgNiAwIDMgMyAwIDAgMC02IDBNMTIgM3YyTTEyIDE5djJNMyAxMmgyTTE5IDEyaDJNNS42IDUuNmwxLjQgMS40TTE3IDE3bDEuNCAxLjRNMTguNCA1LjZMMTcgN003IDE3bC0xLjQgMS40JyB9LAogIHsgaWQ6ICdsb2dzJywgbGFiZWw6ICfov5DooYzml6Xlv5cnLCBpY29uOiAnTTQgNmgxNk00IDEyaDEwTTQgMThoNycgfSwKICB7IGlkOiAnc2V0dGluZ3MnLCBsYWJlbDogJ+WOn+Wni+iuvue9ricsIGljb246ICdNNCA2aDE2TTQgMTJoMTZNNCAxOGgxNk04IDR2NE0xNiAxMHY0TTEwIDE2djQnIH0sCl0KCmNvbnN0IGFkbWluU2VjdGlvbiA9IGNvbXB1dGVkPEFkbWluU2VjdGlvbj4oKCkgPT4gewogIGNvbnN0IHZhbHVlID0gcm91dGUucXVlcnkuc2VjdGlvbgogIHJldHVybiB0eXBlb2YgdmFsdWUgPT09ICdzdHJpbmcnICYmIGFkbWluSXRlbXMuc29tZSgoaXRlbSkgPT4gaXRlbS5pZCA9PT0gdmFsdWUpCiAgICA/IHZhbHVlIGFzIEFkbWluU2VjdGlvbgogICAgOiAndXNlcnMnCn0pCgpjb25zdCBhY2NvdW50SXRlbXMgPSBbCiAgeyBuYW1lOiAncHJvZmlsZScsIGxhYmVsOiAn5Liq5Lq66LWE5paZJywgaWNvbjogJ00yMCAyMXYtMmE0IDQgMCAwIDAtNC00SDhhNCA0IDAgMCAwLTQgNHYyTTEyIDExYTQgNCAwIDEgMCAwLTggNCA0IDAgMCAwIDAgOHonIH0sCiAgeyBuYW1lOiAnc2V0dGluZ3MnLCBsYWJlbDogJ+WBj+Wlveiuvue9ricsIGljb246ICdNNCA2aDE2TTQgMTJoMTZNNCAxOGgxNk04IDR2NE0xNiAxMHY0TTEwIDE2djQnIH0sCl0KPC9zY3JpcHQ+Cgo8dGVtcGxhdGU+CiAgPGRpdiBjbGFzcz0ic2V0dGluZ3Mtc2hlbGwiPgogICAgPGFzaWRlIGNsYXNzPSJzaWRlIiBhcmlhLWxhYmVsPSLorr7nva7lr7zoiKoiPgogICAgICA8ZGl2IGNsYXNzPSJzaWRlX19oZWFkIj4KICAgICAgICA8c3BhbiBjbGFzcz0ic2lkZV9fdGl0bGUiPuiuvue9rjwvc3Bhbj4KICAgICAgPC9kaXY+CiAgICAgIDxuYXYgY2xhc3M9InNpZGVfX25hdiI+CiAgICAgICAgPHAgY2xhc3M9InNpZGVfX2xhYmVsIj7otKblj7c8L3A+CiAgICAgICAgPFJvdXRlckxpbmsKICAgICAgICAgIHYtZm9yPSJpdGVtIGluIGFjY291bnRJdGVtcyIKICAgICAgICAgIDprZXk9Iml0ZW0ubmFtZSIKICAgICAgICAgIGNsYXNzPSJzaWRlX19pdGVtIgogICAgICAgICAgOmNsYXNzPSJ7ICdpcy1hY3RpdmUnOiByb3V0ZS5uYW1lID09PSBpdGVtLm5hbWUgfSIKICAgICAgICAgIDp0bz0ieyBuYW1lOiBpdGVtLm5hbWUgfSIKICAgICAgICA+CiAgICAgICAgICA8c3ZnIGNsYXNzPSJzaWRlX19pY29uIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgICAgICAgICAgPHBhdGggOmQ9Iml0ZW0uaWNvbiIgLz4KICAgICAgICAgIDwvc3ZnPgogICAgICAgICAgPHNwYW4+e3sgaXRlbS5sYWJlbCB9fTwvc3Bhbj4KICAgICAgICA8L1JvdXRlckxpbms+CgogICAgICAgIDx0ZW1wbGF0ZSB2LWlmPSJpc0FkbWluIj4KICAgICAgICAgIDxwIGNsYXNzPSJzaWRlX19sYWJlbCBzaWRlX19sYWJlbC0tZ3JvdXAiPuWunuS+i+euoeeQhjwvcD4KICAgICAgICAgIDxSb3V0ZXJMaW5rCiAgICAgICAgICAgIHYtZm9yPSJpdGVtIGluIGFkbWluSXRlbXMiCiAgICAgICAgICAgIDprZXk9Iml0ZW0uaWQiCiAgICAgICAgICAgIGNsYXNzPSJzaWRlX19pdGVtIgogICAgICAgICAgICA6Y2xhc3M9InsgJ2lzLWFjdGl2ZSc6IHJvdXRlLm5hbWUgPT09ICdhZG1pbicgJiYgYWRtaW5TZWN0aW9uID09PSBpdGVtLmlkIH0iCiAgICAgICAgICAgIDp0bz0ieyBuYW1lOiAnYWRtaW4nLCBxdWVyeTogeyBzZWN0aW9uOiBpdGVtLmlkIH0gfSIKICAgICAgICAgID4KICAgICAgICAgICAgPHN2ZyBjbGFzcz0ic2lkZV9faWNvbiIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICAgICAgICAgICAgPHBhdGggOmQ9Iml0ZW0uaWNvbiIgLz4KICAgICAgICAgICAgPC9zdmc+CiAgICAgICAgICAgIDxzcGFuPnt7IGl0ZW0ubGFiZWwgfX08L3NwYW4+CiAgICAgICAgICA8L1JvdXRlckxpbms+CiAgICAgICAgPC90ZW1wbGF0ZT4KICAgICAgPC9uYXY+CiAgICA8L2FzaWRlPgoKICAgIDxkaXYgY2xhc3M9ImNvbnRlbnQiPgogICAgICA8Um91dGVyVmlldyAvPgogICAgPC9kaXY+CiAgPC9kaXY+CjwvdGVtcGxhdGU+Cgo8c3R5bGUgc2NvcGVkPgouc2V0dGluZ3Mtc2hlbGwgewogIGRpc3BsYXk6IGdyaWQ7CiAgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOiAyMDhweCBtaW5tYXgoMCwgMWZyKTsKICBnYXA6IHZhcigtLXNwYWNlLTYpOwogIGFsaWduLWl0ZW1zOiBzdGFydDsKICB3aWR0aDogMTAwJTsKICBtYXgtd2lkdGg6IDEyODBweDsKICBtYXJnaW46IDAgYXV0bzsKfQoKLnNpZGUgewogIHBvc2l0aW9uOiBzdGlja3k7CiAgdG9wOiB2YXIoLS1zcGFjZS02KTsKICAvKiDkuIvmsonliLDkuLvlr7zoiKogaG92ZXIg5qCH562+5LmL5LiLICovCiAgei1pbmRleDogMDsKICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1ib3JkZXIpOwogIGJvcmRlci1yYWRpdXM6IHZhcigtLXJhZGl1cy1sZyk7CiAgYmFja2dyb3VuZDogdmFyKC0tYmcpOwogIGJveC1zaGFkb3c6IHZhcigtLXNoYWRvdy14cyk7CiAgcGFkZGluZzogdmFyKC0tc3BhY2UtNCkgdmFyKC0tc3BhY2UtMyk7Cn0KCi5zaWRlX19oZWFkIHsKICBwYWRkaW5nOiAwIHZhcigtLXNwYWNlLTIpIHZhcigtLXNwYWNlLTMpOwogIGJvcmRlci1ib3R0b206IDFweCBzb2xpZCB2YXIoLS1ib3JkZXIpOwp9Cgouc2lkZV9fdGl0bGUgewogIGZvbnQtc2l6ZTogMTVweDsKICBmb250LXdlaWdodDogNjUwOwp9Cgouc2lkZV9fbmF2IHsKICBkaXNwbGF5OiBmbGV4OwogIGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47CiAgZ2FwOiAycHg7CiAgcGFkZGluZy10b3A6IHZhcigtLXNwYWNlLTMpOwp9Cgouc2lkZV9fbGFiZWwgewogIG1hcmdpbjogMCAwIHZhcigtLXNwYWNlLTEpOwogIHBhZGRpbmc6IDAgdmFyKC0tc3BhY2UtMik7CiAgY29sb3I6IHZhcigtLWZnLXN1YnRsZSk7CiAgZm9udC1zaXplOiAxMnB4OwogIGZvbnQtd2VpZ2h0OiA1MDA7Cn0KCi5zaWRlX19sYWJlbC0tZ3JvdXAgewogIG1hcmdpbi10b3A6IHZhcigtLXNwYWNlLTMpOwogIHBhZGRpbmctdG9wOiB2YXIoLS1zcGFjZS0zKTsKICBib3JkZXItdG9wOiAxcHggc29saWQgdmFyKC0tYm9yZGVyKTsKfQoKLnNpZGVfX2l0ZW0gewogIGRpc3BsYXk6IGZsZXg7CiAgYWxpZ24taXRlbXM6IGNlbnRlcjsKICBnYXA6IHZhcigtLXNwYWNlLTMpOwogIGhlaWdodDogMzZweDsKICBwYWRkaW5nOiAwIHZhcigtLXNwYWNlLTMpOwogIGJvcmRlci1yYWRpdXM6IHZhcigtLXJhZGl1cyk7CiAgY29sb3I6IHZhcigtLWZnLW11dGVkKTsKICBmb250LXNpemU6IDE0cHg7CiAgZm9udC13ZWlnaHQ6IDUwMDsKICB3aGl0ZS1zcGFjZTogbm93cmFwOwogIHRyYW5zaXRpb246IGJhY2tncm91bmQtY29sb3IgdmFyKC0tZHVyLWZhc3QpIHZhcigtLWVhc2UpLCBjb2xvciB2YXIoLS1kdXItZmFzdCkgdmFyKC0tZWFzZSk7Cn0KCi5zaWRlX19pdGVtOmhvdmVyIHsKICBiYWNrZ3JvdW5kOiB2YXIoLS1iZy1zb2Z0KTsKICBjb2xvcjogdmFyKC0tZmcpOwogIG9wYWNpdHk6IDE7Cn0KCi5zaWRlX19pdGVtLmlzLWFjdGl2ZSB7CiAgYmFja2dyb3VuZDogdmFyKC0tYWNjZW50LXNvZnQpOwogIGNvbG9yOiB2YXIoLS1hY2NlbnQpOwogIGZvbnQtd2VpZ2h0OiA2MDA7Cn0KCi5zaWRlX19pY29uIHsKICBmbGV4OiBub25lOwogIHdpZHRoOiAxNnB4OwogIGhlaWdodDogMTZweDsKfQoKLmNvbnRlbnQgewogIG1pbi13aWR0aDogMDsKfQoKQG1lZGlhIChtYXgtd2lkdGg6IDkwMHB4KSB7CiAgLnNldHRpbmdzLXNoZWxsIHsKICAgIGdyaWQtdGVtcGxhdGUtY29sdW1uczogMWZyOwogICAgZ2FwOiB2YXIoLS1zcGFjZS00KTsKICB9CgogIC5zaWRlIHsKICAgIHBvc2l0aW9uOiBzdGF0aWM7CiAgfQoKICAuc2lkZV9fbmF2IHsKICAgIGZsZXgtZGlyZWN0aW9uOiByb3c7CiAgICBmbGV4LXdyYXA6IHdyYXA7CiAgICBnYXA6IHZhcigtLXNwYWNlLTEpOwogIH0KCiAgLnNpZGVfX2xhYmVsIHsKICAgIGRpc3BsYXk6IG5vbmU7CiAgfQoKICAuc2lkZV9faXRlbSB7CiAgICB3aWR0aDogYXV0bzsKICAgIHBhZGRpbmc6IDdweCB2YXIoLS1zcGFjZS0zKTsKICB9Cn0KPC9zdHlsZT4K
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+import { useAuthStore } from '../../stores/auth'
+import { isAdminUser } from '../../utils/admin'
+
+type AdminSection = 'users' | 'policies' | 'rag' | 'persistence' | 'attachments' | 'providers' | 'settings' | 'logs'
+
+const route = useRoute()
+const auth = useAuthStore()
+
+const isAdmin = computed(() => isAdminUser(auth.user?.roles))
+
+const adminItems: { id: AdminSection; label: string; icon: string }[] = [
+  { id: 'users', label: '成员管理', icon: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75' },
+  { id: 'policies', label: '访问与策略', icon: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z' },
+  { id: 'rag', label: '模型配置', icon: 'M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z' },
+  { id: 'persistence', label: '数据持久化', icon: 'M4 7c0-2 2.7-3 8-3s8 1 8 3-2.7 3-8 3-8-1-8-3zM4 7v5c0 2 2.7 3 8 3s8-1 8-3V7M4 12v5c0 2 2.7 3 8 3s8-1 8-3v-5' },
+  { id: 'attachments', label: '附件存储', icon: 'M15 7h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3M9 7l1.5-3h3L15 7M9 13h6M9 16h4' },
+  { id: 'providers', label: '身份源', icon: 'M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4' },
+  { id: 'logs', label: '运行日志', icon: 'M4 6h16M4 12h10M4 18h7' },
+  { id: 'settings', label: '原始设置', icon: 'M4 6h16M4 12h16M4 18h16M8 4v4M16 10v4M10 16v4' },
+]
+
+const adminSection = computed<AdminSection>(() => {
+  const value = route.query.section
+  return typeof value === 'string' && adminItems.some((item) => item.id === value)
+    ? value as AdminSection
+    : 'users'
+})
+
+const accountItems = [
+  { name: 'profile', label: '个人资料', icon: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z' },
+  { name: 'settings', label: '偏好设置', icon: 'M4 6h16M4 12h16M4 18h16M8 4v4M16 10v4M10 16v4' },
+]
+</script>
+
+<template>
+  <div class="settings-shell">
+    <aside class="side" aria-label="设置导航">
+      <div class="side__head">
+        <span class="side__title">设置</span>
+      </div>
+      <nav class="side__nav">
+        <p class="side__label">账号</p>
+        <RouterLink
+          v-for="item in accountItems"
+          :key="item.name"
+          class="side__item"
+          :class="{ 'is-active': route.name === item.name }"
+          :to="{ name: item.name }"
+        >
+          <svg class="side__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path :d="item.icon" />
+          </svg>
+          <span>{{ item.label }}</span>
+        </RouterLink>
+
+        <template v-if="isAdmin">
+          <p class="side__label side__label--group">实例管理</p>
+          <RouterLink
+            v-for="item in adminItems"
+            :key="item.id"
+            class="side__item"
+            :class="{ 'is-active': route.name === 'admin' && adminSection === item.id }"
+            :to="{ name: 'admin', query: { section: item.id } }"
+          >
+            <svg class="side__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path :d="item.icon" />
+            </svg>
+            <span>{{ item.label }}</span>
+          </RouterLink>
+        </template>
+      </nav>
+    </aside>
+
+    <div class="content">
+      <RouterView />
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.settings-shell {
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.side {
+  position: sticky;
+  top: var(--space-6);
+  /* 下沉到主导航 hover 标签之下 */
+  z-index: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  box-shadow: var(--shadow-xs);
+  padding: var(--space-4) var(--space-3);
+}
+
+.side__head {
+  padding: 0 var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.side__title {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.side__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: var(--space-3);
+}
+
+.side__label {
+  margin: 0 0 var(--space-1);
+  padding: 0 var(--space-2);
+  color: var(--fg-subtle);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.side__label--group {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.side__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 36px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius);
+  color: var(--fg-muted);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.side__item:hover {
+  background: var(--bg-soft);
+  color: var(--fg);
+  opacity: 1;
+}
+
+.side__item.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.side__icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.content {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .settings-shell {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .side {
+    position: static;
+  }
+
+  .side__nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  .side__label {
+    display: none;
+  }
+
+  .side__item {
+    width: auto;
+    padding: 7px var(--space-3);
+  }
+}
+</style>

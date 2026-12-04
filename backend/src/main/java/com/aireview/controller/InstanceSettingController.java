@@ -1,1 +1,179 @@
-cGFja2FnZSBjb20uYWlyZXZpZXcuY29udHJvbGxlcjsKCmltcG9ydCBjb20uYWlyZXZpZXcuY29tbW9uLlJlc3VsdDsKaW1wb3J0IGNvbS5haXJldmlldy5kdG8uQWNjZXNzU2V0dGluZzsKaW1wb3J0IGNvbS5haXJldmlldy5kdG8uR2VuZXJhbFNldHRpbmc7CmltcG9ydCBjb20uYWlyZXZpZXcuZHRvLkluc3RhbmNlU2V0dGluZ1ZPOwppbXBvcnQgY29tLmFpcmV2aWV3LmR0by5Nb2RlbENvbmZpZzsKaW1wb3J0IGNvbS5haXJldmlldy5kdG8uTW9kZWxUZXN0Vk87CmltcG9ydCBjb20uYWlyZXZpZXcuZHRvLlBlcnNpc3RlbmNlU2V0dGluZzsKaW1wb3J0IGNvbS5haXJldmlldy5pbmRleC5JbmRleGluZ0V4Y2VwdGlvbjsKaW1wb3J0IGNvbS5haXJldmlldy5pbmRleC5Nb2RlbENsaWVudFByb3ZpZGVyOwppbXBvcnQgY29tLmFpcmV2aWV3LnNlY3VyaXR5LlJlcXVpcmVSb2xlOwppbXBvcnQgY29tLmFpcmV2aWV3LnNlcnZpY2UuSW5zdGFuY2VTZXR0aW5nU2VydmljZTsKaW1wb3J0IGpha2FydGEudmFsaWRhdGlvbi5jb25zdHJhaW50cy5Ob3RCbGFuazsKaW1wb3J0IGphdmEudXRpbC5MaXN0OwppbXBvcnQgamF2YS51dGlsLkxvY2FsZTsKaW1wb3J0IG9yZy5zcHJpbmdmcmFtZXdvcmsud2ViLmJpbmQuYW5ub3RhdGlvbi5HZXRNYXBwaW5nOwppbXBvcnQgb3JnLnNwcmluZ2ZyYW1ld29yay53ZWIuYmluZC5hbm5vdGF0aW9uLlBhdGhWYXJpYWJsZTsKaW1wb3J0IG9yZy5zcHJpbmdmcmFtZXdvcmsud2ViLmJpbmQuYW5ub3RhdGlvbi5Qb3N0TWFwcGluZzsKaW1wb3J0IG9yZy5zcHJpbmdmcmFtZXdvcmsud2ViLmJpbmQuYW5ub3RhdGlvbi5QdXRNYXBwaW5nOwppbXBvcnQgb3JnLnNwcmluZ2ZyYW1ld29yay53ZWIuYmluZC5hbm5vdGF0aW9uLlJlcXVlc3RCb2R5OwppbXBvcnQgb3JnLnNwcmluZ2ZyYW1ld29yay53ZWIuYmluZC5hbm5vdGF0aW9uLlJlcXVlc3RNYXBwaW5nOwppbXBvcnQgb3JnLnNwcmluZ2ZyYW1ld29yay53ZWIuYmluZC5hbm5vdGF0aW9uLlJlc3RDb250cm9sbGVyOwoKLyoqCiAqIOWunuS+i+iuvue9ruaOpeWPo++8iOWvuem9kCBtZW1vcyDnmoQgSW5zdGFuY2VTZXJ2aWNlIOiuvue9rumDqOWIhu+8ieOAggogKgogKiA8cD7pmaTpgJrnlKggS1Yg5o6l5Y+j5aSW77yM5o+Q5L6bIEdFTkVSQUwgLyBBQ0NFU1Mg5Lik5Liq57G75Z6L5a6J5YWo55qE5L6/5o235o6l5Y+j77yMCiAqIOS+m+euoeeQhuWQjuWPsOebtOaOpeivu+WGmeW4g+WwlOW8gOWFs+S4juiuv+mXruaooeW8j++8jOmBv+WFjeWJjeerr+aJi+aLvCBKU09O44CCCiAqLwpAUmVzdENvbnRyb2xsZXIKQFJlcXVlc3RNYXBwaW5nKCIvYXBpL2luc3RhbmNlL3NldHRpbmdzIikKcHVibGljIGNsYXNzIEluc3RhbmNlU2V0dGluZ0NvbnRyb2xsZXIgewoKICAgIHByaXZhdGUgZmluYWwgSW5zdGFuY2VTZXR0aW5nU2VydmljZSBpbnN0YW5jZVNldHRpbmdTZXJ2aWNlOwogICAgcHJpdmF0ZSBmaW5hbCBNb2RlbENsaWVudFByb3ZpZGVyIG1vZGVsQ2xpZW50UHJvdmlkZXI7CgogICAgcHVibGljIEluc3RhbmNlU2V0dGluZ0NvbnRyb2xsZXIoSW5zdGFuY2VTZXR0aW5nU2VydmljZSBpbnN0YW5jZVNldHRpbmdTZXJ2aWNlLAogICAgICAgIE1vZGVsQ2xpZW50UHJvdmlkZXIgbW9kZWxDbGllbnRQcm92aWRlcikgewogICAgICAgIHRoaXMuaW5zdGFuY2VTZXR0aW5nU2VydmljZSA9IGluc3RhbmNlU2V0dGluZ1NlcnZpY2U7CiAgICAgICAgdGhpcy5tb2RlbENsaWVudFByb3ZpZGVyID0gbW9kZWxDbGllbnRQcm92aWRlcjsKICAgIH0KCiAgICBAR2V0TWFwcGluZwogICAgcHVibGljIFJlc3VsdDxMaXN0PEluc3RhbmNlU2V0dGluZ1ZPPj4gbGlzdCgpIHsKICAgICAgICByZXR1cm4gUmVzdWx0Lm9rKGluc3RhbmNlU2V0dGluZ1NlcnZpY2UubGlzdCgpKTsKICAgIH0KCiAgICBAR2V0TWFwcGluZygiL3tuYW1lfSIpCiAgICBwdWJsaWMgUmVzdWx0PEluc3RhbmNlU2V0dGluZ1ZPPiBnZXQoQFBhdGhWYXJpYWJsZSBTdHJpbmcgbmFtZSkgewogICAgICAgIHJldHVybiBSZXN1bHQub2soaW5zdGFuY2VTZXR0aW5nU2VydmljZS5nZXQobmFtZSkpOwogICAgfQoKICAgIEBQdXRNYXBwaW5nKCIve25hbWV9IikKICAgIHB1YmxpYyBSZXN1bHQ8SW5zdGFuY2VTZXR0aW5nVk8+IHVwc2VydChAUGF0aFZhcmlhYmxlIEBOb3RCbGFuayBTdHJpbmcgbmFtZSwKICAgICAgICBAUmVxdWVzdEJvZHkocmVxdWlyZWQgPSBmYWxzZSkgSW5zdGFuY2VTZXR0aW5nUmVxdWVzdCByZXF1ZXN0KSB7CiAgICAgICAgU3RyaW5nIHZhbHVlID0gcmVxdWVzdCA9PSBudWxsID8gbnVsbCA6IHJlcXVlc3QudmFsdWUoKTsKICAgICAgICBTdHJpbmcgZGVzY3JpcHRpb24gPSByZXF1ZXN0ID09IG51bGwgPyBudWxsIDogcmVxdWVzdC5kZXNjcmlwdGlvbigpOwogICAgICAgIHJldHVybiBSZXN1bHQub2soaW5zdGFuY2VTZXR0aW5nU2VydmljZS51cHNlcnQobmFtZSwgdmFsdWUsIGRlc2NyaXB0aW9uKSk7CiAgICB9CgogICAgLy8gLS0tLSDnsbvlnovlronlhajkvr/mjbfmjqXlj6MgLS0tLQoKICAgIC8qKiDor7vlj5bms6jlhowv5a+G56CB55m75b2V5byA5YWz77yb5Yy/5ZCN5Y+v6K+777yM55So5LqO55m75b2V6aG15Yik5pat5piv5ZCm5bGV56S65rOo5YaM5YWl5Y+j44CCICovCiAgICBAR2V0TWFwcGluZygiL2dlbmVyYWwiKQogICAgcHVibGljIFJlc3VsdDxHZW5lcmFsU2V0dGluZz4gZ2VuZXJhbCgpIHsKICAgICAgICByZXR1cm4gUmVzdWx0Lm9rKGluc3RhbmNlU2V0dGluZ1NlcnZpY2UuZ2V0R2VuZXJhbCgpKTsKICAgIH0KCiAgICAvKiog5pu05paw5rOo5YaML+WvhueggeeZu+W9leW8gOWFs++8m+S7heeuoeeQhuWRmOOAgiAqLwogICAgQFB1dE1hcHBpbmcoIi9nZW5lcmFsIikKICAgIHB1YmxpYyBSZXN1bHQ8R2VuZXJhbFNldHRpbmc+IHVwZGF0ZUdlbmVyYWwoQFJlcXVlc3RCb2R5IEdlbmVyYWxTZXR0aW5nUmVxdWVzdCByZXF1ZXN0KSB7CiAgICAgICAgR2VuZXJhbFNldHRpbmcgc2V0dGluZyA9IG5ldyBHZW5lcmFsU2V0dGluZygKICAgICAgICAgICAgcmVxdWVzdC5kaXNhbGxvd1VzZXJSZWdpc3RyYXRpb24oKSwKICAgICAgICAgICAgcmVxdWVzdC5kaXNhbGxvd1Bhc3N3b3JkQXV0aCgpLAogICAgICAgICAgICByZXF1ZXN0LmZvcmJpZENoYW5nZVVzZXJuYW1lKCksCiAgICAgICAgICAgIHJlcXVlc3QuZm9yYmlkQ2hhbmdlTmlja25hbWUoKSk7CiAgICAgICAgcmV0dXJuIFJlc3VsdC5vayhpbnN0YW5jZVNldHRpbmdTZXJ2aWNlLnVwc2VydEdlbmVyYWwoc2V0dGluZykpOwogICAgfQoKICAgIC8qKiDor7vlj5bmlbDmja7lv6vnhaforr7nva7vvJvku4XnrqHnkIblkZjjgIIgKi8KICAgIEBHZXRNYXBwaW5nKCIvcGVyc2lzdGVuY2UiKQogICAgcHVibGljIFJlc3VsdDxQZXJzaXN0ZW5jZVNldHRpbmc+IHBlcnNpc3RlbmNlKCkgewogICAgICAgIHJldHVybiBSZXN1bHQub2soaW5zdGFuY2VTZXR0aW5nU2VydmljZS5nZXRQZXJzaXN0ZW5jZSgpKTsKICAgIH0KCiAgICAvKiog5L+d5a2Y5pWw5o2u5b+r54Wn6K6+572u77yb5LuF566h55CG5ZGY77yM5pyN5Yqh56uv5qCh6aqM5bm26KeE6IyD5YyW6Lev5b6EL+WRqOacn+OAgiAqLwogICAgQFB1dE1hcHBpbmcoIi9wZXJzaXN0ZW5jZSIpCiAgICBAUmVxdWlyZVJvbGUoIlJPTEVfQURNSU4iKQogICAgcHVibGljIFJlc3VsdDxQZXJzaXN0ZW5jZVNldHRpbmc+IHVwZGF0ZVBlcnNpc3RlbmNlKEBSZXF1ZXN0Qm9keSBQZXJzaXN0ZW5jZVNldHRpbmcgcmVxdWVzdCkgewogICAgICAgIHJldHVybiBSZXN1bHQub2soaW5zdGFuY2VTZXR0aW5nU2VydmljZS51cHNlcnRQZXJzaXN0ZW5jZShyZXF1ZXN0KSk7CiAgICB9CgogICAgLyoqIOivu+WPluiuv+mXruaooeW8j++8m+WMv+WQjeWPr+ivu++8jOeUqOS6juWJjeerr+WIpOaWreaYr+WQpuWFgeiuuOWMv+WQjea1j+iniOWFrOW8gOi1hOa6kOOAgiAqLwogICAgQEdldE1hcHBpbmcoIi9hY2Nlc3MiKQogICAgcHVibGljIFJlc3VsdDxBY2Nlc3NTZXR0aW5nPiBhY2Nlc3MoKSB7CiAgICAgICAgcmV0dXJuIFJlc3VsdC5vayhpbnN0YW5jZVNldHRpbmdTZXJ2aWNlLmdldEFjY2VzcygpKTsKICAgIH0KCiAgICAvKiog5pu05paw6K6/6Zeu5qih5byP77yb5LuF566h55CG5ZGY44CCICovCiAgICBAUHV0TWFwcGluZygiL2FjY2VzcyIpCiAgICBwdWJsaWMgUmVzdWx0PEFjY2Vzc1NldHRpbmc+IHVwZGF0ZUFjY2VzcyhAUmVxdWVzdEJvZHkgQWNjZXNzTW9kZVJlcXVlc3QgcmVxdWVzdCkgewogICAgICAgIEFjY2Vzc1NldHRpbmcuTW9kZSBtb2RlID0gQWNjZXNzU2V0dGluZy5Nb2RlLnZhbHVlT2YoCiAgICAgICAgICAgIHJlcXVlc3QubW9kZSgpLnRvVXBwZXJDYXNlKGphdmEudXRpbC5Mb2NhbGUuUk9PVCkpOwogICAgICAgIHJldHVybiBSZXN1bHQub2soaW5zdGFuY2VTZXR0aW5nU2VydmljZS51cHNlcnRBY2Nlc3MobmV3IEFjY2Vzc1NldHRpbmcobW9kZSkpKTsKICAgIH0KCiAgICAvLyAtLS0tIOWkp+aooeWei+mFjee9ru+8iOW1jOWFpeW8j+aooeWeiyAvIOaWh+acrOaooeWei++8iSAtLS0tCgogICAgLyoqIOivu+WPluWkp+aooeWei+mFjee9ru+8m+S7heeuoeeQhuWRmOOAgiAqLwogICAgQEdldE1hcHBpbmcoIi9tb2RlbCIpCiAgICBAUmVxdWlyZVJvbGUoIlJPTEVfQURNSU4iKQogICAgcHVibGljIFJlc3VsdDxNb2RlbENvbmZpZz4gbW9kZWwoKSB7CiAgICAgICAgcmV0dXJuIFJlc3VsdC5vayhpbnN0YW5jZVNldHRpbmdTZXJ2aWNlLmdldE1vZGVsKCkpOwogICAgfQoKICAgIC8qKiDkv53lrZjlpKfmqKHlnovphY3nva7vvJvku4XnrqHnkIblkZjvvIzmnI3liqHnq6/op4TojIPljJblnLDlnYAv5a+G6ZKlL+aooeWei+WQjeOAgiAqLwogICAgQFB1dE1hcHBpbmcoIi9tb2RlbCIpCiAgICBAUmVxdWlyZVJvbGUoIlJPTEVfQURNSU4iKQogICAgcHVibGljIFJlc3VsdDxNb2RlbENvbmZpZz4gdXBkYXRlTW9kZWwoQFJlcXVlc3RCb2R5IE1vZGVsQ29uZmlnIHJlcXVlc3QpIHsKICAgICAgICByZXR1cm4gUmVzdWx0Lm9rKGluc3RhbmNlU2V0dGluZ1NlcnZpY2UudXBzZXJ0TW9kZWwocmVxdWVzdCkpOwogICAgfQoKICAgIC8qKgogICAgICog5qih5Z6L6L+e6YCa5oCn5rWL6K+V77yb5LuF566h55CG5ZGY44CC5oyJ6K+35rGC5oyH5a6a57G75Z6L55yf5a6e6LCD55So5qih5Z6L77yMCiAgICAgKiDlpLHotKXku6Uge0Bjb2RlIHN1Y2Nlc3M9ZmFsc2V9IOi/lOWbnuWPr+ivu+WOn+WboO+8jOS4jeaKmyA1MDDjgIIKICAgICAqLwogICAgQFBvc3RNYXBwaW5nKCIvbW9kZWwvdGVzdCIpCiAgICBAUmVxdWlyZVJvbGUoIlJPTEVfQURNSU4iKQogICAgcHVibGljIFJlc3VsdDxNb2RlbFRlc3RWTz4gdGVzdE1vZGVsKEBSZXF1ZXN0Qm9keSBNb2RlbFRlc3RSZXF1ZXN0IHJlcXVlc3QpIHsKICAgICAgICBNb2RlbEtpbmQga2luZCA9IE1vZGVsS2luZC5mcm9tKHJlcXVlc3Qua2luZCgpKTsKICAgICAgICBpZiAoa2luZCA9PSBudWxsKSB7CiAgICAgICAgICAgIHJldHVybiBSZXN1bHQub2soTW9kZWxUZXN0Vk8uZmFpbCgi5pyq55+l55qE5qih5Z6L57G75Z6L77yaIiArIHJlcXVlc3Qua2luZCgpKSk7CiAgICAgICAgfQogICAgICAgIHRyeSB7CiAgICAgICAgICAgIGlmIChraW5kID09IE1vZGVsS2luZC5FTUJFRERJTkcpIHsKICAgICAgICAgICAgICAgIG1vZGVsQ2xpZW50UHJvdmlkZXIudGVzdEVtYmVkZGluZygpOwogICAgICAgICAgICAgICAgcmV0dXJuIFJlc3VsdC5vayhNb2RlbFRlc3RWTy5vaygi5bWM5YWl5byP5qih5Z6L6L+e5o6l5oiQ5YqfIikpOwogICAgICAgICAgICB9CiAgICAgICAgICAgIG1vZGVsQ2xpZW50UHJvdmlkZXIudGVzdFRleHQoKTsKICAgICAgICAgICAgcmV0dXJuIFJlc3VsdC5vayhNb2RlbFRlc3RWTy5vaygi5paH5pys5qih5Z6L6L+e5o6l5oiQ5YqfIikpOwogICAgICAgIH0gY2F0Y2ggKEluZGV4aW5nRXhjZXB0aW9uIGV4Y2VwdGlvbikgewogICAgICAgICAgICByZXR1cm4gUmVzdWx0Lm9rKE1vZGVsVGVzdFZPLmZhaWwoZXhjZXB0aW9uLmdldE1lc3NhZ2UoKSkpOwogICAgICAgIH0KICAgIH0KCiAgICAvKiog566A5Y2V6K+35rGC5L2T44CCICovCiAgICBwdWJsaWMgcmVjb3JkIEluc3RhbmNlU2V0dGluZ1JlcXVlc3QoU3RyaW5nIHZhbHVlLCBTdHJpbmcgZGVzY3JpcHRpb24pIHsKICAgIH0KCiAgICBwdWJsaWMgcmVjb3JkIEdlbmVyYWxTZXR0aW5nUmVxdWVzdChib29sZWFuIGRpc2FsbG93VXNlclJlZ2lzdHJhdGlvbiwKICAgICAgICBib29sZWFuIGRpc2FsbG93UGFzc3dvcmRBdXRoLAogICAgICAgIGJvb2xlYW4gZm9yYmlkQ2hhbmdlVXNlcm5hbWUsCiAgICAgICAgYm9vbGVhbiBmb3JiaWRDaGFuZ2VOaWNrbmFtZSkgewogICAgfQoKICAgIHB1YmxpYyByZWNvcmQgQWNjZXNzTW9kZVJlcXVlc3QoU3RyaW5nIG1vZGUpIHsKICAgIH0KCiAgICBwdWJsaWMgcmVjb3JkIE1vZGVsVGVzdFJlcXVlc3QoU3RyaW5nIGtpbmQpIHsKICAgIH0KCiAgICAvKiog5b6F5rWL5qih5Z6L57G75Z6L44CCICovCiAgICBlbnVtIE1vZGVsS2luZCB7CiAgICAgICAgRU1CRURESU5HLAogICAgICAgIFRFWFQ7CgogICAgICAgIHN0YXRpYyBNb2RlbEtpbmQgZnJvbShTdHJpbmcgdmFsdWUpIHsKICAgICAgICAgICAgaWYgKHZhbHVlID09IG51bGwpIHsKICAgICAgICAgICAgICAgIHJldHVybiBudWxsOwogICAgICAgICAgICB9CiAgICAgICAgICAgIHRyeSB7CiAgICAgICAgICAgICAgICByZXR1cm4gdmFsdWVPZih2YWx1ZS50cmltKCkudG9VcHBlckNhc2UoTG9jYWxlLlJPT1QpKTsKICAgICAgICAgICAgfSBjYXRjaCAoSWxsZWdhbEFyZ3VtZW50RXhjZXB0aW9uIGV4Y2VwdGlvbikgewogICAgICAgICAgICAgICAgcmV0dXJuIG51bGw7CiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICB9Cn0K
+package com.aireview.controller;
+
+import com.aireview.common.Result;
+import com.aireview.dto.AccessSetting;
+import com.aireview.dto.GeneralSetting;
+import com.aireview.dto.InstanceSettingVO;
+import com.aireview.dto.ModelConfig;
+import com.aireview.dto.ModelTestVO;
+import com.aireview.dto.PersistenceSetting;
+import com.aireview.index.IndexingException;
+import com.aireview.index.ModelClientProvider;
+import com.aireview.security.RequireRole;
+import com.aireview.service.InstanceSettingService;
+import jakarta.validation.constraints.NotBlank;
+import java.util.List;
+import java.util.Locale;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+/**
+ * 实例设置接口（对齐 memos 的 InstanceService 设置部分）。
+ *
+ * <p>除通用 KV 接口外，提供 GENERAL / ACCESS 两个类型安全的便捷接口，
+ * 供管理后台直接读写布尔开关与访问模式，避免前端手拼 JSON。
+ */
+@RestController
+@RequestMapping("/api/instance/settings")
+public class InstanceSettingController {
+
+    private final InstanceSettingService instanceSettingService;
+    private final ModelClientProvider modelClientProvider;
+
+    public InstanceSettingController(InstanceSettingService instanceSettingService,
+        ModelClientProvider modelClientProvider) {
+        this.instanceSettingService = instanceSettingService;
+        this.modelClientProvider = modelClientProvider;
+    }
+
+    @GetMapping
+    public Result<List<InstanceSettingVO>> list() {
+        return Result.ok(instanceSettingService.list());
+    }
+
+    @GetMapping("/{name}")
+    public Result<InstanceSettingVO> get(@PathVariable String name) {
+        return Result.ok(instanceSettingService.get(name));
+    }
+
+    @PutMapping("/{name}")
+    public Result<InstanceSettingVO> upsert(@PathVariable @NotBlank String name,
+        @RequestBody(required = false) InstanceSettingRequest request) {
+        String value = request == null ? null : request.value();
+        String description = request == null ? null : request.description();
+        return Result.ok(instanceSettingService.upsert(name, value, description));
+    }
+
+    // ---- 类型安全便捷接口 ----
+
+    /** 读取注册/密码登录开关；匿名可读，用于登录页判断是否展示注册入口。 */
+    @GetMapping("/general")
+    public Result<GeneralSetting> general() {
+        return Result.ok(instanceSettingService.getGeneral());
+    }
+
+    /** 更新注册/密码登录开关；仅管理员。 */
+    @PutMapping("/general")
+    public Result<GeneralSetting> updateGeneral(@RequestBody GeneralSettingRequest request) {
+        GeneralSetting setting = new GeneralSetting(
+            request.disallowUserRegistration(),
+            request.disallowPasswordAuth(),
+            request.forbidChangeUsername(),
+            request.forbidChangeNickname());
+        return Result.ok(instanceSettingService.upsertGeneral(setting));
+    }
+
+    /** 读取数据快照设置；仅管理员。 */
+    @GetMapping("/persistence")
+    public Result<PersistenceSetting> persistence() {
+        return Result.ok(instanceSettingService.getPersistence());
+    }
+
+    /** 保存数据快照设置；仅管理员，服务端校验并规范化路径/周期。 */
+    @PutMapping("/persistence")
+    @RequireRole("ROLE_ADMIN")
+    public Result<PersistenceSetting> updatePersistence(@RequestBody PersistenceSetting request) {
+        return Result.ok(instanceSettingService.upsertPersistence(request));
+    }
+
+    /** 读取访问模式；匿名可读，用于前端判断是否允许匿名浏览公开资源。 */
+    @GetMapping("/access")
+    public Result<AccessSetting> access() {
+        return Result.ok(instanceSettingService.getAccess());
+    }
+
+    /** 更新访问模式；仅管理员。 */
+    @PutMapping("/access")
+    public Result<AccessSetting> updateAccess(@RequestBody AccessModeRequest request) {
+        AccessSetting.Mode mode = AccessSetting.Mode.valueOf(
+            request.mode().toUpperCase(java.util.Locale.ROOT));
+        return Result.ok(instanceSettingService.upsertAccess(new AccessSetting(mode)));
+    }
+
+    // ---- 大模型配置（嵌入式模型 / 文本模型） ----
+
+    /** 读取大模型配置；仅管理员。 */
+    @GetMapping("/model")
+    @RequireRole("ROLE_ADMIN")
+    public Result<ModelConfig> model() {
+        return Result.ok(instanceSettingService.getModel());
+    }
+
+    /** 保存大模型配置；仅管理员，服务端规范化地址/密钥/模型名。 */
+    @PutMapping("/model")
+    @RequireRole("ROLE_ADMIN")
+    public Result<ModelConfig> updateModel(@RequestBody ModelConfig request) {
+        return Result.ok(instanceSettingService.upsertModel(request));
+    }
+
+    /**
+     * 模型连通性测试；仅管理员。按请求指定类型真实调用模型，
+     * 失败以 {@code success=false} 返回可读原因，不抛 500。
+     */
+    @PostMapping("/model/test")
+    @RequireRole("ROLE_ADMIN")
+    public Result<ModelTestVO> testModel(@RequestBody ModelTestRequest request) {
+        ModelKind kind = ModelKind.from(request.kind());
+        if (kind == null) {
+            return Result.ok(ModelTestVO.fail("未知的模型类型：" + request.kind()));
+        }
+        try {
+            if (kind == ModelKind.EMBEDDING) {
+                modelClientProvider.testEmbedding();
+                return Result.ok(ModelTestVO.ok("嵌入式模型连接成功"));
+            }
+            modelClientProvider.testText();
+            return Result.ok(ModelTestVO.ok("文本模型连接成功"));
+        } catch (IndexingException exception) {
+            return Result.ok(ModelTestVO.fail(exception.getMessage()));
+        }
+    }
+
+    /** 简单请求体。 */
+    public record InstanceSettingRequest(String value, String description) {
+    }
+
+    public record GeneralSettingRequest(boolean disallowUserRegistration,
+        boolean disallowPasswordAuth,
+        boolean forbidChangeUsername,
+        boolean forbidChangeNickname) {
+    }
+
+    public record AccessModeRequest(String mode) {
+    }
+
+    public record ModelTestRequest(String kind) {
+    }
+
+    /** 待测模型类型。 */
+    enum ModelKind {
+        EMBEDDING,
+        TEXT;
+
+        static ModelKind from(String value) {
+            if (value == null) {
+                return null;
+            }
+            try {
+                return valueOf(value.trim().toUpperCase(Locale.ROOT));
+            } catch (IllegalArgumentException exception) {
+                return null;
+            }
+        }
+    }
+}
