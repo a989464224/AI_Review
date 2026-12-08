@@ -1,27 +1,31 @@
-import { del, post, request } from './request'
+import { del, patch, post, request } from './request'
 import type {
-  AskChatPayload,
+  AskMessagePayload,
   AskRagPayload,
   AskResult,
   ChatMessagePage,
-  ChatMode,
   ChatSession,
+  SelectedScope,
 } from '../types/chat'
 
-function sessionPath(mode?: ChatMode): string {
-  return mode === undefined ? '/api/chat/sessions' : `/api/chat/sessions?mode=${mode}`
-}
-
 export const chatApi = {
-  /** 会话列表；按 mode 过滤时由服务端返回，不在前端伪造筛选。 */
-  list: (mode?: ChatMode) => request<ChatSession[]>(sessionPath(mode)),
-  create: (mode: ChatMode, title?: string) => post<ChatSession>('/api/chat/sessions', { mode, title }),
+  /** 会话列表；keyword 非空时服务端按标题或消息正文过滤。 */
+  list: (keyword?: string) =>
+    request<ChatSession[]>(
+      keyword === undefined || keyword.trim() === ''
+        ? '/api/chat/sessions'
+        : `/api/chat/sessions?keyword=${encodeURIComponent(keyword.trim())}`,
+    ),
+  create: () => post<ChatSession>('/api/chat/sessions', {}),
+  /** 改名和/或更新范围；字段为 undefined 时不改动。 */
+  update: (id: number, payload: { title?: string; selectedScope?: SelectedScope }) =>
+    patch<ChatSession>(`/api/chat/sessions/${id}`, payload),
   remove: (id: number) => del<null>(`/api/chat/sessions/${id}`),
   messages: (id: number) => request<ChatMessagePage>(`/api/chat/sessions/${id}/messages`),
-  /** 普通聊天：请求体只有 question，绝不携带资料范围。 */
-  askChat: (id: number, payload: AskChatPayload) =>
+  /** 统一提问：带 selectedScope 走 RAG，不带则普通聊天。 */
+  ask: (id: number, payload: AskMessagePayload) =>
     post<AskResult>(`/api/chat/sessions/${id}/messages`, payload),
-  /** 知识库问答：请求体携带本次显式授权的资料范围。 */
+  /** 兼容旧客户端。 */
   askRag: (id: number, payload: AskRagPayload) =>
     post<AskResult>(`/api/rag/sessions/${id}/messages`, payload),
 }

@@ -45,6 +45,12 @@ export type ChatMessagePage = {
   selectedScope: SelectedScope | null
 }
 
+export type AskMessagePayload = {
+  question: string
+  selectedScope?: SelectedScope
+}
+
+/** 兼容旧客户端的类型别名。 */
 export type AskChatPayload = {
   question: string
 }

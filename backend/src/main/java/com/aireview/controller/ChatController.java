@@ -1,0 +1,74 @@
+package com.aireview.controller;
+
+import com.aireview.common.Result;
+import com.aireview.dto.AskMessageRequest;
+import com.aireview.dto.AskQuestionRequest;
+import com.aireview.dto.AskResultVO;
+import com.aireview.dto.ChatMessagePageVO;
+import com.aireview.dto.ChatSessionVO;
+import com.aireview.dto.CreateChatSessionRequest;
+import com.aireview.dto.UpdateChatSessionRequest;
+import com.aireview.service.ChatService;
+import jakarta.validation.Valid;
+import java.util.List;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+/** 问答会话：普通聊天与知识库问答共用。所有登录用户可用。 */
+@RestController
+@RequestMapping("/api/chat/sessions")
+public class ChatController {
+    private final ChatService chatService;
+
+    public ChatController(ChatService chatService) {
+        this.chatService = chatService;
+    }
+
+    @GetMapping
+    public Result<List<ChatSessionVO>> list(@RequestParam(required = false) String keyword) {
+        return Result.ok(chatService.list(keyword));
+    }
+
+    @PostMapping
+    public Result<ChatSessionVO> create(@Valid @RequestBody CreateChatSessionRequest request) {
+        return Result.ok(chatService.create(request));
+    }
+
+    @PatchMapping("/{id}")
+    public Result<ChatSessionVO> update(@PathVariable Long id,
+        @RequestBody UpdateChatSessionRequest request) {
+        return Result.ok(chatService.update(id, request));
+    }
+
+    @GetMapping("/{id}/messages")
+    public Result<ChatMessagePageVO> messages(@PathVariable Long id) {
+        return Result.ok(chatService.messages(id));
+    }
+
+    @DeleteMapping("/{id}")
+    public Result<Void> delete(@PathVariable Long id) {
+        chatService.delete(id);
+        return Result.ok(null);
+    }
+
+    /** 统一提问：请求体带 selectedScope 走 RAG，不带则普通聊天。 */
+    @PostMapping("/{id}/messages")
+    public Result<AskResultVO> ask(@PathVariable Long id,
+        @Valid @RequestBody AskMessageRequest request) {
+        return Result.ok(chatService.ask(id, request));
+    }
+
+    /** 兼容旧客户端：普通聊天提问。 */
+    @PostMapping("/{id}/ask-chat")
+    public Result<AskResultVO> askChat(@PathVariable Long id,
+        @Valid @RequestBody AskQuestionRequest request) {
+        return Result.ok(chatService.askChat(id, request));
+    }
+}

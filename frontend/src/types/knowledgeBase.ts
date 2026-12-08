@@ -10,7 +10,8 @@ export type KnowledgeBase = {
   ownerId: number
   name: string
   description: string | null
-  memberRole: MemberRole
+  /** 当前用户角色；非成员（访客）为 null。 */
+  memberRole: MemberRole | null
   createdAt: string
   updatedAt: string
 }

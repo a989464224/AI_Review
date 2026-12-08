@@ -30,7 +30,6 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -45,7 +44,6 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 public class KnowledgeBaseServiceImpl implements KnowledgeBaseService {
-    private static final Set<MemberRole> ALL_ROLES = Set.of(MemberRole.OWNER, MemberRole.EDITOR, MemberRole.VIEWER);
     private static final Set<MemberRole> EDITOR_OR_OWNER = Set.of(MemberRole.OWNER, MemberRole.EDITOR);
     private static final Set<MemberRole> OWNER_ONLY = Set.of(MemberRole.OWNER);
 
@@ -82,27 +80,30 @@ public class KnowledgeBaseServiceImpl implements KnowledgeBaseService {
 
     @Override
     public List<KnowledgeBaseVO> list() {
-        Long userId = UserContext.require();
-        List<KnowledgeBaseMember> members = memberMapper.selectList(
-            Wrappers.<KnowledgeBaseMember>lambdaQuery().eq(KnowledgeBaseMember::getUserId, userId));
-        if (members.isEmpty()) {
+        UserContext.require();
+        // 知识库对所有登录用户可见（问答对所有人开放），不再只返回本人为成员的知识库。
+        List<KnowledgeBase> all = knowledgeBaseMapper.selectList(null);
+        if (all.isEmpty()) {
             return List.of();
         }
-        List<Long> kbIds = members.stream().map(KnowledgeBaseMember::getKnowledgeBaseId).distinct().toList();
-        Map<Long, KnowledgeBase> kbMap = knowledgeBaseMapper.selectBatchIds(kbIds).stream()
-            .collect(Collectors.toMap(KnowledgeBase::getId, Function.identity()));
-        return members.stream()
-            .map(member -> kbMap.get(member.getKnowledgeBaseId()))
-            .filter(Objects::nonNull)
-            .sorted(Comparator.comparing(KnowledgeBase::getUpdatedAt, Comparator.nullsLast(Comparator.reverseOrder())))
-            .map(kb -> toVO(kb, roleOf(kb.getId(), members)))
+        Map<Long, KnowledgeBaseMember> myMembers = memberMapper.selectList(
+            Wrappers.<KnowledgeBaseMember>lambdaQuery()
+                .eq(KnowledgeBaseMember::getUserId, UserContext.require())).stream()
+            .collect(Collectors.toMap(KnowledgeBaseMember::getKnowledgeBaseId, Function.identity(),
+                (a, b) -> a));
+        return all.stream()
+            .sorted(Comparator.comparing(KnowledgeBase::getUpdatedAt,
+                Comparator.nullsLast(Comparator.reverseOrder())))
+            .map(kb -> toVO(kb, myMembers.containsKey(kb.getId())
+                ? myMembers.get(kb.getId()).getMemberRole() : null))
             .toList();
     }
 
     @Override
     public KnowledgeBaseVO detail(Long id) {
-        MemberRole role = requireMember(id, ALL_ROLES);
-        return toVO(loadKnowledgeBase(id), role.name());
+        KnowledgeBase kb = loadKnowledgeBase(id);
+        // 详情对所有登录用户可见；非成员角色为 null（访客）。
+        return toVO(kb, roleOf(id));
     }
 
     @Override
@@ -130,7 +131,7 @@ public class KnowledgeBaseServiceImpl implements KnowledgeBaseService {
 
     @Override
     public List<KnowledgeBaseMemberVO> listMembers(Long kbId) {
-        requireMember(kbId, ALL_ROLES);
+        loadKnowledgeBase(kbId);
         List<KnowledgeBaseMember> members = memberMapper.selectList(
             Wrappers.<KnowledgeBaseMember>lambdaQuery().eq(KnowledgeBaseMember::getKnowledgeBaseId, kbId));
         if (members.isEmpty()) {
@@ -190,7 +191,7 @@ public class KnowledgeBaseServiceImpl implements KnowledgeBaseService {
 
     @Override
     public List<KnowledgeBaseResourceVO> listResources(Long kbId) {
-        requireMember(kbId, ALL_ROLES);
+        loadKnowledgeBase(kbId);
         List<KnowledgeBaseResource> resources = resourceMapper.selectList(
             Wrappers.<KnowledgeBaseResource>lambdaQuery().eq(KnowledgeBaseResource::getKnowledgeBaseId, kbId));
         if (resources.isEmpty()) {
@@ -348,12 +349,12 @@ public class KnowledgeBaseServiceImpl implements KnowledgeBaseService {
             memberRole, kb.getCreatedAt(), kb.getUpdatedAt());
     }
 
-    private static String roleOf(Long kbId, List<KnowledgeBaseMember> members) {
-        return members.stream()
-            .filter(member -> member.getKnowledgeBaseId().equals(kbId))
-            .map(KnowledgeBaseMember::getMemberRole)
-            .findFirst()
-            .orElse(null);
+    /** 当前用户在某知识库中的成员角色；非成员返回 {@code null}（访客）。 */
+    private String roleOf(Long kbId) {
+        KnowledgeBaseMember member = memberMapper.selectOne(Wrappers.<KnowledgeBaseMember>lambdaQuery()
+            .eq(KnowledgeBaseMember::getKnowledgeBaseId, kbId)
+            .eq(KnowledgeBaseMember::getUserId, UserContext.require()));
+        return member == null ? null : member.getMemberRole();
     }
 
     private static MemberRole parseRole(String value) {

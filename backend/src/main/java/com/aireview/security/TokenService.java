@@ -88,7 +88,7 @@ public class TokenService {
     }
 
     public UserVO toVO(User user) {
-        return new UserVO(user.getId(), user.getUsername(), user.getNickname(),
+        return new UserVO(user.getId(), user.getUsername(), user.getNickname(), user.getAvatarUrl(),
             userMapper.selectRoleCodes(user.getId()), user.getCreatedAt());
     }
 }

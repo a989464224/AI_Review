@@ -64,26 +64,25 @@ class KnowledgeBaseControllerTest extends AbstractIntegrationTest {
     }
 
     @Test
-    void listReturnsOnlyMembersKnowledgeBases() throws Exception {
+    void listReturnsAllKnowledgeBasesForAllUsers() throws Exception {
         String alice = register("alice");
         String bob = register("bob");
         String dave = register("dave");
         createKb(alice, "alice 的知识库");
         createKb(bob, "bob 的知识库");
 
+        // 所有登录用户都能看到全部知识库；成员带角色，非成员角色为空
         mockMvc.perform(get("/api/knowledge-bases").header("Authorization", bearer(alice)))
             .andExpect(status().isOk())
-            .andExpect(jsonPath("$.data.length()").value(1))
-            .andExpect(jsonPath("$.data[0].name").value("alice 的知识库"))
-            .andExpect(jsonPath("$.data[0].memberRole").value("OWNER"));
+            .andExpect(jsonPath("$.data.length()").value(2));
 
         mockMvc.perform(get("/api/knowledge-bases").header("Authorization", bearer(dave)))
             .andExpect(status().isOk())
-            .andExpect(jsonPath("$.data.length()").value(0));
+            .andExpect(jsonPath("$.data.length()").value(2));
     }
 
     @Test
-    void detailRequiresMembership() throws Exception {
+    void detailVisibleToAllAuthenticatedUsers() throws Exception {
         String alice = register("alice");
         String bob = register("bob");
         long kbId = createKb(alice, "kb");
@@ -92,9 +91,11 @@ class KnowledgeBaseControllerTest extends AbstractIntegrationTest {
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.data.memberRole").value("OWNER"));
 
+        // 非成员也能查看详情，角色为空
         mockMvc.perform(get("/api/knowledge-bases/" + kbId).header("Authorization", bearer(bob)))
-            .andExpect(status().isForbidden())
-            .andExpect(jsonPath("$.code").value(403));
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.data.name").value("kb"))
+            .andExpect(jsonPath("$.data.memberRole").isEmpty());
     }
 
     @Test
@@ -325,7 +326,7 @@ class KnowledgeBaseControllerTest extends AbstractIntegrationTest {
     }
 
     @Test
-    void listResourcesRequiresMembershipAndReturnsNames() throws Exception {
+    void listResourcesVisibleToAllAndReturnsNames() throws Exception {
         String alice = register("alice");
         String dave = register("dave");
         long kbId = createKb(alice, "kb");
@@ -334,8 +335,10 @@ class KnowledgeBaseControllerTest extends AbstractIntegrationTest {
         addResource(alice, kbId, "NOTE", noteId);
         addResource(alice, kbId, "DOCUMENT", docId);
 
+        // 非成员也能查看资料列表
         mockMvc.perform(get("/api/knowledge-bases/" + kbId + "/resources").header("Authorization", bearer(dave)))
-            .andExpect(status().isForbidden());
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.data.length()").value(2));
 
         String body = mockMvc.perform(get("/api/knowledge-bases/" + kbId + "/resources")
                 .header("Authorization", bearer(alice)))

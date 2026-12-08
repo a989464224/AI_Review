@@ -1,0 +1,206 @@
+package com.aireview.service.impl;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import com.aireview.common.BusinessException;
+import com.aireview.dto.AskQuestionRequest;
+import com.aireview.dto.AskRagRequest;
+import com.aireview.dto.AskResultVO;
+import com.aireview.dto.ChatMessagePageVO;
+import com.aireview.dto.ChatSessionVO;
+import com.aireview.dto.CreateChatSessionRequest;
+import com.aireview.dto.KnowledgeBaseAskResponse;
+import com.aireview.dto.SelectedScope;
+import com.aireview.entity.ChatMessage;
+import com.aireview.entity.ChatSession;
+import com.aireview.index.ModelClientProvider;
+import com.aireview.index.VectorStore;
+import com.aireview.mapper.ChatMessageMapper;
+import com.aireview.mapper.ChatSessionMapper;
+import com.aireview.mapper.DocumentMapper;
+import com.aireview.mapper.NoteMapper;
+import com.aireview.service.KnowledgeBaseAskService;
+import com.aireview.util.UserContext;
+import com.baomidou.mybatisplus.core.MybatisConfiguration;
+import com.baomidou.mybatisplus.core.conditions.Wrapper;
+import com.baomidou.mybatisplus.core.metadata.TableInfoHelper;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.util.List;
+import org.apache.ibatis.builder.MapperBuilderAssistant;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+class ChatServiceImplTest {
+    @Mock private ChatSessionMapper sessionMapper;
+    @Mock private ChatMessageMapper messageMapper;
+    @Mock private NoteMapper noteMapper;
+    @Mock private DocumentMapper documentMapper;
+    @Mock private VectorStore vectorStore;
+    @Mock private ModelClientProvider modelClientProvider;
+    @Mock private KnowledgeBaseAskService knowledgeBaseAskService;
+
+    private final ObjectMapper objectMapper = new ObjectMapper();
+    private ChatServiceImpl service;
+
+    @BeforeEach
+    void setUp() {
+        // 纯 Mockito 单测无 Spring 上下文，手动初始化 MyBatis-Plus lambda 列缓存
+        TableInfoHelper.initTableInfo(new MapperBuilderAssistant(new MybatisConfiguration(), ""), ChatSession.class);
+        TableInfoHelper.initTableInfo(new MapperBuilderAssistant(new MybatisConfiguration(), ""), ChatMessage.class);
+        UserContext.set(42L);
+        service = new ChatServiceImpl(sessionMapper, messageMapper, noteMapper, documentMapper,
+            vectorStore, modelClientProvider, knowledgeBaseAskService, objectMapper, 3, 5);
+    }
+
+    @AfterEach
+    void tearDown() {
+        UserContext.clear();
+    }
+
+    @Test
+    void createSetsCurrentUserDefaultTitleAndUnifiedMode() {
+        when(sessionMapper.selectList(any())).thenReturn(List.of());
+        when(sessionMapper.selectById(any())).thenAnswer(inv -> session(1L, 42L, "chat", "新会话"));
+
+        ChatSessionVO vo = service.create(new CreateChatSessionRequest("rag", ""));
+
+        ArgumentCaptor<ChatSession> captor = ArgumentCaptor.forClass(ChatSession.class);
+        verify(sessionMapper).insert(captor.capture());
+        assertThat(captor.getValue().getUserId()).isEqualTo(42L);
+        assertThat(captor.getValue().getMode()).isEqualTo("chat");
+        assertThat(captor.getValue().getTitle()).isEqualTo("新会话");
+        assertThat(vo.title()).isEqualTo("新会话");
+    }
+
+    @Test
+    void createReusesExistingEmptySession() {
+        ChatSession empty = session(5L, 42L, "chat", "新会话");
+        when(sessionMapper.selectList(any())).thenReturn(List.of(empty));
+        when(messageMapper.selectList(any())).thenReturn(List.of());
+
+        ChatSessionVO vo = service.create(new CreateChatSessionRequest("chat", ""));
+
+        verify(sessionMapper, never()).insert(any(ChatSession.class));
+        assertThat(vo.id()).isEqualTo(5L);
+    }
+
+    @Test
+    void createDoesNotReuseSessionWithMessages() {
+        ChatSession used = session(6L, 42L, "chat", "有内容");
+        when(sessionMapper.selectList(any())).thenReturn(List.of(used));
+        ChatMessage msg = new ChatMessage();
+        msg.setSessionId(6L);
+        when(messageMapper.selectList(any())).thenReturn(List.of(msg));
+        when(sessionMapper.selectById(any())).thenAnswer(inv -> session(7L, 42L, "chat", "新会话"));
+
+        service.create(new CreateChatSessionRequest("chat", ""));
+
+        verify(sessionMapper).insert(any(ChatSession.class));
+    }
+
+    @Test
+    void updateChangesTitleAndScope() throws Exception {
+        ChatSession session = session(9L, 42L, "chat", "旧标题");
+        when(sessionMapper.selectOne(any())).thenReturn(session);
+        when(sessionMapper.selectById(9L)).thenReturn(session);
+        com.aireview.dto.UpdateChatSessionRequest request =
+            new com.aireview.dto.UpdateChatSessionRequest("新标题", new SelectedScope(3L, null));
+
+        ChatSessionVO vo = service.update(9L, request);
+
+        assertThat(session.getTitle()).isEqualTo("新标题");
+        assertThat(session.getSelectedScope()).contains("knowledgeBaseId");
+        verify(sessionMapper).updateById(session);
+        assertThat(vo.id()).isEqualTo(9L);
+    }
+
+    @Test
+    void loadSessionRejectsOtherUsersSession() {
+        when(sessionMapper.selectOne(any())).thenReturn(null);
+
+        BusinessException exception = assertThrows(BusinessException.class,
+            () -> service.messages(9L));
+
+        assertThat(exception.getCode()).isEqualTo(404);
+    }
+
+    @Test
+    void askChatPersistsTwoMessages() {
+        ChatSession session = session(7L, 42L, "chat", "聊天");
+        when(sessionMapper.selectOne(any())).thenReturn(session);
+        when(messageMapper.insert(any(ChatMessage.class))).thenAnswer(inv -> null);
+        when(messageMapper.selectById(any())).thenAnswer(inv -> {
+            ChatMessage m = new ChatMessage();
+            m.setId(100L);
+            m.setSessionId(7L);
+            m.setRole("user");
+            m.setContent("你好");
+            return m;
+        });
+        when(modelClientProvider.chat("你好")).thenReturn("你好！有什么可以帮你？");
+
+        AskResultVO result = service.askChat(7L, new AskQuestionRequest("  你好  "));
+
+        assertThat(result.userMessage().content()).isEqualTo("你好");
+        assertThat(result.assistantMessage()).isNotNull();
+        verify(messageMapper, org.mockito.Mockito.times(2)).insert(any(ChatMessage.class));
+    }
+
+    @Test
+    void askRagWithKnowledgeBaseDelegatesAndPersistsScope() {
+        ChatSession session = session(8L, 42L, "rag", "问答");
+        when(sessionMapper.selectOne(any())).thenReturn(session);
+        when(messageMapper.selectById(any())).thenAnswer(inv -> {
+            ChatMessage m = new ChatMessage();
+            m.setId(200L);
+            m.setSessionId(8L);
+            return m;
+        });
+        when(knowledgeBaseAskService.ask(eq(3L), any()))
+            .thenReturn(new KnowledgeBaseAskResponse("答案", List.of()));
+
+        AskRagRequest request = new AskRagRequest("问题", new SelectedScope(3L, null));
+        AskResultVO result = service.askRag(8L, request);
+
+        assertThat(result.assistantMessage()).isNotNull();
+        verify(knowledgeBaseAskService).ask(eq(3L), any());
+        ArgumentCaptor<ChatSession> captor = ArgumentCaptor.forClass(ChatSession.class);
+        verify(sessionMapper).updateById(captor.capture());
+        assertThat(captor.getValue().getSelectedScope()).contains("knowledgeBaseId");
+    }
+
+    @Test
+    void askRagRejectsEmptyScope() {
+        ChatSession session = session(8L, 42L, "rag", "问答");
+        when(sessionMapper.selectOne(any())).thenReturn(session);
+        when(messageMapper.selectById(any())).thenReturn(new ChatMessage());
+
+        BusinessException exception = assertThrows(BusinessException.class,
+            () -> service.askRag(8L, new AskRagRequest("问题", new SelectedScope(null, List.of()))));
+
+        assertThat(exception.getCode()).isEqualTo(400);
+        verify(knowledgeBaseAskService, never()).ask(any(), any());
+    }
+
+    private static ChatSession session(long id, long userId, String mode, String title) {
+        ChatSession session = new ChatSession();
+        session.setId(id);
+        session.setUserId(userId);
+        session.setMode(mode);
+        session.setTitle(title);
+        return session;
+    }
+}

@@ -18,27 +18,40 @@ afterEach(() => {
 })
 
 describe('chatApi', () => {
-  it('lists sessions with and without mode filter', async () => {
+  it('lists sessions with and without keyword', async () => {
     const fetchMock = mockFetch()
 
     await chatApi.list()
-    await chatApi.list('rag')
+    await chatApi.list('报销')
 
     expect(fetchMock.mock.calls[0][0]).toBe('/api/chat/sessions')
-    expect(fetchMock.mock.calls[1][0]).toBe('/api/chat/sessions?mode=rag')
+    expect(fetchMock.mock.calls[1][0]).toBe('/api/chat/sessions?keyword=%E6%8A%A5%E9%94%80')
   })
 
   it('creates and removes sessions', async () => {
     const fetchMock = mockFetch()
 
-    await chatApi.create('rag', '报销问答')
+    await chatApi.create()
     await chatApi.remove(7)
 
     expect(fetchMock.mock.calls[0][0]).toBe('/api/chat/sessions')
     expect(fetchMock.mock.calls[0][1].method).toBe('POST')
-    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ mode: 'rag', title: '报销问答' })
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({})
     expect(fetchMock.mock.calls[1][0]).toBe('/api/chat/sessions/7')
     expect(fetchMock.mock.calls[1][1].method).toBe('DELETE')
+  })
+
+  it('updates title and scope via PATCH', async () => {
+    const fetchMock = mockFetch()
+
+    await chatApi.update(7, { title: '新标题', selectedScope: { knowledgeBaseId: 3 } })
+
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/chat/sessions/7')
+    expect(fetchMock.mock.calls[0][1].method).toBe('PATCH')
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
+      title: '新标题',
+      selectedScope: { knowledgeBaseId: 3 },
+    })
   })
 
   it('loads message history and citations', async () => {
@@ -52,20 +65,20 @@ describe('chatApi', () => {
   it('sends plain chat without any resource scope', async () => {
     const fetchMock = mockFetch()
 
-    await chatApi.askChat(7, { question: '你好' })
+    await chatApi.ask(7, { question: '你好' })
 
     expect(fetchMock.mock.calls[0][0]).toBe('/api/chat/sessions/7/messages')
     expect(fetchMock.mock.calls[0][1].method).toBe('POST')
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ question: '你好' })
   })
 
-  it('sends RAG question with explicit scope to the rag endpoint', async () => {
+  it('sends RAG question with explicit scope to the unified endpoint', async () => {
     const fetchMock = mockFetch()
     const selectedScope = { knowledgeBaseId: 3 }
 
-    await chatApi.askRag(7, { question: '报销标准？', selectedScope })
+    await chatApi.ask(7, { question: '报销标准？', selectedScope })
 
-    expect(fetchMock.mock.calls[0][0]).toBe('/api/rag/sessions/7/messages')
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/chat/sessions/7/messages')
     expect(fetchMock.mock.calls[0][1].method).toBe('POST')
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
       question: '报销标准？',

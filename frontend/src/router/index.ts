@@ -14,9 +14,7 @@ import ProfileView from '../views/ProfileView.vue'
 import SettingsView from '../views/SettingsView.vue'
 import SettingsLayout from '../components/layout/SettingsLayout.vue'
 import AdminView from '../views/AdminView.vue'
-import ChatSessionListView from '../views/ChatSessionListView.vue'
-import RagSessionView from '../views/RagSessionView.vue'
-import ChatView from '../views/ChatView.vue'
+import ChatWorkspaceView from '../views/ChatWorkspaceView.vue'
 import { useAuthStore } from '../stores/auth'
 
 const router = createRouter({
@@ -36,9 +34,7 @@ const router = createRouter({
         { path: 'knowledge-bases/new', name: 'knowledge-base-new', component: KnowledgeBaseEditView },
         { path: 'knowledge-bases/:id', name: 'knowledge-base-detail', component: KnowledgeBaseDetailView, props: true },
         { path: 'knowledge-bases/:id/edit', name: 'knowledge-base-edit', component: KnowledgeBaseEditView, props: true },
-        { path: 'chats', name: 'chats', component: ChatSessionListView },
-        { path: 'chats/rag/:id?', name: 'rag-session', component: RagSessionView, props: true },
-        { path: 'chats/chat/:id?', name: 'chat-session', component: ChatView, props: true },
+        { path: 'chats/:id?', name: 'chats', component: ChatWorkspaceView },
         // 设置与管理统一收在「头像 → 设置」入口下，个人设置与管理分区共用同一条侧栏
         {
           path: 'settings',

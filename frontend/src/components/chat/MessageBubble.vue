@@ -1,44 +1,74 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import MarkdownRenderer from '../markdown/MarkdownRenderer.vue'
 import CitationCard from './CitationCard.vue'
+import { useAuthStore } from '../../stores/auth'
 import type { ChatMessage } from '../../types/chat'
 
-defineProps<{ message: ChatMessage }>()
+const props = defineProps<{ message: ChatMessage }>()
+const auth = useAuthStore()
+
+const isUser = computed(() => props.message.role === 'user')
+// AI 头像占位图放在 public/avatars/ai.svg，画好后替换同名文件即可
+const aiAvatar = '/avatars/ai.svg'
+const userAvatar = computed(() => auth.user?.avatarUrl ?? '')
+const userInitial = computed(() => {
+  const name = auth.user?.nickname || auth.user?.username || '我'
+  return name.slice(0, 1).toUpperCase()
+})
 </script>
 
 <template>
   <article class="bubble" :class="`bubble--${message.role}`">
-    <div class="bubble__role">{{ message.role === 'user' ? '我' : '助手' }}</div>
-    <div class="bubble__content">
-      <p v-if="message.role === 'user'" class="plain">{{ message.content }}</p>
-      <MarkdownRenderer v-else :content="message.content" />
-      <div v-if="message.role === 'assistant' && message.citations?.length" class="citations">
-        <p class="citations__title">引用</p>
-        <CitationCard v-for="citation in message.citations" :key="citation.chunkId" :citation="citation" />
-      </div>
+    <div class="bubble__avatar">
+      <img v-if="isUser && userAvatar !== ''" :src="userAvatar" alt="我" class="avatar" />
+      <span v-else-if="isUser" class="avatar">{{ userInitial }}</span>
+      <img v-else :src="aiAvatar" alt="助手" class="avatar" />
     </div>
-    <time class="bubble__time">{{ message.createdAt }}</time>
+    <div class="bubble__content">
+      <div class="bubble__body">
+        <p v-if="isUser" class="plain">{{ message.content }}</p>
+        <MarkdownRenderer v-else :content="message.content" />
+        <div v-if="!isUser && message.citations?.length" class="citations">
+          <p class="citations__title">引用</p>
+          <CitationCard v-for="citation in message.citations" :key="citation.chunkId" :citation="citation" />
+        </div>
+      </div>
+      <time class="bubble__time">{{ message.createdAt }}</time>
+    </div>
   </article>
 </template>
 
 <style scoped>
 .bubble {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
+  display: flex;
+  align-items: flex-start;
   gap: 10px;
-  padding: 12px 0;
+  padding: 14px 0;
   border-bottom: 1px solid var(--border);
 }
 .bubble--user {
-  grid-template-columns: 44px minmax(0, 1fr);
+  flex-direction: row-reverse;
 }
-.bubble__role {
-  font-size: 12px;
-  color: var(--fg-muted);
-  padding-top: 2px;
+.bubble__avatar {
+  flex: none;
 }
 .bubble__content {
   min-width: 0;
+  max-width: calc(100% - 46px);
+}
+.bubble--user .bubble__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.bubble__body {
+  padding: 9px 13px;
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+}
+.bubble--user .bubble__body {
+  background: var(--accent-soft);
 }
 .plain {
   margin: 0;
@@ -46,7 +76,8 @@ defineProps<{ message: ChatMessage }>()
   word-break: break-word;
 }
 .bubble__time {
-  grid-column: 2;
+  display: block;
+  margin-top: 4px;
   font-size: 11px;
   color: var(--fg-subtle);
 }

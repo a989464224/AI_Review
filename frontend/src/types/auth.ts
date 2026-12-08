@@ -2,6 +2,7 @@ export type User = {
   id: number
   username: string
   nickname: string | null
+  avatarUrl: string | null
   roles: string[]
   createdAt: string
 }

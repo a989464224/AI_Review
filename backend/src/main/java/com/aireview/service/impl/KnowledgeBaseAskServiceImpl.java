@@ -5,8 +5,9 @@ import com.aireview.common.ResultCode;
 import com.aireview.dto.KnowledgeBaseAskRequest;
 import com.aireview.dto.KnowledgeBaseAskResponse;
 import com.aireview.dto.KnowledgeBaseCitation;
-import com.aireview.dto.KnowledgeBaseResourceVO;
 import com.aireview.entity.Document;
+import com.aireview.entity.KnowledgeBase;
+import com.aireview.entity.KnowledgeBaseResource;
 import com.aireview.entity.Note;
 import com.aireview.index.IndexingException;
 import com.aireview.index.ModelClientProvider;
@@ -15,10 +16,12 @@ import com.aireview.index.VectorHit;
 import com.aireview.index.VectorSearchFilter;
 import com.aireview.index.VectorStore;
 import com.aireview.mapper.DocumentMapper;
+import com.aireview.mapper.KnowledgeBaseMapper;
+import com.aireview.mapper.KnowledgeBaseResourceMapper;
 import com.aireview.mapper.NoteMapper;
 import com.aireview.service.KnowledgeBaseAskService;
-import com.aireview.service.KnowledgeBaseService;
 import com.aireview.util.UserContext;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -34,6 +37,10 @@ import org.springframework.stereotype.Service;
 /**
  * 知识库问答（RAG）：问题嵌入 → 在该知识库已索引的笔记/文件切片中做向量检索 →
  * 拼提示词调用文本模型生成回答，并返回引用来源。
+ *
+ * <p>问答对<b>所有登录用户</b>开放（不要求知识库成员身份）：任何登录用户都能对任意
+ * 知识库提问。为保证跨用户检索命中，向量检索按<b>资料拥有者</b>的 userId 过滤切片，
+ * 而非提问者本人。
  */
 @Service
 public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
@@ -47,7 +54,8 @@ public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
             + "不要编造资料中不存在的信息；如果资料不足以回答，请明确说明“资料中未找到相关信息”。"
             + "回答应简洁、准确，使用中文。";
 
-    private final KnowledgeBaseService knowledgeBaseService;
+    private final KnowledgeBaseMapper knowledgeBaseMapper;
+    private final KnowledgeBaseResourceMapper resourceMapper;
     private final NoteMapper noteMapper;
     private final DocumentMapper documentMapper;
     private final VectorStore vectorStore;
@@ -55,12 +63,13 @@ public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
     private final int topKPerResource;
     private final int topK;
 
-    public KnowledgeBaseAskServiceImpl(KnowledgeBaseService knowledgeBaseService,
-        NoteMapper noteMapper, DocumentMapper documentMapper, @Lazy VectorStore vectorStore,
-        ModelClientProvider modelClientProvider,
+    public KnowledgeBaseAskServiceImpl(KnowledgeBaseMapper knowledgeBaseMapper,
+        KnowledgeBaseResourceMapper resourceMapper, NoteMapper noteMapper, DocumentMapper documentMapper,
+        @Lazy VectorStore vectorStore, ModelClientProvider modelClientProvider,
         @Value("${ai-review.ask.top-k-per-resource:3}") int topKPerResource,
         @Value("${ai-review.ask.top-k:5}") int topK) {
-        this.knowledgeBaseService = knowledgeBaseService;
+        this.knowledgeBaseMapper = knowledgeBaseMapper;
+        this.resourceMapper = resourceMapper;
         this.noteMapper = noteMapper;
         this.documentMapper = documentMapper;
         this.vectorStore = vectorStore;
@@ -71,9 +80,16 @@ public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
 
     @Override
     public KnowledgeBaseAskResponse ask(Long knowledgeBaseId, KnowledgeBaseAskRequest request) {
-        Long userId = UserContext.require();
-        // listResources 内部做成员校验（非成员 403），并返回带 indexStatus 与名称的资源列表
-        List<KnowledgeBaseResourceVO> resources = knowledgeBaseService.listResources(knowledgeBaseId);
+        UserContext.require();
+        // 问答对所有登录用户开放，仅校验知识库存在，不再要求成员身份。
+        KnowledgeBase kb = knowledgeBaseMapper.selectById(knowledgeBaseId);
+        if (kb == null) {
+            throw new BusinessException(ResultCode.NOT_FOUND);
+        }
+        // 直接查该知识库的资源关联（跳过成员校验），资料拥有者由 collectIndexed 填充。
+        List<KnowledgeBaseResource> resources = resourceMapper.selectList(
+            Wrappers.<KnowledgeBaseResource>lambdaQuery()
+                .eq(KnowledgeBaseResource::getKnowledgeBaseId, knowledgeBaseId));
         List<IndexedResource> indexed = collectIndexed(resources);
         if (indexed.isEmpty()) {
             throw new BusinessException(ResultCode.BAD_REQUEST,
@@ -84,7 +100,7 @@ public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
 
         List<RetrievedChunk> chunks;
         try {
-            chunks = retrieve(userId, indexed, queryVector);
+            chunks = retrieve(indexed, queryVector);
         } catch (RuntimeException exception) {
             log.warn("向量检索失败: {}", exception.getMessage());
             throw new BusinessException(ResultCode.UPSTREAM_UNAVAILABLE, "检索服务暂时不可用，请稍后重试");
@@ -102,17 +118,14 @@ public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
         return new KnowledgeBaseAskResponse(answer, citations);
     }
 
-    private List<IndexedResource> collectIndexed(List<KnowledgeBaseResourceVO> resources) {
+    private List<IndexedResource> collectIndexed(List<KnowledgeBaseResource> resources) {
         List<Long> noteIds = new ArrayList<>();
         List<Long> documentIds = new ArrayList<>();
-        for (KnowledgeBaseResourceVO resource : resources) {
-            if (!INDEXED.equals(resource.indexStatus())) {
-                continue;
-            }
-            if (ResourceType.NOTE.name().equals(resource.resourceType())) {
-                noteIds.add(resource.resourceId());
-            } else if (ResourceType.DOCUMENT.name().equals(resource.resourceType())) {
-                documentIds.add(resource.resourceId());
+        for (KnowledgeBaseResource resource : resources) {
+            if (ResourceType.NOTE.name().equals(resource.getResourceType())) {
+                noteIds.add(resource.getResourceId());
+            } else if (ResourceType.DOCUMENT.name().equals(resource.getResourceType())) {
+                documentIds.add(resource.getResourceId());
             }
         }
 
@@ -122,28 +135,37 @@ public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
             .collect(Collectors.toMap(Document::getId, Function.identity()));
 
         List<IndexedResource> result = new ArrayList<>();
-        for (KnowledgeBaseResourceVO resource : resources) {
-            if (!INDEXED.equals(resource.indexStatus())) {
-                continue;
-            }
+        for (KnowledgeBaseResource resource : resources) {
+            long ownerId;
+            String name;
             int contentVersion;
-            if (ResourceType.NOTE.name().equals(resource.resourceType())) {
-                Note note = notes.get(resource.resourceId());
+            String indexStatus;
+            if (ResourceType.NOTE.name().equals(resource.getResourceType())) {
+                Note note = notes.get(resource.getResourceId());
                 if (note == null) {
                     continue;
                 }
+                ownerId = note.getUserId();
+                name = note.getTitle();
                 contentVersion = version(note.getContentVersion());
-            } else if (ResourceType.DOCUMENT.name().equals(resource.resourceType())) {
-                Document document = documents.get(resource.resourceId());
+                indexStatus = note.getIndexStatus();
+            } else if (ResourceType.DOCUMENT.name().equals(resource.getResourceType())) {
+                Document document = documents.get(resource.getResourceId());
                 if (document == null) {
                     continue;
                 }
+                ownerId = document.getUserId();
+                name = document.getFileName();
                 contentVersion = version(document.getContentVersion());
+                indexStatus = document.getIndexStatus();
             } else {
                 continue;
             }
-            result.add(new IndexedResource(ResourceType.valueOf(resource.resourceType()),
-                resource.resourceId(), displayName(resource.name()), contentVersion));
+            if (!INDEXED.equals(indexStatus)) {
+                continue;
+            }
+            result.add(new IndexedResource(ResourceType.valueOf(resource.getResourceType()),
+                resource.getResourceId(), displayName(name), contentVersion, ownerId));
         }
         return result;
     }
@@ -161,11 +183,13 @@ public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
         }
     }
 
-    private List<RetrievedChunk> retrieve(Long userId, List<IndexedResource> indexed, float[] queryVector) {
+    private List<RetrievedChunk> retrieve(List<IndexedResource> indexed, float[] queryVector) {
         List<RetrievedChunk> chunks = new ArrayList<>();
         for (IndexedResource resource : indexed) {
+            // 按资料拥有者的 userId 过滤切片：问答对所有登录用户开放，
+            // 检索必须命中资料拥有者写入的切片，而非提问者本人。
             List<VectorHit> hits = vectorStore.search(
-                new VectorSearchFilter(userId, resource.type(), resource.id(),
+                new VectorSearchFilter(resource.ownerId(), resource.type(), resource.id(),
                     resource.contentVersion(), topKPerResource),
                 queryVector);
             for (VectorHit hit : hits) {
@@ -209,7 +233,7 @@ public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
         return text.length() <= SNIPPET_MAX ? text : text.substring(0, SNIPPET_MAX) + "…";
     }
 
-    private record IndexedResource(ResourceType type, long id, String name, int contentVersion) {
+    private record IndexedResource(ResourceType type, long id, String name, int contentVersion, long ownerId) {
     }
 
     private record RetrievedChunk(IndexedResource resource, VectorHit hit) {

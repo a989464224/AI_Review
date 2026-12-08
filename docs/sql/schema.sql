@@ -298,3 +298,28 @@ CREATE TABLE IF NOT EXISTS `attachment_blob` (
   `content`       LONGBLOB  NOT NULL COMMENT '附件二进制，仅 DATABASE 模式写入',
   PRIMARY KEY (`attachment_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='附件二进制（数据库存储）';
+
+-- 问答会话：普通聊天与知识库问答共用，按 user_id 隔离
+CREATE TABLE IF NOT EXISTS `chat_session` (
+  `id`              BIGINT       NOT NULL AUTO_INCREMENT,
+  `user_id`         BIGINT       NOT NULL COMMENT '所属用户',
+  `mode`            VARCHAR(8)   NOT NULL COMMENT 'chat=普通聊天 / rag=知识库问答',
+  `title`           VARCHAR(255) NOT NULL DEFAULT '' COMMENT '会话标题',
+  `selected_scope`  TEXT         DEFAULT NULL COMMENT 'RAG 范围快照（JSON），仅 rag 模式使用',
+  `created_at`      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at`      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_chat_session_user` (`user_id`, `updated_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='问答会话';
+
+-- 问答消息：一条提问 + 一条回答，引用快照存 JSON
+CREATE TABLE IF NOT EXISTS `chat_message` (
+  `id`          BIGINT       NOT NULL AUTO_INCREMENT,
+  `session_id`  BIGINT       NOT NULL COMMENT '所属会话',
+  `role`        VARCHAR(16)  NOT NULL COMMENT 'user / assistant',
+  `content`     LONGTEXT     NOT NULL COMMENT '消息正文',
+  `citations`   TEXT         DEFAULT NULL COMMENT '引用快照（JSON），仅 assistant 可能有',
+  `created_at`  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_chat_message_session` (`session_id`, `id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='问答消息';

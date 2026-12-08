@@ -13,7 +13,7 @@ defineProps<{ knowledgeBase: KnowledgeBase }>()
         <span v-if="knowledgeBase.description" class="desc">{{ knowledgeBase.description }}</span>
       </span>
       <span class="meta">
-        <span class="badge">{{ MEMBER_ROLE_LABELS[knowledgeBase.memberRole] }}</span>
+        <span class="badge">{{ knowledgeBase.memberRole ? MEMBER_ROLE_LABELS[knowledgeBase.memberRole] : '访客' }}</span>
         <span class="time">{{ knowledgeBase.updatedAt }}</span>
       </span>
     </RouterLink>

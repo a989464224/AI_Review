@@ -36,6 +36,10 @@ const kbId = computed(() => {
 
 const invalidId = computed(() => kbId.value === null)
 const currentUserId = computed(() => auth.user?.id ?? null)
+const roleLabel = computed(() => {
+  const role = store.current?.memberRole
+  return role ? MEMBER_ROLE_LABELS[role] : '访客'
+})
 
 async function load(): Promise<void> {
   if (invalidId.value) {
@@ -175,13 +179,13 @@ async function ask(): Promise<void> {
       <header class="head">
         <div class="head-main">
           <h1>{{ store.current.name }}</h1>
-          <span class="badge">{{ MEMBER_ROLE_LABELS[store.current.memberRole] }}</span>
+          <span class="badge">{{ roleLabel }}</span>
         </div>
         <div class="head-actions">
           <RouterLink class="btn" :to="{ name: 'knowledge-bases' }">返回列表</RouterLink>
           <RouterLink
             class="btn btn-primary"
-            :to="{ name: 'rag-session', query: { knowledgeBaseId: String(kbId) } }"
+            :to="{ name: 'chats', query: { knowledgeBaseId: String(kbId) } }"
           >
             开始问答
           </RouterLink>
