@@ -1,0 +1,61 @@
+export type ChatMode = 'chat' | 'rag'
+
+export type ResourceType = 'NOTE' | 'DOCUMENT'
+
+/** 用户可引用资料的范围标记；与知识库资源共用同一套类型名。 */
+export type ScopedResource = {
+  resourceType: ResourceType
+  resourceId: number
+}
+
+/** 一次知识库问答的授权范围：知识库或若干本人资料，二选一。 */
+export type SelectedScope = {
+  knowledgeBaseId?: number
+  resourceIds?: ScopedResource[]
+}
+
+export type Citation = {
+  ordinal: number
+  chunkId: string
+  resourceType: ResourceType
+  resourceId: number
+  resourceName: string
+  contentSnapshot: string
+}
+
+export type ChatMessage = {
+  id: number
+  role: 'user' | 'assistant'
+  content: string
+  createdAt: string
+  citations?: Citation[]
+}
+
+export type ChatSession = {
+  id: number
+  mode: ChatMode
+  title: string
+  createdAt: string
+  updatedAt: string
+}
+
+/** 回看会话时服务端返回的消息与当时保存的范围快照。 */
+export type ChatMessagePage = {
+  messages: ChatMessage[]
+  selectedScope: SelectedScope | null
+}
+
+export type AskChatPayload = {
+  question: string
+}
+
+export type AskRagPayload = {
+  question: string
+  selectedScope: SelectedScope
+}
+
+/** 提问成功后服务端回传的本轮 user/assistant 两条消息。 */
+export type AskResult = {
+  userMessage: ChatMessage
+  assistantMessage: ChatMessage
+}

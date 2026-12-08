@@ -19,6 +19,10 @@ const navItems = [
     label: '知识库', to: '/knowledge-bases',
     icon: 'M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2zM4 17h15M9 7h5',
   },
+  {
+    label: '问答', to: '/chats',
+    icon: 'M4 5h16v11H8l-4 4zM8 9h8M8 12h5',
+  },
 ]
 
 const displayName = computed(() => auth.user?.nickname ?? auth.user?.username ?? '未登录')
@@ -272,7 +276,7 @@ onBeforeUnmount(() => {
 }
 
 /* 侧栏不设 overflow：账户菜单与 hover 提示都从侧栏右侧弹出，任何裁剪都会切掉它们。
-   导航项数量有限（3 项），无需内部滚动。 */
+   导航项数量有限（4 项），无需内部滚动。 */
 .side-foot {
   margin-top: auto;
   min-width: 0;
