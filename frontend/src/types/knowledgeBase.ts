@@ -40,3 +40,15 @@ export type ResourceAddPayload = {
   resourceType: ResourceType
   resourceId: number
 }
+
+export type KnowledgeBaseCitation = {
+  resourceType: ResourceType
+  resourceId: number
+  resourceName: string
+  snippet: string
+}
+
+export type KnowledgeBaseAskResponse = {
+  answer: string
+  citations: KnowledgeBaseCitation[]
+}

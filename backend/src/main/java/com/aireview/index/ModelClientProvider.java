@@ -40,6 +40,14 @@ public class ModelClientProvider {
             .chat(content);
     }
 
+    /** 按当前配置调用文本模型生成回复（带可选系统提示词）。 */
+    public String chatWithSystem(String systemPrompt, String content) {
+        ModelConfig.ModelTarget target = instanceSettingService.getModel().text();
+        assertConfigured(target, "文本模型");
+        return new QwenTextModelClient(target.baseUrl(), target.apiKey(), target.model(), objectMapper)
+            .chat(systemPrompt, content);
+    }
+
     /** 嵌入式模型连通性测试：嵌入一个固定词，成功即视为联通。 */
     public void testEmbedding() {
         ModelConfig.ModelTarget target = instanceSettingService.getModel().embedding();

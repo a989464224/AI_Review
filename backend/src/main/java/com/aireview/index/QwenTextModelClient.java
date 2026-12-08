@@ -40,9 +40,25 @@ public class QwenTextModelClient {
      * @throws IndexingException 网络、鉴权或响应结构异常时抛出
      */
     public String chat(String content) {
+        return chat(null, content);
+    }
+
+    /**
+     * 发送一条带可选系统提示词的用户消息，返回模型回复的文本内容。
+     *
+     * @param systemPrompt 系统提示词；为 {@code null} 或空时不发送 system 消息
+     * @param content      用户消息内容
+     * @throws IndexingException 网络、鉴权或响应结构异常时抛出
+     */
+    public String chat(String systemPrompt, String content) {
         ObjectNode body = objectMapper.createObjectNode();
         body.put("model", model);
         ArrayNode messages = body.putArray("messages");
+        if (systemPrompt != null && !systemPrompt.isBlank()) {
+            ObjectNode systemMessage = messages.addObject();
+            systemMessage.put("role", "system");
+            systemMessage.put("content", systemPrompt);
+        }
         ObjectNode userMessage = messages.addObject();
         userMessage.put("role", "user");
         userMessage.put("content", content);
