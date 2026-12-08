@@ -14,7 +14,11 @@ public enum ResultCode {
     USERNAME_TAKEN(409, "用户名已被占用"),
     LOCKED(423, "账号已锁定，请稍后再试"),
     TOO_MANY_REQUESTS(429, "请求过于频繁，请稍后再试"),
-    INTERNAL_ERROR(500, "服务器内部错误");
+    INTERNAL_ERROR(500, "服务器内部错误"),
+    /** 外部 AI 服务（嵌入/文本模型）暂时不可用，可稍后重试。 */
+    UPSTREAM_UNAVAILABLE(503, "外部 AI 服务暂时不可用，请稍后重试"),
+    /** 外部 AI 服务响应超时，可稍后重试。 */
+    UPSTREAM_TIMEOUT(504, "外部 AI 服务响应超时，请稍后重试");
 
     private final int code;
     private final String message;

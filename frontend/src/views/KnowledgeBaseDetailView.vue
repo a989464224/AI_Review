@@ -2,11 +2,13 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { documentApi } from '../api/document'
+import { knowledgeBaseApi } from '../api/knowledgeBase'
 import { noteApi } from '../api/note'
+import MarkdownRenderer from '../components/markdown/MarkdownRenderer.vue'
 import ResourceItem from '../components/knowledgeBase/ResourceItem.vue'
 import { useAuthStore } from '../stores/auth'
 import { useKnowledgeBasesStore } from '../stores/knowledgeBases'
-import type { KnowledgeBaseMember, KnowledgeBaseResource } from '../types/knowledgeBase'
+import type { KnowledgeBaseCitation, KnowledgeBaseMember, KnowledgeBaseResource } from '../types/knowledgeBase'
 import type { DocumentSummary } from '../types/document'
 import type { NoteSummary } from '../types/note'
 import { isResourceIncluded, MEMBER_ROLE_LABELS, resourceKey } from '../utils/knowledgeBase'
@@ -136,6 +138,32 @@ async function onRemoveMember(member: KnowledgeBaseMember): Promise<void> {
     error.value = caught instanceof Error ? caught.message : '移除失败'
   }
 }
+
+// —— 问答 ——
+const question = ref('')
+const asking = ref(false)
+const askError = ref('')
+const answer = ref('')
+const citations = ref<KnowledgeBaseCitation[]>([])
+
+async function ask(): Promise<void> {
+  if (invalidId.value || asking.value) return
+  const q = question.value.trim()
+  if (q === '') return
+  asking.value = true
+  askError.value = ''
+  answer.value = ''
+  citations.value = []
+  try {
+    const result = await knowledgeBaseApi.ask(kbId.value as number, q)
+    answer.value = result.answer
+    citations.value = result.citations
+  } catch (caught) {
+    askError.value = caught instanceof Error ? caught.message : '提问失败'
+  } finally {
+    asking.value = false
+  }
+}
 </script>
 
 <template>
@@ -165,6 +193,48 @@ async function onRemoveMember(member: KnowledgeBaseMember): Promise<void> {
       </header>
 
       <p v-if="store.current.description" class="desc">{{ store.current.description }}</p>
+
+      <div class="section">
+        <div class="section-head">
+          <h2>问答</h2>
+          <span class="muted">基于知识库内已索引的资料回答</span>
+        </div>
+
+        <div class="ask-box">
+          <textarea
+            v-model="question"
+            class="ask-input"
+            rows="3"
+            placeholder="输入问题，例如：这个知识库主要讲了什么？"
+            @keydown.ctrl.enter.prevent="ask"
+          ></textarea>
+          <div class="ask-actions">
+            <button class="btn" type="button" :disabled="asking || question.trim() === ''" @click="ask">
+              {{ asking ? '回答中…' : '提问' }}
+            </button>
+          </div>
+        </div>
+
+        <p v-if="askError !== ''" class="form-error">{{ askError }}</p>
+
+        <div v-if="answer !== ''" class="answer">
+          <MarkdownRenderer :content="answer" />
+        </div>
+
+        <ul v-if="citations.length > 0" class="citations">
+          <li
+            v-for="(citation, index) in citations"
+            :key="`${citation.resourceType}-${citation.resourceId}-${index}`"
+            class="citation"
+          >
+            <div class="citation-head">
+              <strong>{{ citation.resourceName }}</strong>
+              <span class="muted">{{ citation.resourceType === 'NOTE' ? '笔记' : '文件' }}</span>
+            </div>
+            <p class="snippet">{{ citation.snippet }}</p>
+          </li>
+        </ul>
+      </div>
 
       <div class="section">
         <div class="section-head">
@@ -423,6 +493,64 @@ h3 {
 .candidate .btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+.ask-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ask-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.ask-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.ask-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+.answer {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+}
+.citations {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.citation {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-size: 13px;
+}
+.citation-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.citation .snippet {
+  margin: 6px 0 0;
+  color: var(--fg-muted);
+  line-height: 1.5;
 }
 @media (max-width: 640px) {
   .head {
