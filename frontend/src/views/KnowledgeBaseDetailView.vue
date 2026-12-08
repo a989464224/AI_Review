@@ -152,6 +152,12 @@ async function onRemoveMember(member: KnowledgeBaseMember): Promise<void> {
         <div class="head-actions">
           <RouterLink class="btn" :to="{ name: 'knowledge-bases' }">返回列表</RouterLink>
           <RouterLink
+            class="btn btn-primary"
+            :to="{ name: 'rag-session', query: { knowledgeBaseId: String(kbId) } }"
+          >
+            开始问答
+          </RouterLink>
+          <RouterLink
             v-if="store.isOwner"
             class="btn"
             :to="{ name: 'knowledge-base-edit', params: { id: String(kbId) } }"
