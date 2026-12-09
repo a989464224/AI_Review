@@ -9,6 +9,7 @@ import com.aireview.dto.GeneralSetting;
 import com.aireview.dto.InstanceSettingVO;
 import com.aireview.dto.ModelConfig;
 import com.aireview.dto.PersistenceSetting;
+import com.aireview.dto.TextModel;
 import com.aireview.entity.InstanceSetting;
 import com.aireview.mapper.InstanceSettingMapper;
 import com.aireview.security.RequireRole;
@@ -19,6 +20,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Locale;
+import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -37,6 +39,7 @@ public class InstanceSettingServiceImpl implements InstanceSettingService {
     public static final String NAME_PERSISTENCE = "PERSISTENCE";
     public static final String NAME_STORAGE = "STORAGE";
     public static final String NAME_MODEL = "MODEL";
+    public static final String NAME_TEXT_MODELS = "TEXT_MODELS";
 
     private static final Logger log = LoggerFactory.getLogger(InstanceSettingServiceImpl.class);
     private final InstanceSettingMapper instanceSettingMapper;
@@ -209,6 +212,37 @@ public class InstanceSettingServiceImpl implements InstanceSettingService {
         }
         ModelConfig normalized = setting.normalize();
         upsert(NAME_MODEL, normalized.toJson(), "大模型配置（嵌入式模型 / 文本模型）");
+        return normalized;
+    }
+
+    @Override
+    public List<TextModel> getTextModels() {
+        InstanceSetting setting = find(NAME_TEXT_MODELS);
+        if (setting == null || setting.getValue() == null || setting.getValue().isBlank()) {
+            return List.of();
+        }
+        if (!TextModel.isValidJson(setting.getValue())) {
+            log.warn("instance_setting.TEXT_MODELS 中的 JSON 已损坏，本次按空列表处理");
+            return List.of();
+        }
+        return TextModel.fromJson(setting.getValue());
+    }
+
+    @Override
+    @Transactional
+    @RequireRole("ROLE_ADMIN")
+    public List<TextModel> upsertTextModels(List<TextModel> models) {
+        List<TextModel> normalized = (models == null ? List.<TextModel>of() : models).stream()
+            .filter(model -> model != null)
+            .map(TextModel::normalize)
+            .filter(model -> !model.id().isBlank())
+            .collect(Collectors.toList());
+        // 校验 id 唯一，避免切换时命中歧义
+        long uniqueIds = normalized.stream().map(TextModel::id).distinct().count();
+        if (uniqueIds != normalized.size()) {
+            throw new BusinessException(ResultCode.BAD_REQUEST, "模型标识不能重复");
+        }
+        upsert(NAME_TEXT_MODELS, TextModel.toJson(normalized), "可选文本模型列表（问答页切换用）");
         return normalized;
     }
 

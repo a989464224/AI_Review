@@ -6,6 +6,7 @@ import com.aireview.dto.GeneralSetting;
 import com.aireview.dto.InstanceSettingVO;
 import com.aireview.dto.ModelConfig;
 import com.aireview.dto.PersistenceSetting;
+import com.aireview.dto.TextModel;
 import java.util.List;
 
 /**
@@ -52,4 +53,10 @@ public interface InstanceSettingService {
 
     /** 写入 MODEL 设置；先校验并规范化，仅管理员可调用。 */
     ModelConfig upsertModel(ModelConfig setting);
+
+    /** 读取可选文本模型列表（问答页模型切换用）；缺失或损坏时返回空列表。 */
+    List<TextModel> getTextModels();
+
+    /** 写入可选文本模型列表；先规范化，仅管理员可调用。 */
+    List<TextModel> upsertTextModels(List<TextModel> models);
 }

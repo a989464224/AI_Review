@@ -37,6 +37,8 @@ export type ChatSession = {
   title: string
   createdAt: string
   updatedAt: string
+  /** 首条用户消息的时间；为空表示尚未提问，列表不显示时间。 */
+  firstMessageAt: string | null
 }
 
 /** 回看会话时服务端返回的消息与当时保存的范围快照。 */
@@ -45,9 +47,18 @@ export type ChatMessagePage = {
   selectedScope: SelectedScope | null
 }
 
+/** 问答页可选文本模型（脱敏，不含 apiKey）。 */
+export type ChatModelOption = {
+  id: string
+  name: string
+  enabled: boolean
+}
+
 export type AskMessagePayload = {
   question: string
   selectedScope?: SelectedScope
+  /** 选定文本模型 id；缺省时服务端回退默认模型。 */
+  modelId?: string | null
 }
 
 /** 兼容旧客户端的类型别名。 */
@@ -60,8 +71,9 @@ export type AskRagPayload = {
   selectedScope: SelectedScope
 }
 
-/** 提问成功后服务端回传的本轮 user/assistant 两条消息。 */
+/** 提问成功后服务端回传的本轮 user/assistant 两条消息，以及可能已更新标题的会话。 */
 export type AskResult = {
   userMessage: ChatMessage
   assistantMessage: ChatMessage
+  session: ChatSession
 }

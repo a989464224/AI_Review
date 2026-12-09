@@ -72,6 +72,45 @@ describe('chatApi', () => {
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ question: '你好' })
   })
 
+  it('lists chat models and enhances prompts', async () => {
+    const fetchMock = vi.fn()
+      .mockImplementationOnce(async () => jsonResponse({
+        code: 0, message: 'OK', data: [{ id: 'm1', name: '模型一', enabled: true }],
+      }))
+      .mockImplementationOnce(async () => jsonResponse({
+        code: 0, message: 'OK', data: { enhanced: '改写后的问题' },
+      }))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const models = await chatApi.models()
+    const enhanced = await chatApi.enhancePrompt('原问题', 'm1')
+
+    expect(models).toEqual([{ id: 'm1', name: '模型一', enabled: true }])
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/chat/models')
+    expect(enhanced.enhanced).toBe('改写后的问题')
+    expect(fetchMock.mock.calls[1][0]).toBe('/api/chat/enhance-prompt')
+    expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toEqual({ question: '原问题', modelId: 'm1' })
+  })
+
+  it('uploads audio as multipart form data for transcription', async () => {
+    const fetchMock = vi.fn().mockImplementation(async () => jsonResponse({
+      code: 0, message: 'OK', data: { text: '识别出的文字' },
+    }))
+    vi.stubGlobal('fetch', fetchMock)
+    const audio = new Blob(['fake-audio'], { type: 'audio/webm' })
+
+    const result = await chatApi.transcribe(audio, 'voice.webm')
+
+    expect(result.text).toBe('识别出的文字')
+    const [path, init] = fetchMock.mock.calls[0]
+    expect(path).toBe('/api/chat/transcribe')
+    expect(init.method).toBe('POST')
+    expect(init.body).toBeInstanceOf(FormData)
+    expect((init.body as FormData).get('file')).not.toBeNull()
+    // 让浏览器自行生成 multipart boundary，不能手动指定 Content-Type
+    expect(init.headers['Content-Type']).toBeUndefined()
+  })
+
   it('sends RAG question with explicit scope to the unified endpoint', async () => {
     const fetchMock = mockFetch()
     const selectedScope = { knowledgeBaseId: 3 }

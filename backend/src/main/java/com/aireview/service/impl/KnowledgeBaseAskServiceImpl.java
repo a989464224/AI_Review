@@ -40,9 +40,8 @@ import org.springframework.stereotype.Service;
  * 知识库问答（RAG）：问题嵌入 → 在该知识库已索引的笔记/文件切片中做向量检索 →
  * 拼提示词调用文本模型生成回答，并返回引用来源。
  *
- * <p>问答对<b>所有登录用户</b>开放（不要求知识库成员身份）：任何登录用户都能对任意
- * 知识库提问。为保证跨用户检索命中，向量检索按<b>资料拥有者</b>的 userId 过滤切片，
- * 而非提问者本人。
+ * <p>问答仅对<b>知识库成员</b>开放，非成员一律返回 403。为保证跨用户检索命中，
+ * 向量检索按<b>资料拥有者</b>的 userId 过滤切片，而非提问者本人。
  */
 @Service
 public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
@@ -120,7 +119,7 @@ public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
             return new KnowledgeBaseAskResponse("知识库资料中未找到与问题相关的信息。", List.of());
         }
 
-        String answer = generate(chunks, request.question());
+        String answer = generate(chunks, request.question(), request.modelId());
         List<KnowledgeBaseCitation> citations = chunks.stream()
             .map(chunk -> new KnowledgeBaseCitation(
                 chunk.resource().type().name(), chunk.resource().id(), chunk.resource().name(),
@@ -240,7 +239,7 @@ public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
     private List<RetrievedChunk> retrieve(List<IndexedResource> indexed, float[] queryVector) {
         List<RetrievedChunk> chunks = new ArrayList<>();
         for (IndexedResource resource : indexed) {
-            // 按资料拥有者的 userId 过滤切片：问答对所有登录用户开放，
+            // 按资料拥有者的 userId 过滤切片：成员之间共享资料，
             // 检索必须命中资料拥有者写入的切片，而非提问者本人。
             List<VectorHit> hits = vectorStore.search(
                 new VectorSearchFilter(resource.ownerId(), resource.type(), resource.id(),
@@ -254,7 +253,7 @@ public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
         return chunks.stream().limit(topK).toList();
     }
 
-    private String generate(List<RetrievedChunk> chunks, String question) {
+    private String generate(List<RetrievedChunk> chunks, String question, String modelId) {
         StringBuilder context = new StringBuilder();
         for (int i = 0; i < chunks.size(); i++) {
             RetrievedChunk chunk = chunks.get(i);
@@ -265,7 +264,7 @@ public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
             + "\n用户问题：" + question + "\n\n请依据上述资料回答。";
         try {
             return modelClientProvider.chatWithSystem(SYSTEM_PROMPT, userContent,
-                ModelClientProvider.SCENE_RAG);
+                ModelClientProvider.SCENE_RAG, modelId);
         } catch (IndexingException exception) {
             log.warn("文本模型调用失败: {}", exception.getMessage());
             throw new BusinessException(ResultCode.UPSTREAM_UNAVAILABLE,

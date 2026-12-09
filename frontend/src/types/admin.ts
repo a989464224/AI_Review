@@ -61,6 +61,16 @@ export type ModelConfig = {
   text: ModelTarget
 }
 
+/** 可选文本模型条目（问答页模型切换用；管理页可编辑完整字段）。 */
+export type TextModel = {
+  id: string
+  name: string
+  baseUrl: string
+  apiKey: string
+  model: string
+  enabled: boolean
+}
+
 /** 模型连通性测试结果。 */
 export type ModelTestResult = {
   success: boolean

@@ -62,6 +62,7 @@ export const useChatSessionsStore = defineStore('chatSessions', () => {
       title: '',
       createdAt: '',
       updatedAt: '',
+      firstMessageAt: null,
     }
     loading.value = true
     try {
@@ -119,8 +120,8 @@ export const useChatSessionsStore = defineStore('chatSessions', () => {
     }
   }
 
-  /** 统一提问：有范围走 RAG，无范围走普通聊天。 */
-  async function ask(question: string): Promise<void> {
+  /** 统一提问：有范围走 RAG，无范围走普通聊天；可指定文本模型。 */
+  async function ask(question: string, modelId?: string | null): Promise<void> {
     const text = question.trim()
     if (text === '') throw new Error('请输入问题')
     if (current.value === null) throw new Error('请先选择或新建会话')
@@ -128,11 +129,20 @@ export const useChatSessionsStore = defineStore('chatSessions', () => {
     asking.value = true
     error.value = ''
     try {
-      const payload = isScopeEmpty(scope.value)
+      const base = isScopeEmpty(scope.value)
         ? { question: text }
         : { question: text, selectedScope: scope.value }
+      // 仅在选定模型时带上 modelId，缺省让服务端回退默认模型
+      const payload = modelId ? { ...base, modelId } : base
       const result = await chatApi.ask(current.value.id, payload)
       messages.value = [...messages.value, result.userMessage, result.assistantMessage]
+      // 首条提问后服务端会生成标题与首条消息时间，同步回列表与当前会话
+      if (result.session) {
+        current.value = result.session
+        sessions.value = sessions.value.map((item) =>
+          item.id === result.session.id ? result.session : item,
+        )
+      }
     } catch (caught) {
       error.value = caught instanceof Error ? caught.message : '提问失败'
       throw caught

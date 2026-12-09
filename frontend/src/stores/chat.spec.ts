@@ -29,6 +29,7 @@ const session: ChatSession = {
   title: '新会话',
   createdAt: '2026-12-08 10:00:00',
   updatedAt: '2026-12-08 10:00:00',
+  firstMessageAt: null,
 }
 
 const userMessage: ChatMessage = {
@@ -55,7 +56,13 @@ const assistantMessage: ChatMessage = {
   ],
 }
 
-const askResult: AskResult = { userMessage, assistantMessage }
+const titledSession: ChatSession = {
+  ...session,
+  title: '报销标准？',
+  firstMessageAt: '2026-12-08 10:01:00',
+}
+
+const askResult: AskResult = { userMessage, assistantMessage, session: titledSession }
 
 beforeEach(() => setActivePinia(createPinia()))
 
@@ -122,6 +129,34 @@ describe('chatSessions store', () => {
       selectedScope: { knowledgeBaseId: 3 },
     })
     expect(store.messages[1].citations?.[0].ordinal).toBe(1)
+  })
+
+  it('passes the selected model id through the ask payload', async () => {
+    const fetchMock = stubSequence(ok(askResult))
+    const store = useChatSessionsStore()
+    store.current = session
+    store.setScope({ knowledgeBaseId: 3 })
+    await store.ask('报销标准？', 'model-b')
+
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
+      question: '报销标准？',
+      selectedScope: { knowledgeBaseId: 3 },
+      modelId: 'model-b',
+    })
+  })
+
+  it('syncs generated title and first message time back to the session list', async () => {
+    const fetchMock = stubSequence(ok(askResult))
+    const store = useChatSessionsStore()
+    store.current = session
+    store.sessions = [session]
+    await store.ask('报销标准？')
+
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(store.current?.title).toBe('报销标准？')
+    expect(store.current?.firstMessageAt).toBe('2026-12-08 10:01:00')
+    expect(store.sessions[0].title).toBe('报销标准？')
+    expect(store.sessions[0].firstMessageAt).toBe('2026-12-08 10:01:00')
   })
 
   it('refuses an empty question without calling the API', async () => {

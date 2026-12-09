@@ -7,6 +7,10 @@ import jakarta.validation.constraints.Size;
 public record KnowledgeBaseAskRequest(
     @NotBlank(message = "问题不能为空")
     @Size(max = 2000, message = "问题不能超过 2000 个字符")
-    String question
+    String question,
+    String modelId
 ) {
+    public KnowledgeBaseAskRequest(String question) {
+        this(question, null);
+    }
 }

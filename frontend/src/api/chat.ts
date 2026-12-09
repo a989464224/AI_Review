@@ -4,6 +4,7 @@ import type {
   AskRagPayload,
   AskResult,
   ChatMessagePage,
+  ChatModelOption,
   ChatSession,
   SelectedScope,
 } from '../types/chat'
@@ -28,4 +29,15 @@ export const chatApi = {
   /** 兼容旧客户端。 */
   askRag: (id: number, payload: AskRagPayload) =>
     post<AskResult>(`/api/rag/sessions/${id}/messages`, payload),
+  /** 问答页可选文本模型列表（脱敏）。 */
+  models: () => request<ChatModelOption[]>('/api/chat/models'),
+  /** 增强提示词：按选定模型改写用户输入。 */
+  enhancePrompt: (question: string, modelId?: string | null) =>
+    post<{ enhanced: string }>('/api/chat/enhance-prompt', { question, modelId }),
+  /** 语音转文字：上传浏览器录音，返回识别出的文本。 */
+  transcribe: (audio: Blob, filename: string) => {
+    const form = new FormData()
+    form.append('file', audio, filename)
+    return request<{ text: string }>('/api/chat/transcribe', { method: 'POST', body: form })
+  },
 }
