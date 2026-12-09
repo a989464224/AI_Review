@@ -132,7 +132,7 @@ bash deploy/preflight.sh
 
 ### 数字大屏（资源观测）
 
-登录后左侧导航出现 **大屏**（仅管理员可见，路由 `/dashboard`），用于查看 Token 与存储的资源使用情况。
+登录后左侧导航出现 **大屏**（路由 `/dashboard`）：管理员看全站数据与排行，普通用户只能看到自己的用量。
 
 - **卡片式布局**：顶部 4 张 KPI 卡（累计 Token / 存储占用 / 今日 Token / 活跃用户），下方「趋势折线 + 用户排行」双栏，点击排行中的用户从右侧抽屉展开详情，窄屏自动单列。
 - **Token 统计口径**：每次文本模型调用成功后由 `TokenUsageRecorder` 落一条 `token_usage` 明细（取上游返回的真实 `usage` 字段，不估算）；额度按「单人额度 × 用户数」计算。
@@ -140,12 +140,14 @@ bash deploy/preflight.sh
 - **趋势**：日 / 周 / 月三种粒度，缺口补 0 保证折线连续；选中某个用户后只画该用户。
 - **排行**：按 Token / 存储 / 调用次数切换排序，支持正反序与用户名搜索。
 - **实时刷新**：默认 30 秒自动刷新，可选 15/30/60 秒或关闭；页面隐藏时自动跳过，避免投影切走时空跑请求。
+- **数据走 Redis**：聚合结果缓存在 Redis（key 前缀 `dashboard:v1`），请求先读缓存、未命中才回源 MySQL 并回填；每次 Token 记账后对缓存版本号自增，旧缓存立即失效，TTL 默认 15 秒兜底。Redis 不可用时自动退化为直连数据库，不影响页面。
 
-额度配置在 `backend/src/main/resources/application.yml` 的 `ai-review.dashboard`，可用环境变量覆盖：
+额度与缓存配置在 `backend/src/main/resources/application.yml` 的 `ai-review.dashboard`，可用环境变量覆盖：
 
 ```bash
 DASHBOARD_TOKEN_QUOTA=200000          # 每人 Token 额度
 DASHBOARD_STORAGE_QUOTA_BYTES=209715200 # 每人存储额度（200MB，与单附件上限一致）
+DASHBOARD_CACHE_TTL_SECONDS=15        # 大屏缓存 TTL
 ```
 
 建表脚本：`docs/sql/migrations/006_add_token_usage.sql`（已并入 `schema.sql`）。

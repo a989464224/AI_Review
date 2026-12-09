@@ -1,5 +1,6 @@
 package com.aireview.service.impl;
 
+import com.aireview.cache.DashboardCache;
 import com.aireview.common.BusinessException;
 import com.aireview.common.ResultCode;
 import com.aireview.dto.DashboardSceneRow;
@@ -15,6 +16,7 @@ import com.aireview.mapper.UserMapper;
 import com.aireview.service.DashboardService;
 import com.aireview.util.UserContext;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.fasterxml.jackson.core.type.TypeReference;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -41,22 +43,30 @@ public class DashboardServiceImpl implements DashboardService {
     private final UserMapper userMapper;
     private final TokenUsageMapper tokenUsageMapper;
     private final DashboardMapper dashboardMapper;
+    private final DashboardCache dashboardCache;
     private final long tokenQuotaPerUser;
     private final long storageQuotaBytes;
 
     public DashboardServiceImpl(UserMapper userMapper, TokenUsageMapper tokenUsageMapper,
-        DashboardMapper dashboardMapper,
+        DashboardMapper dashboardMapper, DashboardCache dashboardCache,
         @Value("${ai-review.dashboard.token-quota-per-user:2000000}") long tokenQuotaPerUser,
         @Value("${ai-review.dashboard.storage-quota-bytes:209715200}") long storageQuotaBytes) {
         this.userMapper = userMapper;
         this.tokenUsageMapper = tokenUsageMapper;
         this.dashboardMapper = dashboardMapper;
+        this.dashboardCache = dashboardCache;
         this.tokenQuotaPerUser = Math.max(tokenQuotaPerUser, 1);
         this.storageQuotaBytes = Math.max(storageQuotaBytes, 1);
     }
 
     @Override
     public DashboardVO.Overview overview() {
+        // 先走 Redis，未命中再查库并回填（见 DashboardCache）
+        return dashboardCache.getOrLoad("overview", new TypeReference<DashboardVO.Overview>() {
+        }, this::computeOverview);
+    }
+
+    private DashboardVO.Overview computeOverview() {
         List<User> users = userMapper.selectList(null);
         Map<Long, DashboardUserUsageRow> tokens = tokenMap(dashboardMapper, null);
         Map<Long, DashboardStorageRow> storage = storageMap(dashboardMapper);
@@ -79,6 +89,12 @@ public class DashboardServiceImpl implements DashboardService {
 
     @Override
     public List<DashboardVO.UserRow> users(String keyword, String sort, String order) {
+        String suffix = "users:" + (keyword == null ? "" : keyword) + ":" + sort + ":" + order;
+        return dashboardCache.getOrLoad(suffix, new TypeReference<List<DashboardVO.UserRow>>() {
+        }, () -> computeUsers(keyword, sort, order));
+    }
+
+    private List<DashboardVO.UserRow> computeUsers(String keyword, String sort, String order) {
         List<User> users = userMapper.selectList(null);
         Map<Long, DashboardUserUsageRow> tokens = tokenMap(dashboardMapper, null);
         Map<Long, DashboardStorageRow> storage = storageMap(dashboardMapper);
@@ -104,6 +120,13 @@ public class DashboardServiceImpl implements DashboardService {
 
     @Override
     public DashboardVO.Trend trend(String granularity, Integer range, Long userId) {
+        String suffix = "trend:" + normalizeGranularity(granularity) + ":" + range + ":"
+            + (userId == null ? "all" : userId);
+        return dashboardCache.getOrLoad(suffix, new TypeReference<DashboardVO.Trend>() {
+        }, () -> computeTrend(granularity, range, userId));
+    }
+
+    private DashboardVO.Trend computeTrend(String granularity, Integer range, Long userId) {
         String unit = normalizeGranularity(granularity);
         int size = normalizeRange(unit, range);
         List<String> labels = new ArrayList<>(size);
@@ -155,6 +178,12 @@ public class DashboardServiceImpl implements DashboardService {
 
     @Override
     public DashboardVO.UserDetail userDetail(long userId) {
+        return dashboardCache.getOrLoad("detail:" + userId,
+            new TypeReference<DashboardVO.UserDetail>() {
+            }, () -> computeUserDetail(userId));
+    }
+
+    private DashboardVO.UserDetail computeUserDetail(long userId) {
         User user = userMapper.selectById(userId);
         if (user == null) {
             throw new BusinessException(ResultCode.NOT_FOUND);
@@ -187,6 +216,12 @@ public class DashboardServiceImpl implements DashboardService {
     @Override
     public DashboardVO.Overview personalOverview() {
         long userId = UserContext.require();
+        return dashboardCache.getOrLoad("me:overview:" + userId,
+            new TypeReference<DashboardVO.Overview>() {
+            }, () -> computePersonalOverview(userId));
+    }
+
+    private DashboardVO.Overview computePersonalOverview(long userId) {
         Map<Long, DashboardUserUsageRow> tokens = tokenMap(dashboardMapper, null);
         Map<Long, DashboardUserUsageRow> today = tokenMap(dashboardMapper, LocalDate.now().atStartOfDay());
         Map<Long, DashboardStorageRow> storage = storageMap(dashboardMapper);

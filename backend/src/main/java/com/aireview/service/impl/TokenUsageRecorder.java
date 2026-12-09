@@ -1,5 +1,6 @@
 package com.aireview.service.impl;
 
+import com.aireview.cache.DashboardCache;
 import com.aireview.entity.TokenUsage;
 import com.aireview.mapper.TokenUsageMapper;
 import com.aireview.util.UserContext;
@@ -19,9 +20,11 @@ public class TokenUsageRecorder {
     private static final Logger log = LoggerFactory.getLogger(TokenUsageRecorder.class);
 
     private final TokenUsageMapper tokenUsageMapper;
+    private final DashboardCache dashboardCache;
 
-    public TokenUsageRecorder(TokenUsageMapper tokenUsageMapper) {
+    public TokenUsageRecorder(TokenUsageMapper tokenUsageMapper, DashboardCache dashboardCache) {
         this.tokenUsageMapper = tokenUsageMapper;
+        this.dashboardCache = dashboardCache;
     }
 
     public void record(String scene, String model, int promptTokens, int completionTokens) {
@@ -46,6 +49,8 @@ public class TokenUsageRecorder {
             usage.setSource("REAL");
             usage.setCreatedAt(LocalDateTime.now());
             tokenUsageMapper.insert(usage);
+            // 新用量落库后让大屏缓存立即失效，保证刷新就能看到最新数字
+            dashboardCache.invalidate();
         } catch (RuntimeException exception) {
             log.warn("Token 用量记账失败 scene={} userId={}: {}", scene, userId, exception.getMessage());
         }
