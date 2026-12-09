@@ -1,7 +1,6 @@
 import { del, post, put, request } from './request'
 import type {
   KnowledgeBase,
-  KnowledgeBaseAskResponse,
   KnowledgeBaseMember,
   KnowledgeBasePayload,
   KnowledgeBaseResource,
@@ -31,8 +30,6 @@ export const knowledgeBaseApi = {
   addResource: (id: number, payload: ResourceAddPayload) => post<null>(`/api/knowledge-bases/${id}/resources`, payload),
   removeResource: (id: number, resourceType: string, resourceId: number) =>
     del<null>(`/api/knowledge-bases/${id}/resources/${resourceType}/${resourceId}`),
-  ask: (id: number, question: string) =>
-    post<KnowledgeBaseAskResponse>(`/api/knowledge-bases/${id}/ask`, { question }),
 }
 
 /** 邀请成员时的用户检索；只返回 id / 用户名 / 昵称。 */

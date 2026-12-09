@@ -51,15 +51,3 @@ export type KnowledgeBaseResourceContent = {
   indexStatus: string
   truncated: boolean
 }
-
-export type KnowledgeBaseCitation = {
-  resourceType: ResourceType
-  resourceId: number
-  resourceName: string
-  snippet: string
-}
-
-export type KnowledgeBaseAskResponse = {
-  answer: string
-  citations: KnowledgeBaseCitation[]
-}
