@@ -2,6 +2,7 @@ package com.aireview.service;
 
 import com.aireview.dto.KnowledgeBaseCreateRequest;
 import com.aireview.dto.KnowledgeBaseMemberVO;
+import com.aireview.dto.KnowledgeBaseResourceContentVO;
 import com.aireview.dto.KnowledgeBaseResourceVO;
 import com.aireview.dto.KnowledgeBaseUpdateRequest;
 import com.aireview.dto.KnowledgeBaseVO;
@@ -33,6 +34,9 @@ public interface KnowledgeBaseService {
     void removeMember(Long kbId, Long userId);
 
     List<KnowledgeBaseResourceVO> listResources(Long kbId);
+
+    /** 读取已关联资料的正文，供详情页预览；仅知识库成员可读。 */
+    KnowledgeBaseResourceContentVO resourceContent(Long kbId, String resourceType, Long resourceId);
 
     void addResource(Long kbId, ResourceAddRequest request);
 

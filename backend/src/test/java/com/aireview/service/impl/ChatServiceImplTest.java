@@ -152,7 +152,9 @@ class ChatServiceImplTest {
             m.setContent("你好");
             return m;
         });
-        when(modelClientProvider.chat("你好", null)).thenReturn("你好！有什么可以帮你？");
+        // 服务调用同时带上计费场景与可选模型 id
+        when(modelClientProvider.chat(eq("你好"), eq(ModelClientProvider.SCENE_CHAT), isNull()))
+            .thenReturn("你好！有什么可以帮你？");
 
         AskResultVO result = service.askChat(7L, new AskQuestionRequest("  你好  "));
 
@@ -173,7 +175,8 @@ class ChatServiceImplTest {
         userMessage.setContent("请问差旅报销标准是什么？");
         userMessage.setCreatedAt(java.time.LocalDateTime.of(2026, 12, 9, 14, 0, 0));
         when(messageMapper.selectById(any())).thenReturn(userMessage);
-        when(modelClientProvider.chat(anyString(), isNull())).thenReturn("回答");
+        when(modelClientProvider.chat(anyString(), eq(ModelClientProvider.SCENE_CHAT), isNull()))
+            .thenReturn("回答");
         when(modelClientProvider.summarizeTitle(anyString(), isNull())).thenReturn("差旅报销标准咨询");
 
         AskResultVO result = service.askChat(7L, new AskQuestionRequest("请问差旅报销标准是什么？"));
@@ -193,8 +196,15 @@ class ChatServiceImplTest {
         userMessage.setSessionId(7L);
         userMessage.setRole("user");
         userMessage.setContent("这是一条模型摘要失败时的长提问内容");
-        when(messageMapper.selectById(any())).thenReturn(userMessage);
-        when(modelClientProvider.chat(anyString(), isNull())).thenReturn("回答");
+        // 两次 insert 各自回查到的是不同消息行，模拟真实 mapper 行为
+        ChatMessage assistantMessage = new ChatMessage();
+        assistantMessage.setId(101L);
+        assistantMessage.setSessionId(7L);
+        assistantMessage.setRole("assistant");
+        assistantMessage.setContent("回答");
+        when(messageMapper.selectById(any())).thenReturn(userMessage, assistantMessage);
+        when(modelClientProvider.chat(anyString(), eq(ModelClientProvider.SCENE_CHAT), isNull()))
+            .thenReturn("回答");
         when(modelClientProvider.summarizeTitle(anyString(), isNull()))
             .thenThrow(new RuntimeException("模型不可用"));
 
@@ -214,7 +224,8 @@ class ChatServiceImplTest {
         userMessage.setSessionId(7L);
         userMessage.setContent("第二批问题");
         when(messageMapper.selectById(any())).thenReturn(userMessage);
-        when(modelClientProvider.chat(anyString(), isNull())).thenReturn("回答");
+        when(modelClientProvider.chat(anyString(), eq(ModelClientProvider.SCENE_CHAT), isNull()))
+            .thenReturn("回答");
 
         AskResultVO result = service.askChat(7L, new AskQuestionRequest("第二批问题"));
 

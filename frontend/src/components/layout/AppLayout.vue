@@ -23,6 +23,11 @@ const navItems = [
     label: '问答', to: '/chats',
     icon: 'M4 5h16v11H8l-4 4zM8 9h8M8 12h5',
   },
+  {
+    // 管理员看全站、普通用户只看自己，数据范围由后端控制
+    label: '大屏', to: '/dashboard',
+    icon: 'M3 13h6V4H3zM11 20h4V9h-4zM17 20h4V3h-4z',
+  },
 ]
 
 const displayName = computed(() => auth.user?.nickname ?? auth.user?.username ?? '未登录')

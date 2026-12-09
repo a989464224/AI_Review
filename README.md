@@ -116,7 +116,43 @@ docs/                             # 文档、SQL 脚本
 - 后端：http://localhost:8080
 - SSO 模拟 IdP：http://localhost:8080/api/auth/sso/mock
 
-> 说明：后端运行配置已内置 DB_URL（`localhost:3307`，对应 Docker 映射端口）、Redis、Milvus 等环境变量，无需手动 export。若只想重启前后端、不重启动基础设施，分别单独运行 Backend 与 Frontend (Vite) 即可。
+> 说明：后端运行配置已内置 DB_URL（`localhost:3308`，对应 Docker 映射端口）、Redis、Milvus 等环境变量，无需手动 export。若只想重启前后端、不重启动基础设施，分别单独运行 Backend 与 Frontend (Vite) 即可。
+
+### 演示前自检（推荐每次演示前跑一次）
+
+在仓库根目录执行：
+
+```bash
+bash deploy/preflight.sh
+```
+
+脚本会：检查 MySQL / Redis / Milvus / Elasticsearch 与前后端是否就绪；基础设施没起来会自动 `docker compose up -d` 并等待健康；核对 ES 索引文档数与 MySQL 笔记数是否一致；最后输出 `✅ 自检通过` 或具体到某一项的 `[FAIL]`。
+
+> Elasticsearch 已配置 `restart: unless-stopped`：进程崩溃或 Docker Desktop 重启后会自动拉起（实测 JVM 被杀后 20s 内恢复健康）。注意 `docker stop` / `docker kill` 属于手动停止，不会自动重启，这是 Docker 的设计，不是故障。
+
+### 数字大屏（资源观测）
+
+登录后左侧导航出现 **大屏**（路由 `/dashboard`）：管理员看全站数据与排行，普通用户只能看到自己的用量。
+
+- **卡片式布局**：顶部 4 张 KPI 卡（累计 Token / 存储占用 / 今日 Token / 活跃用户），下方「趋势折线 + 用户排行」双栏，点击排行中的用户从右侧抽屉展开详情，窄屏自动单列。
+- **Token 统计口径**：每次文本模型调用成功后由 `TokenUsageRecorder` 落一条 `token_usage` 明细（取上游返回的真实 `usage` 字段，不估算）；额度按「单人额度 × 用户数」计算。
+- **存储统计口径**：附件实际字节 + 文档文件大小 + 笔记正文 UTF-8 字节数，实时汇总。
+- **趋势**：日 / 周 / 月三种粒度，缺口补 0 保证折线连续；选中某个用户后只画该用户。
+- **排行**：按 Token / 存储 / 调用次数切换排序，支持正反序与用户名搜索。
+- **实时刷新**：默认 30 秒自动刷新，可选 15/30/60 秒或关闭；页面隐藏时自动跳过，避免投影切走时空跑请求。
+- **数据走 Redis**：聚合结果缓存在 Redis（key 前缀 `dashboard:v1`），请求先读缓存、未命中才回源 MySQL 并回填；每次 Token 记账后对缓存版本号自增，旧缓存立即失效，TTL 默认 15 秒兜底。Redis 不可用时自动退化为直连数据库，不影响页面。
+
+额度与缓存配置在 `backend/src/main/resources/application.yml` 的 `ai-review.dashboard`，可用环境变量覆盖：
+
+```bash
+DASHBOARD_TOKEN_QUOTA=200000          # 每人 Token 额度
+DASHBOARD_STORAGE_QUOTA_BYTES=209715200 # 每人存储额度（200MB，与单附件上限一致）
+DASHBOARD_CACHE_TTL_SECONDS=15        # 大屏缓存 TTL
+```
+
+建表脚本：`docs/sql/migrations/006_add_token_usage.sql`（已并入 `schema.sql`）。
+
+> 大屏只统计**真实调用**：没有预置演示数据，`token_usage` 只由实际问答/测试产生。刚部署时曲线为空属于正常——去「问答」提几个问题、或在后台点一次「测试连通性」，数据立刻出现在大屏上（实时刷新默认 30 秒）。
 
 ### 手动启动（宿主机运行前后端）
 
@@ -127,10 +163,10 @@ docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --wait 
 docker compose -f deploy/docker-compose.yml --env-file deploy/.env cp docs/sql/schema.sql mysql:/tmp/schema.sql
 docker compose -f deploy/docker-compose.yml --env-file deploy/.env exec -T mysql sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" < /tmp/schema.sql'
 
-# 2. 后端（本机 MySQL 映射在宿主机 3307 端口）
+# 2. 后端（本机 MySQL 映射在宿主机 3308 端口）
 cd backend
 # Windows PowerShell: set these variables with $env:DB_URL, $env:DB_USERNAME, $env:DB_PASSWORD, $env:REDIS_HOST, and $env:MILVUS_HOST, then run .\mvnw.cmd spring-boot:run
-DB_URL='jdbc:mysql://localhost:3307/memo?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai' \
+DB_URL='jdbc:mysql://localhost:3308/memo?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai' \
   DB_USERNAME=memo DB_PASSWORD=memo REDIS_HOST=localhost MILVUS_HOST=localhost \
   ./mvnw spring-boot:run
 
@@ -209,7 +245,7 @@ cd backend
 ./mvnw test        # Windows PowerShell 用 .\mvnw.cmd test
 
 # 若环境无法启动容器，可指向一个已建表的专用测试库：
-TEST_DB_URL='jdbc:mysql://localhost:3307/memo?useUnicode=true&characterEncoding=UTF-8' \
+TEST_DB_URL='jdbc:mysql://localhost:3308/memo?useUnicode=true&characterEncoding=UTF-8' \
   TEST_DB_USERNAME=memo TEST_DB_PASSWORD=memo \
   ./mvnw test
 

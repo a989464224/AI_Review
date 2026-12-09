@@ -4,6 +4,7 @@ import com.aireview.common.BusinessException;
 import com.aireview.common.ResultCode;
 import com.aireview.dto.KnowledgeBaseCreateRequest;
 import com.aireview.dto.KnowledgeBaseMemberVO;
+import com.aireview.dto.KnowledgeBaseResourceContentVO;
 import com.aireview.dto.KnowledgeBaseResourceVO;
 import com.aireview.dto.KnowledgeBaseUpdateRequest;
 import com.aireview.dto.KnowledgeBaseVO;
@@ -46,6 +47,11 @@ import org.springframework.transaction.annotation.Transactional;
 public class KnowledgeBaseServiceImpl implements KnowledgeBaseService {
     private static final Set<MemberRole> EDITOR_OR_OWNER = Set.of(MemberRole.OWNER, MemberRole.EDITOR);
     private static final Set<MemberRole> OWNER_ONLY = Set.of(MemberRole.OWNER);
+    /** 任一成员角色：只要在成员表里就算可见（拥有者/编辑/只读）。 */
+    private static final Set<MemberRole> ANY_ROLE =
+        Set.of(MemberRole.OWNER, MemberRole.EDITOR, MemberRole.VIEWER);
+    /** 资料预览的最大字符数，超出截断（见 {@link #preview}）。 */
+    private static final int MAX_PREVIEW_CHARS = 200_000;
 
     private final KnowledgeBaseMapper knowledgeBaseMapper;
     private final KnowledgeBaseMemberMapper memberMapper;
@@ -80,30 +86,30 @@ public class KnowledgeBaseServiceImpl implements KnowledgeBaseService {
 
     @Override
     public List<KnowledgeBaseVO> list() {
-        UserContext.require();
-        // 知识库对所有登录用户可见（问答对所有人开放），不再只返回本人为成员的知识库。
-        List<KnowledgeBase> all = knowledgeBaseMapper.selectList(null);
-        if (all.isEmpty()) {
+        Long userId = UserContext.require();
+        // 只有成员能看到：成员之间共享，非成员连列表都看不到（也就无法提问）。
+        List<KnowledgeBaseMember> myMembers = memberMapper.selectList(
+            Wrappers.<KnowledgeBaseMember>lambdaQuery()
+                .eq(KnowledgeBaseMember::getUserId, userId));
+        if (myMembers.isEmpty()) {
             return List.of();
         }
-        Map<Long, KnowledgeBaseMember> myMembers = memberMapper.selectList(
-            Wrappers.<KnowledgeBaseMember>lambdaQuery()
-                .eq(KnowledgeBaseMember::getUserId, UserContext.require())).stream()
+        Map<Long, KnowledgeBaseMember> roleByKb = myMembers.stream()
             .collect(Collectors.toMap(KnowledgeBaseMember::getKnowledgeBaseId, Function.identity(),
                 (a, b) -> a));
+        List<KnowledgeBase> all = knowledgeBaseMapper.selectBatchIds(roleByKb.keySet());
         return all.stream()
             .sorted(Comparator.comparing(KnowledgeBase::getUpdatedAt,
                 Comparator.nullsLast(Comparator.reverseOrder())))
-            .map(kb -> toVO(kb, myMembers.containsKey(kb.getId())
-                ? myMembers.get(kb.getId()).getMemberRole() : null))
+            .map(kb -> toVO(kb, roleByKb.get(kb.getId()).getMemberRole()))
             .toList();
     }
 
     @Override
     public KnowledgeBaseVO detail(Long id) {
-        KnowledgeBase kb = loadKnowledgeBase(id);
-        // 详情对所有登录用户可见；非成员角色为 null（访客）。
-        return toVO(kb, roleOf(id));
+        // 非成员与不存在的知识库统一 403，避免用状态码探测资源是否存在
+        MemberRole role = requireMember(id, ANY_ROLE);
+        return toVO(loadKnowledgeBase(id), role.name());
     }
 
     @Override
@@ -191,7 +197,7 @@ public class KnowledgeBaseServiceImpl implements KnowledgeBaseService {
 
     @Override
     public List<KnowledgeBaseResourceVO> listResources(Long kbId) {
-        loadKnowledgeBase(kbId);
+        requireMember(kbId, ANY_ROLE);
         List<KnowledgeBaseResource> resources = resourceMapper.selectList(
             Wrappers.<KnowledgeBaseResource>lambdaQuery().eq(KnowledgeBaseResource::getKnowledgeBaseId, kbId));
         if (resources.isEmpty()) {
@@ -238,6 +244,48 @@ public class KnowledgeBaseServiceImpl implements KnowledgeBaseService {
             .eq(KnowledgeBaseResource::getKnowledgeBaseId, kbId)
             .eq(KnowledgeBaseResource::getResourceType, type.name())
             .eq(KnowledgeBaseResource::getResourceId, resourceId));
+    }
+
+    @Override
+    public KnowledgeBaseResourceContentVO resourceContent(Long kbId, String resourceType, Long resourceId) {
+        // 只看成员身份：共享库里的 VIEWER 也能读他人资料的正文
+        requireMember(kbId, ANY_ROLE);
+        boolean associated = resourceMapper.selectCount(Wrappers.<KnowledgeBaseResource>lambdaQuery()
+            .eq(KnowledgeBaseResource::getKnowledgeBaseId, kbId)
+            .eq(KnowledgeBaseResource::getResourceType, resourceType)
+            .eq(KnowledgeBaseResource::getResourceId, resourceId)) > 0;
+        if (!associated) {
+            // 不属于该知识库的资料一律当作不存在，避免越权读取
+            throw new BusinessException(ResultCode.NOT_FOUND);
+        }
+        if (ResourceType.NOTE.name().equals(resourceType)) {
+            Note note = noteMapper.selectById(resourceId);
+            if (note == null) {
+                throw new BusinessException(ResultCode.NOT_FOUND);
+            }
+            return preview("NOTE", note.getId(), note.getTitle(), note.getContent(), note.getIndexStatus());
+        }
+        if (ResourceType.DOCUMENT.name().equals(resourceType)) {
+            Document document = documentMapper.selectById(resourceId);
+            if (document == null) {
+                throw new BusinessException(ResultCode.NOT_FOUND);
+            }
+            return preview("DOCUMENT", document.getId(), document.getFileName(), document.getContent(),
+                document.getIndexStatus());
+        }
+        throw new BusinessException(ResultCode.BAD_REQUEST, "不支持的资料类型");
+    }
+
+    /** 预览正文按字符截断，避免超大文件把浏览器卡死。 */
+    private KnowledgeBaseResourceContentVO preview(String type, Long id, String title, String content,
+        String indexStatus) {
+        String body = content == null ? "" : content;
+        boolean truncated = body.length() > MAX_PREVIEW_CHARS;
+        if (truncated) {
+            body = body.substring(0, MAX_PREVIEW_CHARS)
+                + "\n\n…（内容过长，仅显示前 " + MAX_PREVIEW_CHARS + " 字）";
+        }
+        return new KnowledgeBaseResourceContentVO(type, id, title, body, indexStatus, truncated);
     }
 
     @Override
