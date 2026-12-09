@@ -159,7 +159,7 @@ cat > "$BUNDLE/README.md" <<EOF
 
 ## 端口与数据
 
-- 端口：前端 8088、后端 8080、MySQL 3307、Redis 6379、Milvus 19530/9091，均在 \`.env\` 中可改。
+- 端口：前端 8088、后端 8080、MySQL 3308、Redis 6379、Milvus 19530/9091，均在 \`.env\` 中可改。
 - 数据卷：\`mysql-data\`、\`redis-data\`、\`etcd-data\`、\`minio-data\`、\`milvus-data\`、\`backup-data\`，随 \`docker compose down\` 保留；要彻底清空需加 \`-v\`。
 - 备份快照落在 \`backup-data\` 卷的 \`/var/lib/aireview/backups\`。
 

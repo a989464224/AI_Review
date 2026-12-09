@@ -27,3 +27,10 @@ export type UpdateUserSettingPayload = {
   key: string
   value: string
 }
+
+/** 用户目录检索结果（邀请知识库成员时使用，只含 id / 用户名 / 昵称）。 */
+export type DirectoryUser = {
+  id: number
+  username: string
+  nickname: string | null
+}

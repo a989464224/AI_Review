@@ -1,17 +1,15 @@
 package com.aireview.controller;
 
 import com.aireview.common.Result;
-import com.aireview.dto.KnowledgeBaseAskRequest;
-import com.aireview.dto.KnowledgeBaseAskResponse;
 import com.aireview.dto.KnowledgeBaseCreateRequest;
 import com.aireview.dto.KnowledgeBaseMemberVO;
+import com.aireview.dto.KnowledgeBaseResourceContentVO;
 import com.aireview.dto.KnowledgeBaseResourceVO;
 import com.aireview.dto.KnowledgeBaseUpdateRequest;
 import com.aireview.dto.KnowledgeBaseVO;
 import com.aireview.dto.MemberAddRequest;
 import com.aireview.dto.MemberRoleUpdateRequest;
 import com.aireview.dto.ResourceAddRequest;
-import com.aireview.service.KnowledgeBaseAskService;
 import com.aireview.service.KnowledgeBaseService;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -28,12 +26,9 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/knowledge-bases")
 public class KnowledgeBaseController {
     private final KnowledgeBaseService knowledgeBaseService;
-    private final KnowledgeBaseAskService knowledgeBaseAskService;
 
-    public KnowledgeBaseController(KnowledgeBaseService knowledgeBaseService,
-        KnowledgeBaseAskService knowledgeBaseAskService) {
+    public KnowledgeBaseController(KnowledgeBaseService knowledgeBaseService) {
         this.knowledgeBaseService = knowledgeBaseService;
-        this.knowledgeBaseAskService = knowledgeBaseAskService;
     }
 
     @PostMapping
@@ -92,6 +87,13 @@ public class KnowledgeBaseController {
         return Result.ok(knowledgeBaseService.listResources(id));
     }
 
+    /** 资料正文预览：成员可读，用于详情页点击资料查看内容。 */
+    @GetMapping("/{id}/resources/{resourceType}/{resourceId}/content")
+    public Result<KnowledgeBaseResourceContentVO> resourceContent(@PathVariable Long id,
+        @PathVariable String resourceType, @PathVariable Long resourceId) {
+        return Result.ok(knowledgeBaseService.resourceContent(id, resourceType, resourceId));
+    }
+
     @PostMapping("/{id}/resources")
     public Result<Void> addResource(@PathVariable Long id, @Valid @RequestBody ResourceAddRequest request) {
         knowledgeBaseService.addResource(id, request);
@@ -103,11 +105,5 @@ public class KnowledgeBaseController {
         @PathVariable Long resourceId) {
         knowledgeBaseService.removeResource(id, resourceType, resourceId);
         return Result.ok(null);
-    }
-
-    @PostMapping("/{id}/ask")
-    public Result<KnowledgeBaseAskResponse> ask(@PathVariable Long id,
-        @Valid @RequestBody KnowledgeBaseAskRequest request) {
-        return Result.ok(knowledgeBaseAskService.ask(id, request));
     }
 }
