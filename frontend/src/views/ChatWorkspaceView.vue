@@ -4,18 +4,25 @@ import { useRoute, useRouter } from 'vue-router'
 import Composer from '../components/chat/Composer.vue'
 import MessageBubble from '../components/chat/MessageBubble.vue'
 import ScopePicker from '../components/chat/ScopePicker.vue'
+import { chatApi } from '../api/chat'
 import { useChatSessionsStore } from '../stores/chatSessions'
-import type { SelectedScope } from '../types/chat'
+import type { ChatModelOption, SelectedScope } from '../types/chat'
 
 const route = useRoute()
 const router = useRouter()
 const store = useChatSessionsStore()
 
-const keyword = ref('')
 const pageError = ref('')
 const askError = ref('')
 const renamingId = ref<number | null>(null)
 const renameText = ref('')
+
+// 提问输入与文本模型选择
+const question = ref('')
+const modelId = ref<string | null>(null)
+const models = ref<ChatModelOption[]>([])
+const modelsLoading = ref(false)
+const enhancing = ref(false)
 
 function parseId(value: unknown): number | null {
   const raw = Array.isArray(value) ? value[0] : value
@@ -26,7 +33,7 @@ function parseId(value: unknown): number | null {
 async function loadList(): Promise<void> {
   pageError.value = ''
   try {
-    await store.fetchList(keyword.value)
+    await store.fetchList()
   } catch (caught) {
     pageError.value = caught instanceof Error ? caught.message : '会话加载失败'
   }
@@ -54,24 +61,36 @@ async function syncSelection(): Promise<void> {
   }
 }
 
+/** 加载可选文本模型；若当前选中项已不在列表中则回退默认。 */
+async function loadModels(): Promise<void> {
+  modelsLoading.value = true
+  try {
+    models.value = await chatApi.models()
+    if (modelId.value !== null && !models.value.some((model) => model.id === modelId.value)) {
+      modelId.value = null
+    }
+  } catch {
+    // 模型列表加载失败不阻断问答，仍可用默认模型
+    models.value = []
+  } finally {
+    modelsLoading.value = false
+  }
+}
+
 onMounted(async () => {
   await loadList()
   await syncSelection()
+  await loadModels()
 })
 
 watch(() => route.params.id, () => {
   void syncSelection()
 })
 
-watch(keyword, () => {
-  void loadList()
-})
-
 async function createSession(): Promise<void> {
   pageError.value = ''
   try {
     const session = await store.create()
-    keyword.value = ''
     await loadList()
     await router.push({ name: 'chats', params: { id: String(session.id) } })
     await store.select(session.id)
@@ -131,12 +150,29 @@ async function onScopeChange(next: SelectedScope): Promise<void> {
   }
 }
 
-async function ask(question: string): Promise<void> {
+async function ask(text: string): Promise<void> {
   askError.value = ''
   try {
-    await store.ask(question)
+    await store.ask(text, modelId.value)
+    question.value = ''
   } catch (caught) {
     askError.value = caught instanceof Error ? caught.message : '提问失败'
+  }
+}
+
+/** 增强提示词：用当前选中的模型改写输入，回填输入框。 */
+async function enhance(): Promise<void> {
+  const text = question.value.trim()
+  if (text === '' || enhancing.value) return
+  enhancing.value = true
+  askError.value = ''
+  try {
+    const result = await chatApi.enhancePrompt(text, modelId.value)
+    question.value = result.enhanced
+  } catch (caught) {
+    askError.value = caught instanceof Error ? caught.message : '提示词增强失败'
+  } finally {
+    enhancing.value = false
   }
 }
 
@@ -151,16 +187,10 @@ const hasCurrent = computed(() => store.currentId !== null)
         <h1>问答</h1>
         <button class="btn btn-primary" type="button" @click="createSession">新建会话</button>
       </div>
-      <input
-        v-model="keyword"
-        class="search"
-        type="search"
-        placeholder="搜索会话标题或消息内容"
-      />
       <p v-if="pageError !== ''" class="form-error">{{ pageError }}</p>
       <p v-if="store.loading && store.sessions.length === 0" class="muted">加载中…</p>
       <p v-else-if="store.sessions.length === 0" class="muted sidebar__empty">
-        {{ keyword === '' ? '还没有会话，点「新建会话」开始。' : '没有匹配的会话。' }}
+        还没有会话，点「新建会话」开始。
       </p>
       <ul v-else class="session-list">
         <li
@@ -186,7 +216,7 @@ const hasCurrent = computed(() => store.currentId !== null)
               :to="{ name: 'chats', params: { id: String(session.id) } }"
             >
               <span class="session__title">{{ session.title || `会话 ${session.id}` }}</span>
-              <time class="session__time">{{ session.updatedAt }}</time>
+              <time v-if="session.firstMessageAt" class="session__time">{{ session.firstMessageAt }}</time>
             </RouterLink>
             <span class="session__actions">
               <button
@@ -213,7 +243,7 @@ const hasCurrent = computed(() => store.currentId !== null)
         <header class="chat__head">
           <div>
             <h2>{{ store.current?.title || '新会话' }}</h2>
-            <p class="muted">选择范围即基于知识库问答，不选则直接聊天。</p>
+            <p class="muted">点击「问答范围」选择检索资料，不选则直接聊天。</p>
           </div>
         </header>
 
@@ -233,7 +263,17 @@ const hasCurrent = computed(() => store.currentId !== null)
           />
         </div>
 
-        <Composer :disabled="store.asking" @submit="ask" />
+        <Composer
+          v-model:question="question"
+          v-model:model-id="modelId"
+          :models="models"
+          :models-loading="modelsLoading"
+          :enhancing="enhancing"
+          :disabled="store.asking"
+          @submit="ask"
+          @refresh-models="loadModels"
+          @enhance="enhance"
+        />
       </template>
       <div v-else class="chat__placeholder">
         <p class="muted">从左侧选择一个会话，或新建一个开始问答。</p>
@@ -271,16 +311,6 @@ const hasCurrent = computed(() => store.currentId !== null)
 .sidebar__head h1 {
   margin: 0;
   font-size: 18px;
-}
-.search {
-  margin: 0 14px 10px;
-  padding: 8px 10px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg);
-  color: var(--fg);
-  font-family: inherit;
-  font-size: 13px;
 }
 .session-list {
   list-style: none;
@@ -367,9 +397,13 @@ const hasCurrent = computed(() => store.currentId !== null)
   padding: 16px 20px;
   overflow: hidden;
 }
+.chat__head {
+  margin-bottom: var(--space-4);
+}
 .chat__head h2 {
   margin: 0 0 4px;
   font-size: 18px;
+  font-weight: 600;
 }
 .chat__head .muted {
   margin: 0;

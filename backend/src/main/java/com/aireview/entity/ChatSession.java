@@ -18,6 +18,8 @@ public class ChatSession {
     private String title;
     /** RAG 范围快照（JSON 字符串），仅 rag 模式使用。 */
     private String selectedScope;
+    /** 首条用户消息的发送时间；尚未提问时为空，用于列表展示与自动生成标题。 */
+    private LocalDateTime firstMessageAt;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }

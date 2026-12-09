@@ -109,7 +109,7 @@ public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
             return new KnowledgeBaseAskResponse("知识库资料中未找到与问题相关的信息。", List.of());
         }
 
-        String answer = generate(chunks, request.question());
+        String answer = generate(chunks, request.question(), request.modelId());
         List<KnowledgeBaseCitation> citations = chunks.stream()
             .map(chunk -> new KnowledgeBaseCitation(
                 chunk.resource().type().name(), chunk.resource().id(), chunk.resource().name(),
@@ -200,7 +200,7 @@ public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
         return chunks.stream().limit(topK).toList();
     }
 
-    private String generate(List<RetrievedChunk> chunks, String question) {
+    private String generate(List<RetrievedChunk> chunks, String question, String modelId) {
         StringBuilder context = new StringBuilder();
         for (int i = 0; i < chunks.size(); i++) {
             RetrievedChunk chunk = chunks.get(i);
@@ -210,7 +210,7 @@ public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
         String userContent = "以下是知识库中的相关资料片段：\n\n" + context
             + "\n用户问题：" + question + "\n\n请依据上述资料回答。";
         try {
-            return modelClientProvider.chatWithSystem(SYSTEM_PROMPT, userContent);
+            return modelClientProvider.chatWithSystem(SYSTEM_PROMPT, userContent, modelId);
         } catch (IndexingException exception) {
             log.warn("文本模型调用失败: {}", exception.getMessage());
             throw new BusinessException(ResultCode.UPSTREAM_UNAVAILABLE, "AI 服务暂时不可用，请稍后重试");

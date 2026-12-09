@@ -12,6 +12,7 @@ import type {
   LogPage,
   ModelConfig,
   ModelTestResult,
+  TextModel,
 } from '../types/admin'
 
 function segment(value: string): string {
@@ -40,6 +41,9 @@ export const instanceSettingApi = {
     put<ModelConfig>('/api/instance/settings/model', payload),
   testModel: (kind: 'EMBEDDING' | 'TEXT') =>
     post<ModelTestResult>('/api/instance/settings/model/test', { kind }),
+  textModels: () => request<TextModel[]>('/api/instance/settings/text-models'),
+  updateTextModels: (payload: TextModel[]) =>
+    put<TextModel[]>('/api/instance/settings/text-models', payload),
 }
 
 /** 实例级匿名状态（首次注册引导）。 */

@@ -7,6 +7,7 @@ import com.aireview.dto.InstanceSettingVO;
 import com.aireview.dto.ModelConfig;
 import com.aireview.dto.ModelTestVO;
 import com.aireview.dto.PersistenceSetting;
+import com.aireview.dto.TextModel;
 import com.aireview.index.IndexingException;
 import com.aireview.index.ModelClientProvider;
 import com.aireview.security.RequireRole;
@@ -142,6 +143,22 @@ public class InstanceSettingController {
         } catch (IndexingException exception) {
             return Result.ok(ModelTestVO.fail(exception.getMessage()));
         }
+    }
+
+    // ---- 可选文本模型列表（问答页模型切换用） ----
+
+    /** 读取完整可选文本模型列表（含 apiKey）；仅管理员。 */
+    @GetMapping("/text-models")
+    @RequireRole("ROLE_ADMIN")
+    public Result<List<TextModel>> textModels() {
+        return Result.ok(instanceSettingService.getTextModels());
+    }
+
+    /** 保存完整可选文本模型列表；仅管理员。 */
+    @PutMapping("/text-models")
+    @RequireRole("ROLE_ADMIN")
+    public Result<List<TextModel>> updateTextModels(@RequestBody List<TextModel> models) {
+        return Result.ok(instanceSettingService.upsertTextModels(models));
     }
 
     /** 简单请求体。 */

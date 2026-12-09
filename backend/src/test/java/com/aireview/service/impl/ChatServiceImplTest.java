@@ -4,7 +4,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -150,13 +152,74 @@ class ChatServiceImplTest {
             m.setContent("你好");
             return m;
         });
-        when(modelClientProvider.chat("你好")).thenReturn("你好！有什么可以帮你？");
+        when(modelClientProvider.chat("你好", null)).thenReturn("你好！有什么可以帮你？");
 
         AskResultVO result = service.askChat(7L, new AskQuestionRequest("  你好  "));
 
         assertThat(result.userMessage().content()).isEqualTo("你好");
         assertThat(result.assistantMessage()).isNotNull();
         verify(messageMapper, org.mockito.Mockito.times(2)).insert(any(ChatMessage.class));
+    }
+
+    @Test
+    void firstMessageSetsTitleAndTime() {
+        ChatSession session = session(7L, 42L, "chat", "新会话");
+        when(sessionMapper.selectOne(any())).thenReturn(session);
+        when(messageMapper.selectCount(any())).thenReturn(0L);
+        ChatMessage userMessage = new ChatMessage();
+        userMessage.setId(100L);
+        userMessage.setSessionId(7L);
+        userMessage.setRole("user");
+        userMessage.setContent("请问差旅报销标准是什么？");
+        userMessage.setCreatedAt(java.time.LocalDateTime.of(2026, 12, 9, 14, 0, 0));
+        when(messageMapper.selectById(any())).thenReturn(userMessage);
+        when(modelClientProvider.chat(anyString(), isNull())).thenReturn("回答");
+        when(modelClientProvider.summarizeTitle(anyString(), isNull())).thenReturn("差旅报销标准咨询");
+
+        AskResultVO result = service.askChat(7L, new AskQuestionRequest("请问差旅报销标准是什么？"));
+
+        assertThat(result.session().title()).isEqualTo("差旅报销标准咨询");
+        assertThat(result.session().firstMessageAt()).isEqualTo(userMessage.getCreatedAt());
+        verify(sessionMapper).updateById(session);
+    }
+
+    @Test
+    void firstMessageFallsBackToQuestionWhenSummaryFails() {
+        ChatSession session = session(7L, 42L, "chat", "新会话");
+        when(sessionMapper.selectOne(any())).thenReturn(session);
+        when(messageMapper.selectCount(any())).thenReturn(0L);
+        ChatMessage userMessage = new ChatMessage();
+        userMessage.setId(100L);
+        userMessage.setSessionId(7L);
+        userMessage.setRole("user");
+        userMessage.setContent("这是一条模型摘要失败时的长提问内容");
+        when(messageMapper.selectById(any())).thenReturn(userMessage);
+        when(modelClientProvider.chat(anyString(), isNull())).thenReturn("回答");
+        when(modelClientProvider.summarizeTitle(anyString(), isNull()))
+            .thenThrow(new RuntimeException("模型不可用"));
+
+        AskResultVO result = service.askChat(7L, new AskQuestionRequest("这是一条模型摘要失败时的长提问内容"));
+
+        assertThat(result.session().title()).isEqualTo("这是一条模型摘要失败时的长提问内容");
+        assertThat(result.assistantMessage().content()).isEqualTo("回答");
+    }
+
+    @Test
+    void laterMessagesDoNotChangeTitle() {
+        ChatSession session = session(7L, 42L, "chat", "自定义标题");
+        when(sessionMapper.selectOne(any())).thenReturn(session);
+        when(messageMapper.selectCount(any())).thenReturn(3L);
+        ChatMessage userMessage = new ChatMessage();
+        userMessage.setId(101L);
+        userMessage.setSessionId(7L);
+        userMessage.setContent("第二批问题");
+        when(messageMapper.selectById(any())).thenReturn(userMessage);
+        when(modelClientProvider.chat(anyString(), isNull())).thenReturn("回答");
+
+        AskResultVO result = service.askChat(7L, new AskQuestionRequest("第二批问题"));
+
+        assertThat(result.session().title()).isEqualTo("自定义标题");
+        verify(sessionMapper, never()).updateById(any(ChatSession.class));
     }
 
     @Test

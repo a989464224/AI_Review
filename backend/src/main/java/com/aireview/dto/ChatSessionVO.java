@@ -8,6 +8,7 @@ public record ChatSessionVO(
     String mode,
     String title,
     LocalDateTime createdAt,
-    LocalDateTime updatedAt
+    LocalDateTime updatedAt,
+    LocalDateTime firstMessageAt
 ) {
 }

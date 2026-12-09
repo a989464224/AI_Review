@@ -6,6 +6,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -90,7 +91,7 @@ class KnowledgeBaseAskServiceImplTest {
         when(modelClientProvider.embed(anyList())).thenReturn(List.of(new float[] {0.5f}));
         when(vectorStore.search(any(), any())).thenReturn(List.of(
             new VectorHit(100L, 1L, 3, "片段内容", 0.9f)));
-        when(modelClientProvider.chatWithSystem(anyString(), anyString())).thenReturn("回答内容");
+        when(modelClientProvider.chatWithSystem(anyString(), anyString(), isNull())).thenReturn("回答内容");
 
         KnowledgeBaseAskResponse response = service.ask(10L, new KnowledgeBaseAskRequest("问题"));
 
@@ -108,7 +109,7 @@ class KnowledgeBaseAskServiceImplTest {
         when(modelClientProvider.embed(anyList())).thenReturn(List.of(new float[] {0.5f}));
         when(vectorStore.search(any(), any())).thenReturn(List.of(
             new VectorHit(100L, 1L, 3, "片段内容", 0.9f)));
-        when(modelClientProvider.chatWithSystem(anyString(), anyString())).thenReturn("回答内容");
+        when(modelClientProvider.chatWithSystem(anyString(), anyString(), isNull())).thenReturn("回答内容");
 
         service.ask(10L, new KnowledgeBaseAskRequest("问题"));
 
@@ -153,7 +154,7 @@ class KnowledgeBaseAskServiceImplTest {
         when(modelClientProvider.embed(anyList())).thenReturn(List.of(new float[] {0.5f}));
         when(vectorStore.search(any(), any())).thenReturn(List.of(
             new VectorHit(100L, 1L, 3, "片段内容", 0.9f)));
-        when(modelClientProvider.chatWithSystem(anyString(), anyString()))
+        when(modelClientProvider.chatWithSystem(anyString(), anyString(), isNull()))
             .thenThrow(new IndexingException("文本模型失败"));
 
         BusinessException exception = assertThrows(BusinessException.class,
