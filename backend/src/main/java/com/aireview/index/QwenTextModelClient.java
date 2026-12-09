@@ -50,6 +50,15 @@ public class QwenTextModelClient {
     }
 
     /**
+     * 单次调用结果：回复正文 + 上游返回的 token 用量（上游未返回时均为 0）。
+     *
+     * <p>{@code usage} 是 OpenAI 兼容协议的标准字段，DeepSeek / 硅基流动 / 通义兼容模式都会回传，
+     * 大屏的 Token 统计直接取这里的真实值，不做估算。
+     */
+    public record Result(String content, int promptTokens, int completionTokens) {
+    }
+
+    /**
      * 拉取远端模型服务实际可用的模型 id 列表（OpenAI 兼容 {@code GET {baseUrl}/models}）。
      *
      * <p>与本地 {@code MODEL.text.model} 配置无关：配置只提供地址与密钥，清单完全由远端返回。
@@ -116,31 +125,31 @@ public class QwenTextModelClient {
     }
 
     /**
-     * 发送一条用户消息，返回模型回复的文本内容。
+     * 发送一条用户消息，返回模型回复与用量。
      *
      * @param content 用户消息内容
      * @throws IndexingException 网络、鉴权或响应结构异常时抛出
      */
-    public String chat(String content) {
+    public Result chat(String content) {
         return chat(null, content);
     }
 
     /**
-     * 发送一条带可选系统提示词的用户消息，返回模型回复的文本内容。
+     * 发送一条带可选系统提示词的用户消息，返回模型回复与用量。
      *
      * @param systemPrompt 系统提示词；为 {@code null} 或空时不发送 system 消息
      * @param content      用户消息内容
      * @throws IndexingException 网络、鉴权或响应结构异常时抛出
      */
-    public String chat(String systemPrompt, String content) {
+    public Result chat(String systemPrompt, String content) {
         return chat(systemPrompt, List.of(new Message("user", content)));
     }
 
     /**
-     * 发送一轮完整对话（可含多条历史消息），返回模型回复。
+     * 发送一轮完整对话（可含多条历史消息），返回模型回复与用量。
      * 用于把会话上下文按 OpenAI 兼容的 messages 数组交给模型。
      */
-    public String chat(String systemPrompt, List<Message> messages) {
+    public Result chat(String systemPrompt, List<Message> messages) {
         ObjectNode body = objectMapper.createObjectNode();
         body.put("model", model);
         ArrayNode messageNodes = body.putArray("messages");
@@ -177,7 +186,10 @@ public class QwenTextModelClient {
         if (!contentNode.isTextual()) {
             throw new IndexingException("文本模型响应缺少 message.content");
         }
-        return contentNode.asText();
+        JsonNode usage = response.path("usage");
+        return new Result(contentNode.asText(),
+            usage.path("prompt_tokens").asInt(0),
+            usage.path("completion_tokens").asInt(0));
     }
 
     /** 一条对话消息：role 为 user / assistant / system。 */

@@ -188,7 +188,8 @@ class ChatServiceImplTest {
             m.setContent("你好");
             return m;
         });
-        when(modelClientProvider.chatWithMessages(isNull(), anyList(), isNull()))
+        when(modelClientProvider.chatWithMessages(isNull(), anyList(),
+            eq(ModelClientProvider.SCENE_CHAT), isNull()))
             .thenReturn("你好！有什么可以帮你？");
 
         AskResultVO result = service.askChat(7L, new AskQuestionRequest("  你好  "));
@@ -210,7 +211,8 @@ class ChatServiceImplTest {
         userMessage.setContent("请问差旅报销标准是什么？");
         userMessage.setCreatedAt(java.time.LocalDateTime.of(2026, 12, 9, 14, 0, 0));
         when(messageMapper.selectById(any())).thenReturn(userMessage);
-        when(modelClientProvider.chatWithMessages(isNull(), anyList(), isNull())).thenReturn("回答");
+        when(modelClientProvider.chatWithMessages(isNull(), anyList(),
+            eq(ModelClientProvider.SCENE_CHAT), isNull())).thenReturn("回答");
         when(modelClientProvider.summarizeTitle(anyString(), isNull())).thenReturn("差旅报销标准咨询");
 
         AskResultVO result = service.askChat(7L, new AskQuestionRequest("请问差旅报销标准是什么？"));
@@ -240,7 +242,8 @@ class ChatServiceImplTest {
         });
         when(messageMapper.selectById(any())).thenAnswer(inv ->
             stored.getOrDefault(inv.getArgument(0), userMessage));
-        when(modelClientProvider.chatWithMessages(isNull(), anyList(), isNull())).thenReturn("回答");
+        when(modelClientProvider.chatWithMessages(isNull(), anyList(),
+            eq(ModelClientProvider.SCENE_CHAT), isNull())).thenReturn("回答");
         when(modelClientProvider.summarizeTitle(anyString(), isNull()))
             .thenThrow(new RuntimeException("模型不可用"));
 
@@ -260,7 +263,8 @@ class ChatServiceImplTest {
         userMessage.setSessionId(7L);
         userMessage.setContent("第二批问题");
         when(messageMapper.selectById(any())).thenReturn(userMessage);
-        when(modelClientProvider.chatWithMessages(isNull(), anyList(), isNull())).thenReturn("回答");
+        when(modelClientProvider.chatWithMessages(isNull(), anyList(),
+            eq(ModelClientProvider.SCENE_CHAT), isNull())).thenReturn("回答");
 
         AskResultVO result = service.askChat(7L, new AskQuestionRequest("第二批问题"));
 

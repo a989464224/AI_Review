@@ -8,6 +8,7 @@ import static org.mockito.Mockito.when;
 import com.aireview.dto.ChatModelOption;
 import com.aireview.dto.ModelConfig;
 import com.aireview.service.InstanceSettingService;
+import com.aireview.service.impl.TokenUsageRecorder;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
@@ -75,10 +76,10 @@ class ModelClientProviderTest {
         configure(baseUrl, "sk-test", "deepseek-chat");
         ModelClientProvider provider = provider();
 
-        assertThat(provider.chat("你好", "qwen-plus")).isEqualTo("ok");
+        assertThat(provider.chat("你好", ModelClientProvider.SCENE_CHAT, "qwen-plus")).isEqualTo("ok");
         assertThat(chatBody.get()).contains("\"model\":\"qwen-plus\"");
 
-        provider.chat("你好", "default");
+        provider.chat("你好", ModelClientProvider.SCENE_CHAT, "default");
         assertThat(chatBody.get()).contains("\"model\":\"deepseek-chat\"");
 
         provider.chat("你好");
@@ -112,7 +113,7 @@ class ModelClientProviderTest {
     }
 
     private ModelClientProvider provider() {
-        return new ModelClientProvider(settings, mapper);
+        return new ModelClientProvider(settings, mock(TokenUsageRecorder.class), mapper);
     }
 
     private static void respond(HttpExchange exchange, String body) throws IOException {

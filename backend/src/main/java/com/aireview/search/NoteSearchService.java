@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -128,9 +129,59 @@ public class NoteSearchService {
             }
             return new NoteSearchPage(ids, total, highlights);
         } catch (IOException | RuntimeException e) {
-            log.warn("Elasticsearch 搜索失败，返回空结果", e);
-            return new NoteSearchPage(List.of(), 0, Map.of());
+            // ES 是副本：检索失败时降级为 MySQL 模糊查询，避免用户看到「搜不到」而以为笔记丢了
+            log.warn("Elasticsearch 搜索失败，降级为 MySQL 模糊查询", e);
+            return searchByLike(userId, keyword, pinned, archived, page, size);
         }
+    }
+
+    /** ES 不可用时的降级检索：按标题/正文直接模糊匹配，过滤与排序尽量贴近 ES 语义。 */
+    private NoteSearchPage searchByLike(long userId, String keyword, Boolean pinned, Boolean archived,
+        long page, long size) {
+        var wrapper = Wrappers.<Note>lambdaQuery()
+            .eq(Note::getUserId, userId)
+            .eq(pinned != null, Note::getIsPinned, pinned)
+            .eq(archived != null, Note::getIsArchived, archived)
+            .and(w -> w.like(Note::getTitle, keyword).or().like(Note::getContent, keyword))
+            .orderByDesc(Note::getIsPinned)
+            .orderByDesc(Note::getUpdatedAt);
+        Page<Note> result = noteMapper.selectPage(new Page<>(page, size), wrapper);
+        List<Long> ids = new ArrayList<>(result.getRecords().size());
+        Map<Long, String> highlights = new HashMap<>();
+        for (Note note : result.getRecords()) {
+            ids.add(note.getId());
+            String snippet = likeSnippet(note, keyword);
+            if (snippet != null) {
+                highlights.put(note.getId(), snippet);
+            }
+        }
+        return new NoteSearchPage(ids, result.getTotal(), highlights);
+    }
+
+    /** 截取命中位置附近的一段正文（其次标题），HTML 转义后只高亮第一处。 */
+    private String likeSnippet(Note note, String keyword) {
+        String content = note.getContent() == null ? "" : note.getContent();
+        String needle = keyword.toLowerCase(Locale.ROOT);
+        String source;
+        int index = content.toLowerCase(Locale.ROOT).indexOf(needle);
+        if (index >= 0) {
+            int from = Math.max(0, index - 40);
+            int to = Math.min(content.length(), index + needle.length() + 40);
+            source = content.substring(from, to);
+        } else if (note.getTitle() != null && note.getTitle().toLowerCase(Locale.ROOT).contains(needle)) {
+            source = note.getTitle();
+        } else {
+            return null;
+        }
+        String escaped = HtmlUtils.htmlEscape(source);
+        String escapedKeyword = HtmlUtils.htmlEscape(keyword);
+        int at = escaped.toLowerCase(Locale.ROOT).indexOf(escapedKeyword.toLowerCase(Locale.ROOT));
+        if (at < 0) {
+            return escaped;
+        }
+        String matched = escaped.substring(at, at + escapedKeyword.length());
+        return escaped.substring(0, at) + "<mark>" + matched + "</mark>"
+            + escaped.substring(at + escapedKeyword.length());
     }
 
     /** 优先取正文高亮片段，其次标题；返回前做 HTML 转义，仅保留 mark 标签。 */

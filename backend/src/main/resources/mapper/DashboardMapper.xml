@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aireview.mapper.DashboardMapper">
+
+    <select id="sumTokensByUser" resultType="com.aireview.dto.DashboardUserUsageRow">
+        SELECT user_id            AS userId,
+               SUM(total_tokens)  AS tokens,
+               COUNT(*)           AS calls,
+               MAX(created_at)    AS lastActiveAt
+        FROM token_usage
+        <where>
+            <if test="from != null">created_at &gt;= #{from}</if>
+        </where>
+        GROUP BY user_id
+    </select>
+
+    <!-- 存储占用口径：附件实际字节 + 文档文件大小 + 笔记正文 UTF-8 字节数 -->
+    <select id="sumStorageByUser" resultType="com.aireview.dto.DashboardStorageRow">
+        SELECT t.userId, SUM(t.bytes) AS bytes
+        FROM (
+            SELECT user_id AS userId, COALESCE(SUM(size_bytes), 0) AS bytes FROM attachment GROUP BY user_id
+            UNION ALL
+            SELECT user_id AS userId, COALESCE(SUM(file_size), 0) AS bytes FROM document GROUP BY user_id
+            UNION ALL
+            SELECT user_id AS userId, COALESCE(SUM(OCTET_LENGTH(content)), 0) AS bytes FROM note GROUP BY user_id
+        ) t
+        GROUP BY t.userId
+    </select>
+
+    <select id="trendByDay" resultType="com.aireview.dto.DashboardTrendRow">
+        SELECT DATE_FORMAT(created_at, '%Y-%m-%d') AS bucket,
+               SUM(total_tokens)                   AS tokens,
+               COUNT(*)                            AS calls
+        FROM token_usage
+        WHERE created_at &gt;= #{from}
+        <if test="userId != null">AND user_id = #{userId}</if>
+        GROUP BY bucket
+        ORDER BY bucket
+    </select>
+
+    <select id="trendByWeek" resultType="com.aireview.dto.DashboardTrendRow">
+        SELECT DATE_FORMAT(DATE_SUB(created_at, INTERVAL WEEKDAY(created_at) DAY), '%Y-%m-%d') AS bucket,
+               SUM(total_tokens)                                                               AS tokens,
+               COUNT(*)                                                                        AS calls
+        FROM token_usage
+        WHERE created_at &gt;= #{from}
+        <if test="userId != null">AND user_id = #{userId}</if>
+        GROUP BY bucket
+        ORDER BY bucket
+    </select>
+
+    <select id="trendByMonth" resultType="com.aireview.dto.DashboardTrendRow">
+        SELECT DATE_FORMAT(created_at, '%Y-%m') AS bucket,
+               SUM(total_tokens)                AS tokens,
+               COUNT(*)                         AS calls
+        FROM token_usage
+        WHERE created_at &gt;= #{from}
+        <if test="userId != null">AND user_id = #{userId}</if>
+        GROUP BY bucket
+        ORDER BY bucket
+    </select>
+
+    <select id="sceneBreakdown" resultType="com.aireview.dto.DashboardSceneRow">
+        SELECT scene,
+               SUM(total_tokens) AS tokens,
+               COUNT(*)          AS calls
+        FROM token_usage
+        <where>
+            <if test="userId != null">user_id = #{userId}</if>
+        </where>
+        GROUP BY scene
+        ORDER BY tokens DESC
+    </select>
+
+</mapper>

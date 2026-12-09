@@ -93,7 +93,10 @@ public class IndexingServiceImpl implements IndexingService {
             // 完整原因（含上游响应、堆栈）只落服务日志，界面不展示
             log.error("资料索引失败 type={} id={} version={}: {}", type, resourceId,
                 resource.contentVersion(), reason, exception);
-            repository.markFailed(type, resourceId, resource.contentVersion(), GENERIC_FAILURE_REASON);
+            // 仅「模型未配置」这类可自助修复的原因对外展示，其余仍用通用文案避免泄露上游细节
+            String storedReason = exception instanceof IndexingException indexException
+                && indexException.isConfigurationError() ? reason : GENERIC_FAILURE_REASON;
+            repository.markFailed(type, resourceId, resource.contentVersion(), storedReason);
         }
     }
 

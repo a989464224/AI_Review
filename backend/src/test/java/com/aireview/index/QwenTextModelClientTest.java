@@ -99,7 +99,10 @@ class QwenTextModelClientTest {
     void chatRequestUsesGivenModelName() {
         QwenTextModelClient client = client("qwen-plus");
 
-        assertThat(client.chat("你好")).isEqualTo("ok");
+        QwenTextModelClient.Result result = client.chat("你好");
+        assertThat(result.content()).isEqualTo("ok");
+        assertThat(result.promptTokens()).isZero();
+        assertThat(result.completionTokens()).isZero();
         assertThat(chatBody.get()).contains("\"model\":\"qwen-plus\"");
     }
 

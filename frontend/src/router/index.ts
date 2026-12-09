@@ -35,6 +35,13 @@ const router = createRouter({
         { path: 'knowledge-bases/:id', name: 'knowledge-base-detail', component: KnowledgeBaseDetailView, props: true },
         { path: 'knowledge-bases/:id/edit', name: 'knowledge-base-edit', component: KnowledgeBaseEditView, props: true },
         { path: 'chats/:id?', name: 'chats', component: ChatWorkspaceView },
+        // 资源大屏：管理员看全站、普通用户只看自己，数据范围由后端按角色控制
+        {
+          path: 'dashboard',
+          name: 'dashboard',
+          // 懒加载：echarts 体积较大，不该进主包
+          component: () => import('../views/DashboardView.vue'),
+        },
         // 设置与管理统一收在「头像 → 设置」入口下，个人设置与管理分区共用同一条侧栏
         {
           path: 'settings',
@@ -62,6 +69,10 @@ router.beforeEach(async (to) => {
 
   if (to.meta.requiresAuth === true && !auth.isAuthenticated) {
     return { name: 'login', query: { redirect: to.fullPath } }
+  }
+  if (to.meta.requiresAdmin === true && auth.user?.roles.includes('ROLE_ADMIN') !== true) {
+    // 大屏只给管理员，普通用户直接回笔记页
+    return { name: 'notes' }
   }
   if ((to.name === 'login' || to.name === 'register') && auth.isAuthenticated) {
     return { name: 'notes' }
