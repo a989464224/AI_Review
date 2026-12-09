@@ -82,6 +82,16 @@ function clearSearch(): void {
   void submitSearch()
 }
 
+/**
+ * 浏览器自带的 ✕（type=search）只清空文本、不触发 submit，列表会停留在上一次
+ * 的搜索结果上，看起来像「笔记消失了」。文本被清空且仍处于搜索态时补一次查询。
+ */
+function onSearchInput(): void {
+  if (searchInput.value.trim() === '' && hasSearch.value) {
+    void submitSearch()
+  }
+}
+
 async function goToPage(page: number): Promise<void> {
   if (page < 1 || page > totalPages.value) return
   error.value = ''
@@ -151,6 +161,8 @@ async function indexNote(id: number): Promise<void> {
                 type="search"
                 placeholder="搜索标题或正文"
                 aria-label="搜索笔记"
+                @input="onSearchInput"
+                @search="onSearchInput"
               />
               <button v-if="hasSearch" type="button" class="btn" @click="clearSearch">清除</button>
             </form>

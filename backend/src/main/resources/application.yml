@@ -84,6 +84,11 @@ ai-review:
       host: ${ES_HOST:localhost}
       port: ${ES_PORT:9200}
       index-name: ${ES_INDEX_NAME:note_search}
+  dashboard:
+    # 数字大屏额度口径：每个用户各自拥有，全站总额 = 单人额度 × 用户数
+    # Token 额度默认 200 万 / 人；存储额度默认 200MB / 人
+    token-quota-per-user: ${DASHBOARD_TOKEN_QUOTA:200000}
+    storage-quota-bytes: ${DASHBOARD_STORAGE_QUOTA_BYTES:209715200}
   model:
     # 大模型配置默认值（来自 .env 注入）。数据库 instance_setting.MODEL 有值时会覆盖此处默认值。
     # 均遵循 OpenAI 兼容协议，可按需替换为任意兼容厂商（DeepSeek / 硅基流动 / 通义百炼兼容模式等）。

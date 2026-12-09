@@ -5,6 +5,7 @@ import com.aireview.dto.KnowledgeBaseAskRequest;
 import com.aireview.dto.KnowledgeBaseAskResponse;
 import com.aireview.dto.KnowledgeBaseCreateRequest;
 import com.aireview.dto.KnowledgeBaseMemberVO;
+import com.aireview.dto.KnowledgeBaseResourceContentVO;
 import com.aireview.dto.KnowledgeBaseResourceVO;
 import com.aireview.dto.KnowledgeBaseUpdateRequest;
 import com.aireview.dto.KnowledgeBaseVO;
@@ -90,6 +91,13 @@ public class KnowledgeBaseController {
     @GetMapping("/{id}/resources")
     public Result<List<KnowledgeBaseResourceVO>> resources(@PathVariable Long id) {
         return Result.ok(knowledgeBaseService.listResources(id));
+    }
+
+    /** 资料正文预览：成员可读，用于详情页点击资料查看内容。 */
+    @GetMapping("/{id}/resources/{resourceType}/{resourceId}/content")
+    public Result<KnowledgeBaseResourceContentVO> resourceContent(@PathVariable Long id,
+        @PathVariable String resourceType, @PathVariable Long resourceId) {
+        return Result.ok(knowledgeBaseService.resourceContent(id, resourceType, resourceId));
     }
 
     @PostMapping("/{id}/resources")

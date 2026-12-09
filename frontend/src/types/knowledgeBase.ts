@@ -42,6 +42,16 @@ export type ResourceAddPayload = {
   resourceId: number
 }
 
+/** 资料正文预览（走知识库成员鉴权，VIEWER 也能读他人资料）。 */
+export type KnowledgeBaseResourceContent = {
+  resourceType: ResourceType
+  resourceId: number
+  title: string | null
+  content: string
+  indexStatus: string
+  truncated: boolean
+}
+
 export type KnowledgeBaseCitation = {
   resourceType: ResourceType
   resourceId: number

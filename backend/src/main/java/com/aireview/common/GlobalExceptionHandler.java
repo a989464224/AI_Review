@@ -5,6 +5,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -42,6 +43,14 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Result<Void>> handleNoResource(NoResourceFoundException exception) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
             .body(Result.fail(ResultCode.NOT_FOUND.code(), ResultCode.NOT_FOUND.message()));
+    }
+
+    /** 方法不匹配属于客户端用法错误，应按 405 返回，而不是落到 500 兜底。 */
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity<Result<Void>> handleMethodNotSupported(
+        HttpRequestMethodNotSupportedException exception) {
+        return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED)
+            .body(Result.fail(ResultCode.METHOD_NOT_ALLOWED.code(), ResultCode.METHOD_NOT_ALLOWED.message()));
     }
 
     @ExceptionHandler(Exception.class)

@@ -7,6 +7,7 @@ import com.aireview.dto.KnowledgeBaseAskResponse;
 import com.aireview.dto.KnowledgeBaseCitation;
 import com.aireview.entity.Document;
 import com.aireview.entity.KnowledgeBase;
+import com.aireview.entity.KnowledgeBaseMember;
 import com.aireview.entity.KnowledgeBaseResource;
 import com.aireview.entity.Note;
 import com.aireview.index.IndexingException;
@@ -17,6 +18,7 @@ import com.aireview.index.VectorSearchFilter;
 import com.aireview.index.VectorStore;
 import com.aireview.mapper.DocumentMapper;
 import com.aireview.mapper.KnowledgeBaseMapper;
+import com.aireview.mapper.KnowledgeBaseMemberMapper;
 import com.aireview.mapper.KnowledgeBaseResourceMapper;
 import com.aireview.mapper.NoteMapper;
 import com.aireview.service.KnowledgeBaseAskService;
@@ -55,6 +57,7 @@ public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
             + "回答应简洁、准确，使用中文。";
 
     private final KnowledgeBaseMapper knowledgeBaseMapper;
+    private final KnowledgeBaseMemberMapper memberMapper;
     private final KnowledgeBaseResourceMapper resourceMapper;
     private final NoteMapper noteMapper;
     private final DocumentMapper documentMapper;
@@ -64,11 +67,13 @@ public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
     private final int topK;
 
     public KnowledgeBaseAskServiceImpl(KnowledgeBaseMapper knowledgeBaseMapper,
-        KnowledgeBaseResourceMapper resourceMapper, NoteMapper noteMapper, DocumentMapper documentMapper,
+        KnowledgeBaseMemberMapper memberMapper, KnowledgeBaseResourceMapper resourceMapper,
+        NoteMapper noteMapper, DocumentMapper documentMapper,
         @Lazy VectorStore vectorStore, ModelClientProvider modelClientProvider,
         @Value("${ai-review.ask.top-k-per-resource:3}") int topKPerResource,
         @Value("${ai-review.ask.top-k:5}") int topK) {
         this.knowledgeBaseMapper = knowledgeBaseMapper;
+        this.memberMapper = memberMapper;
         this.resourceMapper = resourceMapper;
         this.noteMapper = noteMapper;
         this.documentMapper = documentMapper;
@@ -80,20 +85,26 @@ public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
 
     @Override
     public KnowledgeBaseAskResponse ask(Long knowledgeBaseId, KnowledgeBaseAskRequest request) {
-        UserContext.require();
-        // 问答对所有登录用户开放，仅校验知识库存在，不再要求成员身份。
+        Long userId = UserContext.require();
+        // 只有成员能提问：知识库在成员之间共享，非成员不可见也不可问。
+        boolean member = memberMapper.selectCount(Wrappers.<KnowledgeBaseMember>lambdaQuery()
+            .eq(KnowledgeBaseMember::getKnowledgeBaseId, knowledgeBaseId)
+            .eq(KnowledgeBaseMember::getUserId, userId)) > 0;
+        if (!member) {
+            // 与「知识库不存在」共用 403，避免用状态码探测资源
+            throw new BusinessException(ResultCode.FORBIDDEN);
+        }
         KnowledgeBase kb = knowledgeBaseMapper.selectById(knowledgeBaseId);
         if (kb == null) {
             throw new BusinessException(ResultCode.NOT_FOUND);
         }
-        // 直接查该知识库的资源关联（跳过成员校验），资料拥有者由 collectIndexed 填充。
+        // 直接查该知识库的资源关联；资料拥有者由 collectIndexed 填充。
         List<KnowledgeBaseResource> resources = resourceMapper.selectList(
             Wrappers.<KnowledgeBaseResource>lambdaQuery()
                 .eq(KnowledgeBaseResource::getKnowledgeBaseId, knowledgeBaseId));
         List<IndexedResource> indexed = collectIndexed(resources);
         if (indexed.isEmpty()) {
-            throw new BusinessException(ResultCode.BAD_REQUEST,
-                "知识库中还没有已索引的资料，请先关联笔记或文件并等待索引完成");
+            throw new BusinessException(ResultCode.BAD_REQUEST, noIndexedHint(resources));
         }
 
         float[] queryVector = embedQuestion(request.question());
@@ -170,6 +181,48 @@ public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
         return result;
     }
 
+    /**
+     * 知识库没有任何「可检索资料」时的提示：区分「没关联资料」与「关联了但索引没成功」，
+     * 后者直接带上失败原因（如模型未配置），避免用户只看到「请等待索引完成」却无从下手。
+     */
+    private String noIndexedHint(List<KnowledgeBaseResource> resources) {
+        if (resources.isEmpty()) {
+            return "知识库还没有关联任何笔记或文件，请先在知识库中添加资料";
+        }
+        String status = null;
+        String reason = null;
+        for (KnowledgeBaseResource resource : resources) {
+            String current = null;
+            String error = null;
+            if (ResourceType.NOTE.name().equals(resource.getResourceType())) {
+                Note note = noteMapper.selectById(resource.getResourceId());
+                if (note != null) {
+                    current = note.getIndexStatus();
+                    error = note.getIndexError();
+                }
+            } else if (ResourceType.DOCUMENT.name().equals(resource.getResourceType())) {
+                Document document = documentMapper.selectById(resource.getResourceId());
+                if (document != null) {
+                    current = document.getIndexStatus();
+                    error = document.getIndexError();
+                }
+            }
+            if (current != null) {
+                status = current;
+            }
+            if (error != null && !error.isBlank()) {
+                reason = error;
+            }
+        }
+        StringBuilder hint = new StringBuilder("知识库已关联 ").append(resources.size())
+            .append(" 篇资料，但都还没有索引成功（当前状态：")
+            .append(status == null ? "未知" : status).append("）");
+        if (reason != null) {
+            hint.append("。失败原因：").append(reason);
+        }
+        return hint.append("。请修复配置后对资料执行「重建索引」，再回来提问。").toString();
+    }
+
     private float[] embedQuestion(String question) {
         try {
             List<float[]> vectors = modelClientProvider.embed(List.of(question));
@@ -179,7 +232,8 @@ public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
             return vectors.get(0);
         } catch (IndexingException exception) {
             log.warn("问题嵌入失败: {}", exception.getMessage());
-            throw new BusinessException(ResultCode.UPSTREAM_UNAVAILABLE, "AI 服务暂时不可用，请稍后重试");
+            throw new BusinessException(ResultCode.UPSTREAM_UNAVAILABLE,
+                exception.isConfigurationError() ? exception.getMessage() : "AI 服务暂时不可用，请稍后重试");
         }
     }
 
@@ -210,10 +264,12 @@ public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
         String userContent = "以下是知识库中的相关资料片段：\n\n" + context
             + "\n用户问题：" + question + "\n\n请依据上述资料回答。";
         try {
-            return modelClientProvider.chatWithSystem(SYSTEM_PROMPT, userContent);
+            return modelClientProvider.chatWithSystem(SYSTEM_PROMPT, userContent,
+                ModelClientProvider.SCENE_RAG);
         } catch (IndexingException exception) {
             log.warn("文本模型调用失败: {}", exception.getMessage());
-            throw new BusinessException(ResultCode.UPSTREAM_UNAVAILABLE, "AI 服务暂时不可用，请稍后重试");
+            throw new BusinessException(ResultCode.UPSTREAM_UNAVAILABLE,
+                exception.isConfigurationError() ? exception.getMessage() : "AI 服务暂时不可用，请稍后重试");
         }
     }
 

@@ -211,10 +211,11 @@ public class ChatServiceImpl implements ChatService {
         ChatMessage userMessage = insertMessage(sessionId, ROLE_USER, question, null);
         String answer;
         try {
-            answer = modelClientProvider.chat(question);
+            answer = modelClientProvider.chat(question, ModelClientProvider.SCENE_CHAT);
         } catch (IndexingException exception) {
             log.warn("普通聊天模型调用失败: {}", exception.getMessage());
-            throw new BusinessException(ResultCode.UPSTREAM_UNAVAILABLE, "AI 服务暂时不可用，请稍后重试");
+            throw new BusinessException(ResultCode.UPSTREAM_UNAVAILABLE,
+                exception.isConfigurationError() ? exception.getMessage() : "AI 服务暂时不可用，请稍后重试");
         }
         ChatMessage assistantMessage = insertMessage(sessionId, ROLE_ASSISTANT, answer, null);
         return new AskResultVO(toMessageVO(userMessage), toMessageVO(assistantMessage));
@@ -278,9 +279,16 @@ public class ChatServiceImpl implements ChatService {
             throw new BusinessException(ResultCode.BAD_REQUEST, "请选择有效的资料");
         }
 
-        Map<Long, Note> notes = noteIds.isEmpty() ? Map.of() : noteMapper.selectBatchIds(noteIds).stream()
+        // 只允许检索「本人」的资料：跨用户的 resourceId 会被过滤掉，避免借此读到别人的笔记
+        Map<Long, Note> notes = noteIds.isEmpty() ? Map.of() : noteMapper.selectList(
+                Wrappers.<Note>lambdaQuery()
+                    .in(Note::getId, noteIds)
+                    .eq(Note::getUserId, userId)).stream()
             .collect(Collectors.toMap(Note::getId, Function.identity()));
-        Map<Long, Document> documents = documentIds.isEmpty() ? Map.of() : documentMapper.selectBatchIds(documentIds).stream()
+        Map<Long, Document> documents = documentIds.isEmpty() ? Map.of() : documentMapper.selectList(
+                Wrappers.<Document>lambdaQuery()
+                    .in(Document::getId, documentIds)
+                    .eq(Document::getUserId, userId)).stream()
             .collect(Collectors.toMap(Document::getId, Function.identity()));
 
         record Target(ResourceType type, long id, String name, int version, long ownerId) {}
@@ -306,7 +314,9 @@ public class ChatServiceImpl implements ChatService {
             }
         }
         if (targets.isEmpty()) {
-            throw new BusinessException(ResultCode.BAD_REQUEST, "所选资料尚未完成索引，请稍后再试");
+            // 覆盖三种情况：资料不存在、不属于当前用户（已被过滤）、尚未索引完成
+            throw new BusinessException(ResultCode.BAD_REQUEST,
+                "所选资料不可用（可能不存在、不属于你或尚未完成索引）");
         }
 
         float[] queryVector;
@@ -318,7 +328,8 @@ public class ChatServiceImpl implements ChatService {
             queryVector = vectors.get(0);
         } catch (IndexingException exception) {
             log.warn("问题嵌入失败: {}", exception.getMessage());
-            throw new BusinessException(ResultCode.UPSTREAM_UNAVAILABLE, "AI 服务暂时不可用，请稍后重试");
+            throw new BusinessException(ResultCode.UPSTREAM_UNAVAILABLE,
+                exception.isConfigurationError() ? exception.getMessage() : "AI 服务暂时不可用，请稍后重试");
         }
 
         record Hit(Target target, VectorHit hit) {}
@@ -354,10 +365,12 @@ public class ChatServiceImpl implements ChatService {
             + "\n用户问题：" + question + "\n\n请依据上述资料回答。";
         String answer;
         try {
-            answer = modelClientProvider.chatWithSystem(SYSTEM_PROMPT, userContent);
+            answer = modelClientProvider.chatWithSystem(SYSTEM_PROMPT, userContent,
+                ModelClientProvider.SCENE_RAG);
         } catch (IndexingException exception) {
             log.warn("文本模型调用失败: {}", exception.getMessage());
-            throw new BusinessException(ResultCode.UPSTREAM_UNAVAILABLE, "AI 服务暂时不可用，请稍后重试");
+            throw new BusinessException(ResultCode.UPSTREAM_UNAVAILABLE,
+                exception.isConfigurationError() ? exception.getMessage() : "AI 服务暂时不可用，请稍后重试");
         }
         return new RagAnswer(answer, citations);
     }
