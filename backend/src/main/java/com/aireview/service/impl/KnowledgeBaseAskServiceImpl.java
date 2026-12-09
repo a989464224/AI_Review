@@ -11,6 +11,7 @@ import com.aireview.entity.KnowledgeBaseResource;
 import com.aireview.entity.Note;
 import com.aireview.index.IndexingException;
 import com.aireview.index.ModelClientProvider;
+import com.aireview.index.QwenTextModelClient.Message;
 import com.aireview.index.ResourceType;
 import com.aireview.index.VectorHit;
 import com.aireview.index.VectorSearchFilter;
@@ -109,7 +110,8 @@ public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
             return new KnowledgeBaseAskResponse("知识库资料中未找到与问题相关的信息。", List.of());
         }
 
-        String answer = generate(chunks, request.question(), request.modelId());
+        String answer = generate(chunks, request.question(), request.modelId(),
+            request.history(), request.contextSummary());
         List<KnowledgeBaseCitation> citations = chunks.stream()
             .map(chunk -> new KnowledgeBaseCitation(
                 chunk.resource().type().name(), chunk.resource().id(), chunk.resource().name(),
@@ -200,7 +202,8 @@ public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
         return chunks.stream().limit(topK).toList();
     }
 
-    private String generate(List<RetrievedChunk> chunks, String question, String modelId) {
+    private String generate(List<RetrievedChunk> chunks, String question, String modelId,
+        List<Message> history, String contextSummary) {
         StringBuilder context = new StringBuilder();
         for (int i = 0; i < chunks.size(); i++) {
             RetrievedChunk chunk = chunks.get(i);
@@ -209,8 +212,17 @@ public class KnowledgeBaseAskServiceImpl implements KnowledgeBaseAskService {
         }
         String userContent = "以下是知识库中的相关资料片段：\n\n" + context
             + "\n用户问题：" + question + "\n\n请依据上述资料回答。";
+
+        List<Message> messages = new ArrayList<>();
+        if (contextSummary != null && !contextSummary.isBlank()) {
+            messages.add(new Message("system", "以下是之前对话的摘要：\n" + contextSummary));
+        }
+        if (history != null) {
+            messages.addAll(history);
+        }
+        messages.add(new Message("user", userContent));
         try {
-            return modelClientProvider.chatWithSystem(SYSTEM_PROMPT, userContent, modelId);
+            return modelClientProvider.chatWithMessages(SYSTEM_PROMPT, messages, modelId);
         } catch (IndexingException exception) {
             log.warn("文本模型调用失败: {}", exception.getMessage());
             throw new BusinessException(ResultCode.UPSTREAM_UNAVAILABLE, "AI 服务暂时不可用，请稍后重试");
