@@ -150,7 +150,9 @@ class ChatServiceImplTest {
             m.setContent("你好");
             return m;
         });
-        when(modelClientProvider.chat("你好")).thenReturn("你好！有什么可以帮你？");
+        // 服务现在按场景记账，调用的是带 scene 的重载
+        when(modelClientProvider.chat("你好", ModelClientProvider.SCENE_CHAT))
+            .thenReturn("你好！有什么可以帮你？");
 
         AskResultVO result = service.askChat(7L, new AskQuestionRequest("  你好  "));
 
