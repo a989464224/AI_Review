@@ -95,6 +95,7 @@
 | `sys_role_permission` | 角色-权限关联 |
 | `sys_user_sso_binding` | SSO 账号绑定 |
 | `sys_login_log` | 登录审计日志 |
+| `sys_operation_log` | 操作审计日志（谁在什么时间做了什么操作、结果与耗时） |
 | `knowledge_base` | 知识库 |
 | `knowledge_base_member` | 知识库成员（OWNER/EDITOR/VIEWER） |
 | `knowledge_base_resource` | 知识库资料关联 |

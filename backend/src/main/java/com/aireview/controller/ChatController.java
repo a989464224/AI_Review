@@ -10,6 +10,7 @@ import com.aireview.dto.CreateChatSessionRequest;
 import com.aireview.dto.UpdateChatSessionRequest;
 import com.aireview.service.ChatService;
 import com.aireview.util.UserContext;
+import com.aireview.logging.OperationLog;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.MediaType;
@@ -40,11 +41,13 @@ public class ChatController {
     }
 
     @PostMapping
+    @OperationLog(module = "问答", action = "新建会话")
     public Result<ChatSessionVO> create(@Valid @RequestBody CreateChatSessionRequest request) {
         return Result.ok(chatService.create(request));
     }
 
     @PatchMapping("/{id}")
+    @OperationLog(module = "问答", action = "重命名会话")
     public Result<ChatSessionVO> update(@PathVariable Long id,
         @RequestBody UpdateChatSessionRequest request) {
         return Result.ok(chatService.update(id, request));
@@ -56,6 +59,7 @@ public class ChatController {
     }
 
     @DeleteMapping("/{id}")
+    @OperationLog(module = "问答", action = "删除会话")
     public Result<Void> delete(@PathVariable Long id) {
         chatService.delete(id);
         return Result.ok(null);
@@ -63,6 +67,7 @@ public class ChatController {
 
     /** 统一提问：请求体带 selectedScope 走 RAG，不带则普通聊天。 */
     @PostMapping("/{id}/messages")
+    @OperationLog(module = "问答", action = "提问")
     public Result<AskResultVO> ask(@PathVariable Long id,
         @Valid @RequestBody AskMessageRequest request) {
         return Result.ok(chatService.ask(id, request));
@@ -73,6 +78,7 @@ public class ChatController {
      * done（完整消息与会话）或 error。用户消息即时上屏，AI 正文一段段渲染。
      */
     @PostMapping(value = "/{id}/messages/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    @OperationLog(module = "问答", action = "提问（流式）")
     public SseEmitter askStream(@PathVariable Long id,
         @Valid @RequestBody AskMessageRequest request) {
         Long userId = UserContext.require();
@@ -83,6 +89,7 @@ public class ChatController {
 
     /** 兼容旧客户端：普通聊天提问。 */
     @PostMapping("/{id}/ask-chat")
+    @OperationLog(module = "问答", action = "普通聊天")
     public Result<AskResultVO> askChat(@PathVariable Long id,
         @Valid @RequestBody AskQuestionRequest request) {
         return Result.ok(chatService.askChat(id, request));
@@ -96,6 +103,7 @@ public class ChatController {
 
     /** 压缩上下文：把历史对话交给模型摘要。可选 modelId 指定文本模型。 */
     @PostMapping("/{id}/context/compress")
+    @OperationLog(module = "问答", action = "压缩上下文")
     public Result<ChatSessionVO> compressContext(@PathVariable Long id,
         @RequestBody(required = false) CompressContextRequest request) {
         String modelId = request == null ? null : request.modelId();

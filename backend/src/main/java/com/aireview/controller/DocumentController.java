@@ -4,6 +4,7 @@ import com.aireview.common.PageResult;
 import com.aireview.common.Result;
 import com.aireview.dto.DocumentSummaryVO;
 import com.aireview.dto.DocumentVO;
+import com.aireview.logging.OperationLog;
 import com.aireview.service.DocumentService;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -37,6 +38,7 @@ public class DocumentController {
     }
 
     @PostMapping(consumes = "multipart/form-data")
+    @OperationLog(module = "资料", action = "上传文件")
     public Result<DocumentVO> upload(@RequestPart("file") MultipartFile file) {
         return Result.ok(documentService.upload(file));
     }
@@ -47,12 +49,14 @@ public class DocumentController {
     }
 
     @DeleteMapping("/{id}")
+    @OperationLog(module = "资料", action = "删除文件")
     public Result<Void> delete(@PathVariable Long id) {
         documentService.delete(id);
         return Result.ok(null);
     }
 
     @PostMapping("/{id}/reindex")
+    @OperationLog(module = "资料", action = "重建索引")
     public Result<DocumentVO> reindex(@PathVariable Long id) {
         return Result.ok(documentService.reindex(id));
     }

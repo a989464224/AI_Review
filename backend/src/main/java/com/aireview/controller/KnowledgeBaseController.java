@@ -10,6 +10,7 @@ import com.aireview.dto.KnowledgeBaseVO;
 import com.aireview.dto.MemberAddRequest;
 import com.aireview.dto.MemberRoleUpdateRequest;
 import com.aireview.dto.ResourceAddRequest;
+import com.aireview.logging.OperationLog;
 import com.aireview.service.KnowledgeBaseService;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -32,6 +33,7 @@ public class KnowledgeBaseController {
     }
 
     @PostMapping
+    @OperationLog(module = "知识库", action = "新建知识库")
     public Result<KnowledgeBaseVO> create(@Valid @RequestBody KnowledgeBaseCreateRequest request) {
         return Result.ok(knowledgeBaseService.create(request));
     }
@@ -47,12 +49,14 @@ public class KnowledgeBaseController {
     }
 
     @PutMapping("/{id}")
+    @OperationLog(module = "知识库", action = "更新知识库")
     public Result<KnowledgeBaseVO> update(@PathVariable Long id,
         @Valid @RequestBody KnowledgeBaseUpdateRequest request) {
         return Result.ok(knowledgeBaseService.update(id, request));
     }
 
     @DeleteMapping("/{id}")
+    @OperationLog(module = "知识库", action = "删除知识库")
     public Result<Void> delete(@PathVariable Long id) {
         knowledgeBaseService.delete(id);
         return Result.ok(null);
@@ -64,12 +68,14 @@ public class KnowledgeBaseController {
     }
 
     @PostMapping("/{id}/members")
+    @OperationLog(module = "知识库", action = "添加成员")
     public Result<Void> addMember(@PathVariable Long id, @Valid @RequestBody MemberAddRequest request) {
         knowledgeBaseService.addMember(id, request);
         return Result.ok(null);
     }
 
     @PutMapping("/{id}/members/{userId}")
+    @OperationLog(module = "知识库", action = "修改成员角色")
     public Result<Void> updateMemberRole(@PathVariable Long id, @PathVariable Long userId,
         @Valid @RequestBody MemberRoleUpdateRequest request) {
         knowledgeBaseService.updateMemberRole(id, userId, request);
@@ -77,6 +83,7 @@ public class KnowledgeBaseController {
     }
 
     @DeleteMapping("/{id}/members/{userId}")
+    @OperationLog(module = "知识库", action = "移除成员")
     public Result<Void> removeMember(@PathVariable Long id, @PathVariable Long userId) {
         knowledgeBaseService.removeMember(id, userId);
         return Result.ok(null);
@@ -95,12 +102,14 @@ public class KnowledgeBaseController {
     }
 
     @PostMapping("/{id}/resources")
+    @OperationLog(module = "知识库", action = "关联资料")
     public Result<Void> addResource(@PathVariable Long id, @Valid @RequestBody ResourceAddRequest request) {
         knowledgeBaseService.addResource(id, request);
         return Result.ok(null);
     }
 
     @DeleteMapping("/{id}/resources/{resourceType}/{resourceId}")
+    @OperationLog(module = "知识库", action = "移除资料")
     public Result<Void> removeResource(@PathVariable Long id, @PathVariable String resourceType,
         @PathVariable Long resourceId) {
         knowledgeBaseService.removeResource(id, resourceType, resourceId);

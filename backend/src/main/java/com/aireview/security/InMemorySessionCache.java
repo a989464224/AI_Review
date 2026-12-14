@@ -37,6 +37,12 @@ public class InMemorySessionCache implements SessionCache {
         cache.remove(userId);
     }
 
+    /** 清空全部会话缓存。仅供集成测试在用例间隔离状态，生产走 Redis 实现不使用。 */
+    public void clear() {
+        cache.clear();
+        locks.clear();
+    }
+
     @Override
     public boolean tryLock(Long userId, long ttlSeconds) {
         long now = System.currentTimeMillis();

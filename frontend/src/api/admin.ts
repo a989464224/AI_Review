@@ -1,6 +1,7 @@
 import { del, getToken, patch, post, put, request } from './request'
 import { buildLogQuery } from '../utils/logs'
 import type { LogQueryParams } from '../utils/logs'
+import type { PageResult } from '../types/api'
 import type {
   AdminUser,
   BootstrapStatus,
@@ -10,8 +11,12 @@ import type {
   InstanceSetting,
   InstanceSettingPayload,
   LogPage,
+  LoginLogFilters,
+  LoginLogItem,
   ModelConfig,
   ModelTestResult,
+  OperationLogFilters,
+  OperationLogItem,
   SttModel,
   TtsModel,
 } from '../types/admin'
@@ -98,4 +103,21 @@ export const adminApi = {
   /** 运行日志查询：支持分页、级别、关键字与 traceId 筛选。 */
   logs: (params: LogQueryParams = {}) =>
     request<LogPage>(`/api/admin/logs${buildLogQuery(params)}`),
+  /** 登录日志查询：用户名、登录方式、成功与否。 */
+  loginLogs: (params: { page?: number; size?: number } & Partial<LoginLogFilters> = {}) =>
+    request<PageResult<LoginLogItem>>(`/api/admin/logs/logins${buildDbLogQuery(params)}`),
+  /** 操作日志查询：模块、操作人、成功与否、关键字。 */
+  operationLogs: (params: { page?: number; size?: number } & Partial<OperationLogFilters> = {}) =>
+    request<PageResult<OperationLogItem>>(`/api/admin/logs/operations${buildDbLogQuery(params)}`),
+}
+
+/** 登录日志 / 操作日志的查询串：空值不传，布尔值转成 true/false。 */
+function buildDbLogQuery(params: Record<string, string | number | boolean | undefined>): string {
+  const query = new URLSearchParams()
+  for (const [key, value] of Object.entries(params)) {
+    if (value === undefined || value === '') continue
+    query.set(key, String(value))
+  }
+  const qs = query.toString()
+  return qs === '' ? '' : `?${qs}`
 }

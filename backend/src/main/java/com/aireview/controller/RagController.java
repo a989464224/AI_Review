@@ -4,6 +4,7 @@ import com.aireview.common.Result;
 import com.aireview.dto.AskRagRequest;
 import com.aireview.dto.AskResultVO;
 import com.aireview.service.ChatService;
+import com.aireview.logging.OperationLog;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -22,6 +23,7 @@ public class RagController {
     }
 
     @PostMapping("/{id}/messages")
+    @OperationLog(module = "问答", action = "知识库问答")
     public Result<AskResultVO> askRag(@PathVariable Long id,
         @Valid @RequestBody AskRagRequest request) {
         return Result.ok(chatService.askRag(id, request));

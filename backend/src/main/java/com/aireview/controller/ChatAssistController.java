@@ -7,6 +7,7 @@ import com.aireview.dto.ChatModelOption;
 import com.aireview.index.IndexingException;
 import com.aireview.index.ModelClientProvider;
 import com.aireview.util.UserContext;
+import com.aireview.logging.OperationLog;
 import jakarta.validation.constraints.NotBlank;
 import java.io.IOException;
 import java.util.List;
@@ -49,6 +50,7 @@ public class ChatAssistController {
 
     /** 增强提示词：按当前 chat 模型把用户输入改写为更清晰具体的提示词。 */
     @PostMapping("/enhance-prompt")
+    @OperationLog(module = "问答", action = "优化提问")
     public Result<EnhancePromptVO> enhancePrompt(@RequestBody EnhancePromptRequest request) {
         UserContext.require();
         String question = request.question() == null ? "" : request.question().trim();
@@ -66,6 +68,7 @@ public class ChatAssistController {
 
     /** 语音转文字：接收浏览器录音，返回可直接填入输入框的文字。 */
     @PostMapping("/transcribe")
+    @OperationLog(module = "问答", action = "语音转写")
     public Result<TranscriptionVO> transcribe(@RequestParam("file") MultipartFile file,
         @RequestParam(value = "modelId", required = false) String modelId) {
         UserContext.require();

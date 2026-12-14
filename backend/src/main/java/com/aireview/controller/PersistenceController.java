@@ -8,6 +8,7 @@ import com.aireview.dto.PersistenceSetting;
 import com.aireview.dto.PersistenceStatusVO;
 import com.aireview.dto.PersistenceTaskVO;
 import com.aireview.dto.RestoreResultVO;
+import com.aireview.logging.OperationLog;
 import com.aireview.security.RequireRole;
 import com.aireview.service.PersistenceService;
 import jakarta.validation.Valid;
@@ -48,6 +49,7 @@ public class PersistenceController {
 
     @PutMapping("/setting")
     @RequireRole("ROLE_ADMIN")
+    @OperationLog(module = "数据持久化", action = "保存备份设置")
     public Result<PersistenceSetting> updateSetting(@Valid @RequestBody PersistenceSetting request) {
         return Result.ok(persistenceService.updateSetting(request));
     }
@@ -60,6 +62,7 @@ public class PersistenceController {
 
     @PostMapping("/backups")
     @RequireRole("ROLE_ADMIN")
+    @OperationLog(module = "数据持久化", action = "手动备份")
     public ResponseEntity<Result<BackupStartVO>> startBackup() {
         return ResponseEntity.status(HttpStatus.ACCEPTED)
             .body(Result.ok(new BackupStartVO(persistenceService.startBackup())));
@@ -81,12 +84,14 @@ public class PersistenceController {
 
     @PostMapping("/backups/{id}/verify")
     @RequireRole("ROLE_ADMIN")
+    @OperationLog(module = "数据持久化", action = "校验备份")
     public Result<BackupVerifyVO> verify(@PathVariable long id) {
         return Result.ok(persistenceService.verify(id));
     }
 
     @DeleteMapping("/backups/{id}")
     @RequireRole("ROLE_ADMIN")
+    @OperationLog(module = "数据持久化", action = "删除备份")
     public Result<Void> deleteBackup(@PathVariable long id) {
         persistenceService.deleteBackup(id);
         return Result.ok();
@@ -107,6 +112,7 @@ public class PersistenceController {
 
     @PostMapping("/backups/{id}/restore")
     @RequireRole("ROLE_ADMIN")
+    @OperationLog(module = "数据持久化", action = "恢复备份")
     public ResponseEntity<Result<RestoreStartVO>> startRestore(@PathVariable long id,
         @RequestBody(required = false) RestoreConfirmRequest request) {
         if (request == null || !"RESTORE".equals(request.confirm())) {

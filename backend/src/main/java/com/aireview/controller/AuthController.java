@@ -9,6 +9,7 @@ import com.aireview.dto.RefreshRequest;
 import com.aireview.dto.RegisterRequest;
 import com.aireview.dto.SsoLoginRequest;
 import com.aireview.dto.UserVO;
+import com.aireview.logging.OperationLog;
 import com.aireview.service.AuthService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -69,6 +70,7 @@ public class AuthController {
     }
 
     @PostMapping("/change-password")
+    @OperationLog(module = "账号", action = "修改密码")
     public Result<Void> changePassword(@Valid @RequestBody ChangePasswordRequest request) {
         authService.changePassword(request);
         return Result.ok(null);

@@ -3,6 +3,7 @@ package com.aireview.controller;
 import com.aireview.common.Result;
 import com.aireview.dto.AdminUserVO;
 import com.aireview.entity.User;
+import com.aireview.logging.OperationLog;
 import com.aireview.mapper.UserMapper;
 import com.aireview.security.RequireRole;
 import com.aireview.service.AdminUserService;
@@ -48,6 +49,7 @@ public class AdminController {
 
     @PostMapping("/users")
     @RequireRole("ROLE_ADMIN")
+    @OperationLog(module = "成员管理", action = "新增成员")
     public Result<AdminUserVO> createUser(@Valid @RequestBody AdminCreateUserRequest request) {
         Long id = adminUserService.createUser(request.username(), request.password());
         return Result.ok(toVO(userMapper.selectById(id), userMapper.selectRoleCodes(id),
@@ -56,6 +58,7 @@ public class AdminController {
 
     @PostMapping("/users/{id}/roles/admin")
     @RequireRole("ROLE_ADMIN")
+    @OperationLog(module = "成员管理", action = "设为管理员")
     public Result<Void> grantAdmin(@PathVariable Long id) {
         adminUserService.grantAdmin(id);
         return Result.ok(null);
@@ -63,6 +66,7 @@ public class AdminController {
 
     @DeleteMapping("/users/{id}/roles/admin")
     @RequireRole("ROLE_ADMIN")
+    @OperationLog(module = "成员管理", action = "取消管理员")
     public Result<Void> revokeAdmin(@PathVariable Long id) {
         adminUserService.revokeAdmin(id);
         return Result.ok(null);
@@ -70,6 +74,7 @@ public class AdminController {
 
     @PutMapping("/users/{id}/status")
     @RequireRole("ROLE_ADMIN")
+    @OperationLog(module = "成员管理", action = "启用/禁用成员")
     public Result<Void> updateStatus(@PathVariable Long id,
         @RequestParam int status) {
         adminUserService.updateStatus(id, status);
@@ -78,6 +83,7 @@ public class AdminController {
 
     @DeleteMapping("/users/{id}")
     @RequireRole("ROLE_ADMIN")
+    @OperationLog(module = "成员管理", action = "删除成员")
     public Result<Void> deleteUser(@PathVariable Long id) {
         adminUserService.deleteUser(id);
         return Result.ok(null);
@@ -86,6 +92,7 @@ public class AdminController {
     /** 管理员重置用户密码（不校验旧密码）。 */
     @PutMapping("/users/{id}/password")
     @RequireRole("ROLE_ADMIN")
+    @OperationLog(module = "成员管理", action = "重置成员密码")
     public Result<Void> changePassword(@PathVariable Long id,
         @Valid @RequestBody AdminChangePasswordRequest request) {
         adminUserService.changePassword(id, request.newPassword());
@@ -95,6 +102,7 @@ public class AdminController {
     /** 管理员修改用户登录用户名。 */
     @PutMapping("/users/{id}/username")
     @RequireRole("ROLE_ADMIN")
+    @OperationLog(module = "成员管理", action = "修改成员用户名")
     public Result<Void> changeUsername(@PathVariable Long id,
         @Valid @RequestBody AdminChangeUsernameRequest request) {
         adminUserService.changeUsername(id, request.newUsername());
