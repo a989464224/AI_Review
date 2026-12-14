@@ -1,5 +1,7 @@
 package com.aireview.support;
 
+import com.aireview.security.InMemorySessionCache;
+import com.aireview.security.SessionCache;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -47,12 +49,20 @@ public abstract class AbstractIntegrationTest {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
+    @Autowired
+    private SessionCache sessionCache;
+
     /** 每个用例前清空索引测试双与切片表，保证索引状态跨测试隔离。 */
     @BeforeEach
     void resetIndexing() {
         taskExecutor.clear();
         vectorStore.clear();
         embeddingClient.setFail(false);
+        // 用例会 TRUNCATE user 后重建同 ID 的用户，会话缓存（角色/版本号）必须一起清掉，
+        // 否则上一条用例缓存的 ROLE_ADMIN 会泄露到下一条用例，造成越权/401 的假失败
+        if (sessionCache instanceof InMemorySessionCache memoryCache) {
+            memoryCache.clear();
+        }
         jdbcTemplate.execute("TRUNCATE TABLE `document_chunk`");
     }
 

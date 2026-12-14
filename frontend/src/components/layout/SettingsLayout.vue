@@ -17,7 +17,7 @@ const adminItems: { id: AdminSection; label: string; icon: string }[] = [
   { id: 'rag', label: '模型配置', icon: 'M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z' },
   { id: 'persistence', label: '数据持久化', icon: 'M4 7c0-2 2.7-3 8-3s8 1 8 3-2.7 3-8 3-8-1-8-3zM4 7v5c0 2 2.7 3 8 3s8-1 8-3V7M4 12v5c0 2 2.7 3 8 3s8-1 8-3v-5' },
   { id: 'attachments', label: '附件存储', icon: 'M15 7h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3M9 7l1.5-3h3L15 7M9 13h6M9 16h4' },
-  { id: 'logs', label: '运行日志', icon: 'M4 6h16M4 12h10M4 18h7' },
+  { id: 'logs', label: '日志中心', icon: 'M4 6h16M4 12h10M4 18h7' },
 ]
 
 const adminSection = computed<AdminSection>(() => {

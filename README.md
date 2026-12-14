@@ -94,21 +94,21 @@ docs/                             # 文档、SQL 脚本
 
 | 运行配置 | 作用 |
 | --- | --- |
-| **Start All (前后端一键启动)** | 依次启动基础设施 + 后端 + 前端（推荐） |
-| Infra (Docker 基础设施) | 只启动 MySQL / Redis / etcd / MinIO / Milvus |
-| Backend (Maven 通用) | 只启动后端（8080），调用 `mvnw.cmd spring-boot:run` |
-| Backend (Spring Boot) | 只启动后端（8080），Spring Boot 配置类型，仅 IntelliJ IDEA Ultimate 可用 |
-| Frontend (Vite) | 只启动前端（5173），需要 IDE 的 Node.js 支持 |
+| **Start All (前后端一键启动)** | 一键拉起基础设施 + 后端 + 前端（推荐） |
+| Infra (Docker 基础设施) | 只启动 MySQL / Redis / etcd / MinIO / Milvus / Elasticsearch |
+| Backend (Maven 通用) | 只启动后端（8080），执行 `deploy/dev-backend.ps1` → `mvnw.cmd spring-boot:run` |
+| Backend (Spring Boot · 仅 Ultimate) | 只启动后端（8080），Spring Boot 配置类型，仅 IntelliJ IDEA Ultimate 可用 |
+| Frontend (Vite) | 只启动前端（5173），执行 `deploy/dev-frontend.ps1` → `npm run dev` |
 
-> Infra 与 Backend (Maven 通用) 都是 Shell 运行配置，直接调用外部命令，不依赖 IDE 的 Docker 连接或 Java 支持：Infra 执行 `docker compose ... up -d --wait`，无需在 `Settings → Build, Execution, Deployment → Docker` 里预先添加 Docker 连接；Backend (Maven 通用) 在 PyCharm / GoLand 里也能用。
-> 只有 IntelliJ IDEA Ultimate 支持 Spring Boot 配置类型（带 Spring 面板、热重启、断点调试）；其他 IDE 用 Backend (Maven 通用)，能起服务但没有这些面板。GoLand 没有 Node.js 支持，前端需在终端执行 `npm run dev`。
+> 运行配置全部是 Shell 类型（内部调用 `deploy/*.ps1`），**IntelliJ IDEA Community 也能直接跑**：不需要 Spring 插件，也不需要 Node.js 插件。`Backend (Maven 通用)` 会先等 MySQL 3308 / Redis 6379 端口就绪再启动，所以和 `Infra` 并行点（或直接用 `Start All`）不会出现"容器没起来 → 后端连库失败"。
+> `Backend (Spring Boot · 仅 Ultimate)` 依赖 IDEA Ultimate 的 Spring 插件；Community 版点它会提示"未知运行配置类型"，这是预期行为，改用 `Backend (Maven 通用)` 即可（能起服务、能看日志，只是没有 Spring 面板）。
 
 **首次导入后的准备（只需一次）：**
 
-1. **把后端的 Maven 工程导入进来**：右键 `backend/pom.xml` → `Add as Maven Project`（根目录的 `.idea` 里没有 Maven 工程记录，不导入的话模块上没有任何依赖库，Spring 相关的类全部标红、启动必然失败）。首次同步会解析依赖，之后都走 `~/.m2` 缓存。
-2. 确认已安装 JDK 17，并在 `File → Project Structure → Project` 里把 SDK 设为 JDK 17（`backend/pom.xml` 里 `<java.version>` 是 17）。
-3. 确认 Docker Desktop 已启动（一键启动会自动拉起 MySQL/Redis/Milvus 等容器，并利用 MySQL 的 initdb 机制自动建表，无需手动执行建表脚本）。注意 `initdb` **只在数据卷为空的首次启动执行**：老实例升级代码后新增的表/列不会自动同步，需按下方「已有实例升级」补一次。
-4. 前端依赖：若 `frontend/node_modules` 不存在，先在 `frontend` 目录执行 `npm install`。
+1. **把后端的 Maven 工程导入进来**：右键 `backend/pom.xml` → `Add as Maven Project`（根目录的 `.idea` 里没有 Maven 工程记录，不导入的话模块上没有任何依赖库，Spring 相关的类全部标红）。这一步只影响 IDE 的代码补全/跳转/断点调试，**不影响启动**：`Backend (Maven 通用)` 走的是 `mvnw.cmd`，依赖由 Maven 自己解析。首次同步会解析依赖，之后都走 `~/.m2` 缓存。
+2. **JDK**：本机需安装 JDK 17。仓库里的 `.idea/misc.xml` 已把项目 SDK 预设为 `corretto-17`（Amazon Corretto 17）；如果你本机 SDK 名字不同，在 `File → Project Structure → Project` 里改选自己的 JDK 17 即可。
+3. 确认 Docker Desktop 已启动（`Infra` / `Start All` 会自动拉起 MySQL/Redis/Milvus 等容器，并利用 MySQL 的 initdb 机制自动建表，无需手动执行建表脚本）。注意 `initdb` **只在数据卷为空的首次启动执行**：老实例升级代码后新增的表/列不会自动同步，需按下方「已有实例升级」补一次。
+4. 前端依赖：`deploy/dev-frontend.ps1` 会在 `frontend/node_modules` 缺失时自动 `npm install`。
 
 之后日常开发直接点 **Start All (前后端一键启动)** 即可。启动完成后访问：
 
@@ -117,6 +117,18 @@ docs/                             # 文档、SQL 脚本
 - SSO 模拟 IdP：http://localhost:8080/api/auth/sso/mock
 
 > 说明：后端运行配置已内置 DB_URL（`localhost:3308`，对应 Docker 映射端口）、Redis、Milvus 等环境变量，无需手动 export。若只想重启前后端、不重启动基础设施，分别单独运行 Backend 与 Frontend (Vite) 即可。
+
+### 重建数据库（清空并重新建表）
+
+需要把 MySQL 库、Redis 缓存、ES 索引、Milvus 集合全部推倒重来时，在仓库根目录执行：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File deploy/db-reset.ps1
+```
+
+脚本会：`DROP` 并重建 `memo` 库 → 重新执行 `docs/sql/schema.sql`（28 张表 + 角色/权限种子数据）→ `FLUSHALL` Redis → 删除 `note_search` 索引与 `memo_chunks` 集合（后端会按需重建）。加 `-Force` 可跳过 `REBUILD` 二次确认。
+
+> ⚠️ 会清空全部本地业务数据。重建后空库的第一个注册账号自动获得 `ROLE_ADMIN`。
 
 ### 演示前自检（推荐每次演示前跑一次）
 
@@ -249,6 +261,10 @@ docker compose -f deploy/docker-compose.yml --env-file deploy/.env down
   存储与索引概览、手动/自动整库快照（MyBatis 逻辑导出为 zip + SHA-256 校验）、保留期清理、
   校验/下载/删除、恢复前安全快照与事务恢复，恢复后自动重建向量索引。详见
   [数据持久化完成方案](./docs/数据持久化-完成方案.md) §1–12。
+- 日志中心：一次看全三类日志——**运行日志**（Logback 文件，按级别/关键字/traceId 筛选）、
+  **登录日志**（`sys_login_log`，登录/SSO 成功与失败）、**操作日志**（`sys_operation_log`，
+  由 `@OperationLog` 切面记录谁在什么时间做了什么、结果与耗时，参数自动脱敏）。管理员可在
+  「实例管理 → 日志中心」按标签页查看，详见 [日志中心完成方案](./docs/日志中心-完成方案.md)。
 - 附件存储：管理后台「附件存储」面板可切换新附件的保存位置——本地文件系统（默认·推荐）或
   应用数据库（字节经 MyBatis 存入 `attachment_blob`），仅管理员可改；切换只影响新附件，已存
   附件按各自记录的存储方式读取。含上传/下载/删除、归属校验与用量概览。详见

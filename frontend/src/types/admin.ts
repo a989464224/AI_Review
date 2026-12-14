@@ -108,3 +108,52 @@ export type LogPage = {
 }
 
 export type LogLevelFilter = 'ALL' | 'INFO' | 'WARN' | 'ERROR'
+
+/** 单条登录日志（sys_login_log）。 */
+export type LoginLogItem = {
+  id: number
+  username: string | null
+  loginType: string | null
+  success: boolean
+  clientIp: string | null
+  userAgent: string | null
+  message: string | null
+  createdAt: string
+}
+
+/** 单条操作日志（sys_operation_log）。params 已由后端脱敏并截断。 */
+export type OperationLogItem = {
+  id: number
+  userId: number | null
+  username: string | null
+  module: string
+  action: string
+  httpMethod: string
+  uri: string
+  params: string | null
+  success: boolean
+  statusCode: number | null
+  errorMessage: string | null
+  clientIp: string | null
+  userAgent: string | null
+  durationMs: number
+  traceId: string | null
+  createdAt: string
+}
+
+export type LogTab = 'runtime' | 'login' | 'operation'
+
+/** 登录日志 / 操作日志的查询条件；空字符串表示不筛选。 */
+export type LoginLogFilters = {
+  username: string
+  loginType: string
+  success: '' | 'true' | 'false'
+  keyword: string
+}
+
+export type OperationLogFilters = {
+  module: string
+  username: string
+  success: '' | 'true' | 'false'
+  keyword: string
+}

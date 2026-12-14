@@ -7,6 +7,7 @@ import com.aireview.dto.NoteQueryRequest;
 import com.aireview.dto.NoteSummaryVO;
 import com.aireview.dto.NoteUpdateRequest;
 import com.aireview.dto.NoteVO;
+import com.aireview.logging.OperationLog;
 import com.aireview.service.NoteService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -34,6 +35,7 @@ public class NoteController {
     }
 
     @PostMapping
+    @OperationLog(module = "笔记", action = "新建笔记")
     public Result<NoteVO> create(@Valid @RequestBody NoteCreateRequest request) {
         return Result.ok(noteService.create(request));
     }
@@ -44,27 +46,32 @@ public class NoteController {
     }
 
     @PutMapping("/{id}")
+    @OperationLog(module = "笔记", action = "更新笔记")
     public Result<NoteVO> update(@PathVariable Long id, @Valid @RequestBody NoteUpdateRequest request) {
         return Result.ok(noteService.update(id, request));
     }
 
     @DeleteMapping("/{id}")
+    @OperationLog(module = "笔记", action = "删除笔记")
     public Result<Void> delete(@PathVariable Long id) {
         noteService.delete(id);
         return Result.ok(null);
     }
 
     @PostMapping("/{id}/reindex")
+    @OperationLog(module = "笔记", action = "重建索引")
     public Result<NoteVO> reindex(@PathVariable Long id) {
         return Result.ok(noteService.reindex(id));
     }
 
     @PatchMapping("/{id}/pin")
+    @OperationLog(module = "笔记", action = "置顶/取消置顶")
     public Result<NoteVO> togglePinned(@PathVariable Long id) {
         return Result.ok(noteService.togglePinned(id));
     }
 
     @PatchMapping("/{id}/archive")
+    @OperationLog(module = "笔记", action = "归档/取消归档")
     public Result<NoteVO> toggleArchived(@PathVariable Long id) {
         return Result.ok(noteService.toggleArchived(id));
     }

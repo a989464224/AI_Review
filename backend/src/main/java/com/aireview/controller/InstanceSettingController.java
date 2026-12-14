@@ -13,6 +13,7 @@ import com.aireview.dto.SttModel;
 import com.aireview.dto.TtsModel;
 import com.aireview.index.IndexingException;
 import com.aireview.index.ModelClientProvider;
+import com.aireview.logging.OperationLog;
 import com.aireview.security.RequireRole;
 import com.aireview.service.InstanceSettingService;
 import jakarta.validation.constraints.NotBlank;
@@ -58,6 +59,7 @@ public class InstanceSettingController {
     }
 
     @PutMapping("/{name}")
+    @OperationLog(module = "实例设置", action = "保存实例配置")
     public Result<InstanceSettingVO> upsert(@PathVariable @NotBlank String name,
         @RequestBody(required = false) InstanceSettingRequest request) {
         String value = request == null ? null : request.value();
@@ -75,6 +77,7 @@ public class InstanceSettingController {
 
     /** 更新注册/密码登录开关；仅管理员。 */
     @PutMapping("/general")
+    @OperationLog(module = "实例设置", action = "保存通用设置")
     public Result<GeneralSetting> updateGeneral(@RequestBody GeneralSettingRequest request) {
         GeneralSetting setting = new GeneralSetting(
             request.disallowUserRegistration(),
@@ -93,6 +96,7 @@ public class InstanceSettingController {
     /** 保存数据快照设置；仅管理员，服务端校验并规范化路径/周期。 */
     @PutMapping("/persistence")
     @RequireRole("ROLE_ADMIN")
+    @OperationLog(module = "实例设置", action = "保存持久化设置")
     public Result<PersistenceSetting> updatePersistence(@RequestBody PersistenceSetting request) {
         return Result.ok(instanceSettingService.upsertPersistence(request));
     }
@@ -105,6 +109,7 @@ public class InstanceSettingController {
 
     /** 更新访问模式；仅管理员。 */
     @PutMapping("/access")
+    @OperationLog(module = "实例设置", action = "保存访问策略")
     public Result<AccessSetting> updateAccess(@RequestBody AccessModeRequest request) {
         AccessSetting.Mode mode = AccessSetting.Mode.valueOf(
             request.mode().toUpperCase(java.util.Locale.ROOT));
@@ -123,6 +128,7 @@ public class InstanceSettingController {
     /** 保存大模型配置；仅管理员，服务端规范化地址/密钥/模型名。 */
     @PutMapping("/model")
     @RequireRole("ROLE_ADMIN")
+    @OperationLog(module = "实例设置", action = "保存模型配置")
     public Result<ModelConfig> updateModel(@RequestBody ModelConfig request) {
         return Result.ok(instanceSettingService.upsertModel(request));
     }
@@ -133,6 +139,7 @@ public class InstanceSettingController {
      */
     @PostMapping("/model/test")
     @RequireRole("ROLE_ADMIN")
+    @OperationLog(module = "实例设置", action = "测试模型连通性")
     public Result<ModelTestVO> testModel(@RequestBody ModelTestRequest request) {
         ModelKind kind = ModelKind.from(request.kind());
         if (kind == null) {
@@ -162,6 +169,7 @@ public class InstanceSettingController {
     /** 保存完整可选 TTS 模型列表；仅管理员。 */
     @PutMapping("/tts-models")
     @RequireRole("ROLE_ADMIN")
+    @OperationLog(module = "实例设置", action = "保存语音合成模型")
     public Result<List<TtsModel>> updateTtsModels(@RequestBody List<TtsModel> models) {
         return Result.ok(instanceSettingService.upsertTtsModels(models));
     }
@@ -176,6 +184,7 @@ public class InstanceSettingController {
     /** 保存完整可选 STT 模型列表；仅管理员。 */
     @PutMapping("/stt-models")
     @RequireRole("ROLE_ADMIN")
+    @OperationLog(module = "实例设置", action = "保存语音识别模型")
     public Result<List<SttModel>> updateSttModels(@RequestBody List<SttModel> models) {
         return Result.ok(instanceSettingService.upsertSttModels(models));
     }

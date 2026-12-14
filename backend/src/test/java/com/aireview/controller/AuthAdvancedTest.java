@@ -11,6 +11,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import org.springframework.http.MediaType;
 
 import com.aireview.security.AuthStateStore;
+import com.aireview.security.SessionStateService;
 import com.aireview.support.AbstractIntegrationTest;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -37,6 +38,9 @@ class AuthAdvancedTest extends AbstractIntegrationTest {
 
     @Autowired
     private AuthStateStore store;
+
+    @Autowired
+    private SessionStateService sessionStateService;
 
     @BeforeEach
     void clearAuthTables() {
@@ -128,6 +132,8 @@ class AuthAdvancedTest extends AbstractIntegrationTest {
         jdbcTemplate.update(
             "INSERT INTO sys_user_role(user_id, role_id) SELECT ?, id FROM sys_role WHERE role_code = 'ROLE_ADMIN'",
             frankId);
+        // 真实授权走 AdminUserService.grantAdmin 并失效会话缓存；这里用 SQL 直插，需同步失效缓存
+        sessionStateService.invalidate(frankId);
 
         mockMvc.perform(get("/api/admin/users").header("Authorization", "Bearer " + token))
             .andExpect(status().isOk())

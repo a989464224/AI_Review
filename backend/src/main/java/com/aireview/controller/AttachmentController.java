@@ -3,6 +3,7 @@ package com.aireview.controller;
 import com.aireview.common.Result;
 import com.aireview.dto.AttachmentVO;
 import com.aireview.entity.Attachment;
+import com.aireview.logging.OperationLog;
 import com.aireview.service.AttachmentService;
 import java.util.List;
 import org.springframework.core.io.Resource;
@@ -34,6 +35,7 @@ public class AttachmentController {
     }
 
     @PostMapping(consumes = "multipart/form-data")
+    @OperationLog(module = "附件", action = "上传附件")
     public Result<AttachmentVO> upload(@RequestPart("file") MultipartFile file) {
         return Result.ok(attachmentService.upload(file));
     }
@@ -56,6 +58,7 @@ public class AttachmentController {
     }
 
     @DeleteMapping("/{id}")
+    @OperationLog(module = "附件", action = "删除附件")
     public Result<Void> delete(@PathVariable long id) {
         attachmentService.delete(id);
         return Result.ok();

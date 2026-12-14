@@ -5,6 +5,7 @@ import com.aireview.dto.UpdateProfileRequest;
 import com.aireview.dto.UpdateUserSettingRequest;
 import com.aireview.dto.UserProfileVO;
 import com.aireview.dto.UserSettingVO;
+import com.aireview.logging.OperationLog;
 import com.aireview.service.UserProfileService;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -37,6 +38,7 @@ public class UserController {
     }
 
     @PatchMapping
+    @OperationLog(module = "账号", action = "更新个人资料")
     public Result<UserProfileVO> updateProfile(@Valid @RequestBody UpdateProfileRequest request) {
         return Result.ok(userProfileService.updateProfile(request));
     }
@@ -52,6 +54,7 @@ public class UserController {
     }
 
     @PatchMapping("/settings")
+    @OperationLog(module = "账号", action = "更新个人设置")
     public Result<UserSettingVO> updateSetting(@Valid @RequestBody UpdateUserSettingRequest request) {
         return Result.ok(userProfileService.updateSetting(request));
     }

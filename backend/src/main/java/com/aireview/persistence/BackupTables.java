@@ -20,6 +20,7 @@ public final class BackupTables {
         "sys_role_permission",
         "sys_user_sso_binding",
         "sys_login_log",
+        "sys_operation_log",
         "note",
         "document",
         "document_chunk",
