@@ -1,11 +1,12 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="Backend (Spring Boot)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+  <!-- Spring Boot 运行配置依赖 IDEA Ultimate 的 Spring 插件；IntelliJ IDEA Community 请使用 "Backend (Maven 通用)" -->
+  <configuration default="false" name="Backend (Spring Boot · 仅 Ultimate)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
     <module name="AI_Review" />
     <option name="SPRING_BOOT_MAIN_CLASS" value="com.aireview.AiReviewApplication" />
     <option name="ALTERNATIVE_JRE_PATH" />
     <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="false" />
     <envs>
-      <env name="DB_URL" value="jdbc:mysql://localhost:3308/memo?useUnicode=true&amp;characterEncoding=UTF-8&amp;serverTimezone=Asia/Shanghai" />
+      <env name="DB_URL" value="jdbc:mysql://localhost:3308/memo?useUnicode=true&amp;characterEncoding=UTF-8&amp;connectionTimeZone=Asia/Shanghai&amp;forceConnectionTimeZoneToSession=true" />
       <env name="DB_USERNAME" value="memo" />
       <env name="DB_PASSWORD" value="memo" />
       <env name="REDIS_HOST" value="localhost" />
