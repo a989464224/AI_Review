@@ -7,7 +7,7 @@
 #   bash deploy/build-offline-bundle.sh 1.0.0      # 指定版本号
 #
 # 产物：dist/offline/AI_Review-offline-<版本>.zip
-#   内含 backend / frontend 自建镜像 + mysql、redis、etcd、minio、milvus
+#   内含 backend / frontend 自建镜像 + mysql、redis、kafka、etcd、minio、milvus
 #   以及 docker-compose.yml、.env.example、sql/schema.sql、导入脚本、README
 # =====================================================================
 set -euo pipefail
@@ -25,6 +25,7 @@ BUNDLE="$OUT_DIR/AI_Review-offline-$VERSION"
 IMAGES=(
   "mysql:8.4"
   "redis:7.4"
+  "apache/kafka:3.8.1"
   "quay.io/coreos/etcd:v3.5.18"
   "minio/minio:RELEASE.2024-10-13T13-34-11Z"
   "milvusdb/milvus:v2.5.5"
@@ -121,7 +122,7 @@ cat > "$BUNDLE/README.md" <<EOF
 
 | 路径 | 说明 |
 | --- | --- |
-| \`images/*.tar.gz\` | 7 个镜像：backend、frontend + mysql、redis、etcd、minio、milvus |
+| \`images/*.tar.gz\` | 8 个镜像：backend、frontend + mysql、redis、kafka、etcd、minio、milvus |
 | \`images/manifest.txt\` | 镜像名 / 文件名 / ImageId / 压缩后体积 |
 | \`docker-compose.yml\` | 离线编排（只用本地镜像，不含 build） |
 | \`.env.example\` | 环境变量模板（含数据库口令、端口） |
@@ -159,8 +160,8 @@ cat > "$BUNDLE/README.md" <<EOF
 
 ## 端口与数据
 
-- 端口：前端 8088、后端 8080、MySQL 3308、Redis 6379、Milvus 19530/9091，均在 \`.env\` 中可改。
-- 数据卷：\`mysql-data\`、\`redis-data\`、\`etcd-data\`、\`minio-data\`、\`milvus-data\`、\`backup-data\`，随 \`docker compose down\` 保留；要彻底清空需加 \`-v\`。
+- 端口：前端 8088、后端 8080、MySQL 3308、Redis 6379、Kafka 9094（宿主机）、Milvus 19530/9091，均在 \`.env\` 中可改。
+- 数据卷：\`mysql-data\`、\`redis-data\`、\`kafka-data\`、\`etcd-data\`、\`minio-data\`、\`milvus-data\`、\`backup-data\`，随 \`docker compose down\` 保留；要彻底清空需加 \`-v\`。
 - 备份快照落在 \`backup-data\` 卷的 \`/var/lib/aireview/backups\`。
 
 ## 常见问题

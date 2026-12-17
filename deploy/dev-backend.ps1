@@ -34,6 +34,11 @@ if (-not (Wait-Port -TargetHost '127.0.0.1' -Port 6379 -Timeout $TimeoutSeconds)
     throw 'Redis on 6379 is not reachable. Run "Infra (Docker 基础设施)" first.'
 }
 
+Write-Host "[dev-backend] waiting for Kafka 127.0.0.1:9094 ..."
+if (-not (Wait-Port -TargetHost '127.0.0.1' -Port 9094 -Timeout $TimeoutSeconds)) {
+    throw 'Kafka on 9094 is not reachable. Run "Infra (Docker 基础设施)" first.'
+}
+
 # Keep values already exported by the caller; otherwise use the local Docker defaults.
 if (-not $env:DB_URL) {
     $env:DB_URL = 'jdbc:mysql://localhost:3308/memo?useUnicode=true&characterEncoding=UTF-8&connectionTimeZone=Asia/Shanghai&forceConnectionTimeZoneToSession=true'
@@ -42,6 +47,7 @@ if (-not $env:DB_USERNAME) { $env:DB_USERNAME = 'memo' }
 if (-not $env:DB_PASSWORD) { $env:DB_PASSWORD = 'memo' }
 if (-not $env:REDIS_HOST) { $env:REDIS_HOST = 'localhost' }
 if (-not $env:REDIS_PORT) { $env:REDIS_PORT = '6379' }
+if (-not $env:KAFKA_BOOTSTRAP_SERVERS) { $env:KAFKA_BOOTSTRAP_SERVERS = 'localhost:9094' }
 if (-not $env:MILVUS_HOST) { $env:MILVUS_HOST = 'localhost' }
 if (-not $env:MILVUS_PORT) { $env:MILVUS_PORT = '19530' }
 if (-not $env:ES_HOST) { $env:ES_HOST = 'localhost' }

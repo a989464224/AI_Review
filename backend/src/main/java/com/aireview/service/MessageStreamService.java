@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 /**
- * IM 实时推送：本机只维护 SSE 连接，跨实例投递统一经 Redis Pub/Sub。
+ * IM 实时推送：本机只维护 SSE 连接，跨实例投递统一经 Kafka。
  *
  * <p>客户端用 fetch 带 Authorization 头订阅 {@code GET /api/messages/stream}，收到
  * 事件后自行解析 JSON。事件格式见 {@link com.aireview.dto.MessageEvent}。
@@ -33,13 +33,13 @@ public class MessageStreamService {
         return emitter;
     }
 
-    /** 发布到 Redis，由所有实例上的订阅者投递给本机的 SSE 连接。 */
+    /** 发布到 Kafka，由所有实例上的消费者投递给本机的 SSE 连接。 */
     public void publishToUser(Long userId, Object event) {
         publisher.publish(userId, event);
     }
 
-    /** Redis 订阅回调：把消息投递给当前实例上该用户的所有 SSE 连接。 */
-    public void deliverFromRedis(Long userId, String json) {
+    /** Kafka 消费回调：把消息投递给当前实例上该用户的所有 SSE 连接。 */
+    public void deliverToLocal(Long userId, String json) {
         Set<SseEmitter> set = emitters.get(userId);
         if (set == null || set.isEmpty() || json == null || json.isBlank()) {
             return;

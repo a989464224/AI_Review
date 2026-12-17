@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 演示前自检：确认 MySQL / Redis / Milvus / Elasticsearch 与前后端都可用。
+# 演示前自检：确认 MySQL / Redis / Kafka / Milvus / Elasticsearch 与前后端都可用。
 # 缺失的基础设施会自动拉起并等待健康；只做"补齐与检查"，不删除任何数据。
 #
 # 用法（任选其一）：
@@ -32,6 +32,7 @@ say "== 1. 基础设施容器 =="
 declare -A CONTAINER=(
   [mysql]=deploy-mysql-1
   [redis]=deploy-redis-1
+  [kafka]=deploy-kafka-1
   [milvus]=deploy-milvus-1
   [elasticsearch]=deploy-elasticsearch-1
 )
@@ -50,7 +51,7 @@ wait_healthy() {
   return 1
 }
 
-for service in mysql redis milvus elasticsearch; do
+for service in mysql redis kafka milvus elasticsearch; do
   container="${CONTAINER[$service]}"
   status=$(docker inspect "$container" --format '{{.State.Status}}' 2>/dev/null || echo missing)
   policy=$(docker inspect "$container" --format '{{.HostConfig.RestartPolicy.Name}}' 2>/dev/null || echo none)

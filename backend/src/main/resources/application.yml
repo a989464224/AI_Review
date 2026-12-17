@@ -19,6 +19,19 @@ spring:
     redis:
       host: ${REDIS_HOST:localhost}
       port: ${REDIS_PORT:6379}
+  kafka:
+    # 宿主机 IDE 启动用 localhost:9094（compose 的外部监听端口），容器内由 compose 覆盖为 kafka:9092
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9094}
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      # 每个实例使用独立 group，启动时只读最新事件，避免重放历史私信
+      auto-offset-reset: latest
+      enable-auto-commit: false
+    listener:
+      ack-mode: record
+      # Kafka 暂时不可用 / topic 尚未创建时不能拖垮应用启动
+      missing-topics-fatal: false
   mail:
     host: ${MAIL_HOST:}
     port: ${MAIL_PORT:587}
@@ -113,3 +126,9 @@ ai-review:
       base-url: ${MODEL_TEXT_BASE_URL:https://api.deepseek.com}
       api-key: ${MODEL_TEXT_API_KEY:}
       model: ${MODEL_TEXT_MODEL:deepseek-chat}
+
+im:
+  kafka:
+    topic: ${IM_KAFKA_TOPIC:im-dm-events}
+    # 每个后端实例一个独立消费者组：事件广播到所有实例，实例只投递给本机持有的 SSE 连接
+    group-id: "${IM_KAFKA_GROUP_ID:im-dm-${random.uuid}}"

@@ -22,6 +22,7 @@
 | 数据访问 | MyBatis-Plus | ORM 数据访问 |
 | 数据库 | MySQL 8 | 生产数据库 |
 | 缓存/会话 | Redis 7 | 验证码、限流、刷新令牌与黑名单等带 TTL 的状态 |
+| 消息队列 | Apache Kafka 3.8（KRaft） | IM 私信实时事件的跨实例广播，替代 Redis Pub/Sub |
 
 ## 架构
 
@@ -42,6 +43,12 @@
                   │  MySQL  │
                   └─────────┘
 ```
+
+### IM 实时消息链路
+
+`DirectMessageServiceImpl` → `MessageStreamService.publishToUser` → Kafka topic `im-dm-events`（key = 用户 ID）→ 每个后端实例用独立消费者组消费 → `MessageStreamService.deliverToLocal` → 该实例上的 SSE 连接 → 浏览器。
+
+> 每个实例独立 group 是为了「广播」：用户无论连到哪个后端实例都能收到事件。消费者只读最新 offset（`auto-offset-reset: latest`），不回放历史消息；消息正文仍以 MySQL 为准，Kafka 只负责实时通知。
 
 ### 核心原则
 
@@ -95,7 +102,7 @@ docs/                             # 文档、SQL 脚本
 | 运行配置 | 作用 |
 | --- | --- |
 | **Start All (前后端一键启动)** | 一键拉起基础设施 + 后端 + 前端（推荐） |
-| Infra (Docker 基础设施) | 只启动 MySQL / Redis / etcd / MinIO / Milvus / Elasticsearch |
+| Infra (Docker 基础设施) | 只启动 MySQL / Redis / Kafka / etcd / MinIO / Milvus / Elasticsearch |
 | Backend (Maven 通用) | 只启动后端（8080），执行 `deploy/dev-backend.ps1` → `mvnw.cmd spring-boot:run` |
 | Backend (Spring Boot · 仅 Ultimate) | 只启动后端（8080），Spring Boot 配置类型，仅 IntelliJ IDEA Ultimate 可用 |
 | Frontend (Vite) | 只启动前端（5173），执行 `deploy/dev-frontend.ps1` → `npm run dev` |
@@ -107,7 +114,7 @@ docs/                             # 文档、SQL 脚本
 
 1. **把后端的 Maven 工程导入进来**：右键 `backend/pom.xml` → `Add as Maven Project`（根目录的 `.idea` 里没有 Maven 工程记录，不导入的话模块上没有任何依赖库，Spring 相关的类全部标红）。这一步只影响 IDE 的代码补全/跳转/断点调试，**不影响启动**：`Backend (Maven 通用)` 走的是 `mvnw.cmd`，依赖由 Maven 自己解析。首次同步会解析依赖，之后都走 `~/.m2` 缓存。
 2. **JDK**：本机需安装 JDK 17。仓库里的 `.idea/misc.xml` 已把项目 SDK 预设为 `corretto-17`（Amazon Corretto 17）；如果你本机 SDK 名字不同，在 `File → Project Structure → Project` 里改选自己的 JDK 17 即可。
-3. 确认 Docker Desktop 已启动（`Infra` / `Start All` 会自动拉起 MySQL/Redis/Milvus 等容器，并利用 MySQL 的 initdb 机制自动建表，无需手动执行建表脚本）。注意 `initdb` **只在数据卷为空的首次启动执行**：老实例升级代码后新增的表/列不会自动同步，需按下方「已有实例升级」补一次。
+3. 确认 Docker Desktop 已启动（`Infra` / `Start All` 会自动拉起 MySQL/Redis/Kafka/Milvus 等容器，并利用 MySQL 的 initdb 机制自动建表，无需手动执行建表脚本）。注意 `initdb` **只在数据卷为空的首次启动执行**：老实例升级代码后新增的表/列不会自动同步，需按下方「已有实例升级」补一次。
 4. 前端依赖：`deploy/dev-frontend.ps1` 会在 `frontend/node_modules` 缺失时自动 `npm install`。
 
 之后日常开发直接点 **Start All (前后端一键启动)** 即可。启动完成后访问：
@@ -116,7 +123,7 @@ docs/                             # 文档、SQL 脚本
 - 后端：http://localhost:8080
 - SSO 模拟 IdP：http://localhost:8080/api/auth/sso/mock
 
-> 说明：后端运行配置已内置 DB_URL（`localhost:3308`，对应 Docker 映射端口）、Redis、Milvus 等环境变量，无需手动 export。若只想重启前后端、不重启动基础设施，分别单独运行 Backend 与 Frontend (Vite) 即可。
+> 说明：后端运行配置已内置 DB_URL（`localhost:3308`，对应 Docker 映射端口）、Redis、Kafka（`localhost:9094`）、Milvus 等环境变量，无需手动 export。若只想重启前后端、不重启动基础设施，分别单独运行 Backend 与 Frontend (Vite) 即可。
 
 ### 重建数据库（清空并重新建表）
 
@@ -138,7 +145,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File deploy/db-reset.ps1
 bash deploy/preflight.sh
 ```
 
-脚本会：检查 MySQL / Redis / Milvus / Elasticsearch 与前后端是否就绪；基础设施没起来会自动 `docker compose up -d` 并等待健康；**用 `schema.sql` 对账数据库表结构，自动补齐缺失的表与列（幂等）**；核对 ES 索引文档数与 MySQL 笔记数是否一致；最后输出 `✅ 自检通过` 或具体到某一项的 `[FAIL]`。
+脚本会：检查 MySQL / Redis / Kafka / Milvus / Elasticsearch 与前后端是否就绪；基础设施没起来会自动 `docker compose up -d` 并等待健康；**用 `schema.sql` 对账数据库表结构，自动补齐缺失的表与列（幂等）**；核对 ES 索引文档数与 MySQL 笔记数是否一致；最后输出 `✅ 自检通过` 或具体到某一项的 `[FAIL]`。
 
 > Elasticsearch 已配置 `restart: unless-stopped`：进程崩溃或 Docker Desktop 重启后会自动拉起（实测 JVM 被杀后 20s 内恢复健康）。注意 `docker stop` / `docker kill` 属于手动停止，不会自动重启，这是 Docker 的设计，不是故障。
 
@@ -194,15 +201,15 @@ docker compose -f deploy/docker-compose.yml --env-file deploy/.env exec -T mysql
 ```bash
 # 1. 先准备 deploy/.env（首次可复制 deploy/.env.example），启动基础设施并导入表结构
 # docs/sql/schema.sql 是唯一建表来源
-docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --wait mysql redis etcd minio milvus
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --wait mysql redis kafka etcd minio milvus
 docker compose -f deploy/docker-compose.yml --env-file deploy/.env cp docs/sql/schema.sql mysql:/tmp/schema.sql
 docker compose -f deploy/docker-compose.yml --env-file deploy/.env exec -T mysql sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" < /tmp/schema.sql'
 
 # 2. 后端（本机 MySQL 映射在宿主机 3308 端口）
 cd backend
-# Windows PowerShell: set these variables with $env:DB_URL, $env:DB_USERNAME, $env:DB_PASSWORD, $env:REDIS_HOST, and $env:MILVUS_HOST, then run .\mvnw.cmd spring-boot:run
+# Windows PowerShell: set these variables with $env:DB_URL, $env:DB_USERNAME, $env:DB_PASSWORD, $env:REDIS_HOST, $env:KAFKA_BOOTSTRAP_SERVERS, and $env:MILVUS_HOST, then run .\mvnw.cmd spring-boot:run
 DB_URL='jdbc:mysql://localhost:3308/memo?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai' \
-  DB_USERNAME=memo DB_PASSWORD=memo REDIS_HOST=localhost MILVUS_HOST=localhost \
+  DB_USERNAME=memo DB_PASSWORD=memo REDIS_HOST=localhost KAFKA_BOOTSTRAP_SERVERS=localhost:9094 MILVUS_HOST=localhost \
   ./mvnw spring-boot:run
 
 # 3. 前端
@@ -216,13 +223,13 @@ npm run dev
 启动基础设施并导入 schema 后，再构建并启动应用容器（首次初始化不能在 schema 导入前启动后端）：
 
 ```bash
-docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --wait mysql redis etcd minio milvus
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --wait mysql redis kafka etcd minio milvus
 docker compose -f deploy/docker-compose.yml --env-file deploy/.env cp docs/sql/schema.sql mysql:/tmp/schema.sql
 docker compose -f deploy/docker-compose.yml --env-file deploy/.env exec -T mysql sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" < /tmp/schema.sql'
 docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build backend frontend
 ```
 
-容器中的后端使用 Compose 服务名连接 MySQL `mysql:3306`、Redis `redis:6379`、Milvus `milvus:19530`，不要改成宿主机映射地址。默认后端 http://localhost:8080 、前端 http://localhost:8088 ，可在 `deploy/.env` 自定义端口。
+容器中的后端使用 Compose 服务名连接 MySQL `mysql:3306`、Redis `redis:6379`、Kafka `kafka:9092`、Milvus `milvus:19530`，不要改成宿主机映射地址；本机 IDE 启动后端时用 `localhost:9094`（Kafka 的 EXTERNAL 监听端口）。远程机器直连 Kafka 时把 `deploy/.env` 的 `KAFKA_EXTERNAL_HOST` 改成部署机地址。默认后端 http://localhost:8080 、前端 http://localhost:8088 ，可在 `deploy/.env` 自定义端口。
 
 查看后端日志：
 
@@ -250,7 +257,8 @@ docker compose -f deploy/docker-compose.yml --env-file deploy/.env down
 
 已交付：
 
-- 基础框架：统一 API 响应与异常处理、健康检查、MySQL / Redis / Milvus（含 etcd、MinIO）本地编排与 IDEA 一键启动配置。
+- 基础框架：统一 API 响应与异常处理、健康检查、MySQL / Redis / Kafka / Milvus（含 etcd、MinIO）本地编排与 IDEA 一键启动配置；
+  IM 私信实时事件经 Kafka 广播到各后端实例，再经 SSE 推送到浏览器。
 - 认证：图形验证码、密码登录（失败锁定 + 防枚举）、JWT 会话（jti + 刷新令牌轮换 + 登出黑名单）、
   短信/邮件验证码登录（验证码打印到服务端终端）、找回密码、OIDC 统一身份认证（轻量对接 + 模拟 IdP）、
   RBAC 角色（`ROLE_USER` / `ROLE_ADMIN`）、登录审计日志，以及对应的前端页面与登录态路由守卫。

@@ -18,8 +18,6 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class ImRedisCache {
-    public static final String CHANNEL_PREFIX = "im:dm:user:";
-
     private static final String CONVERSATIONS_PREFIX = "im:dm:conversations:";
     private static final String MESSAGES_PREFIX = "im:dm:messages:";
     private static final Duration TTL = Duration.ofMinutes(10);
